@@ -5,14 +5,13 @@
  */
 import Link from "next/link";
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowUpRight, Calendar, Clock } from "lucide-react";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { blogPosts } from "@/data/blog";
 import { formatDate } from "@/lib/utils";
 
 export function InsightsSection() {
-  const reduced = useReducedMotion();
   const latest = blogPosts.slice(0, 3);
 
   return (
@@ -38,7 +37,7 @@ export function InsightsSection() {
           {latest.map((post, i) => (
             <motion.article
               key={post.slug}
-              initial={reduced ? false : { opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.65, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}

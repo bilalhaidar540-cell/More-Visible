@@ -4,7 +4,7 @@
  * Shared CTA band used across inner pages.
  */
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowUpRight, Mail, Phone } from "lucide-react";
 import { siteConfig } from "@/data/site-config";
 import { Marquee } from "@/components/ui/marquee";
@@ -24,7 +24,6 @@ export function CtaBand({
   secondaryLabel?: string;
   secondaryHref?: string;
 }) {
-  const reduced = useReducedMotion();
   const titleParts = title.split(/(\*[^*]+\*)/g).filter(Boolean);
 
   return (
@@ -51,6 +50,7 @@ export function CtaBand({
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link
                 href={primaryHref}
+                data-magnetic
                 className="group/cta inline-flex items-center gap-2.5 rounded-[6px] bg-brand-red px-8 py-4 text-[15px] font-bold text-white transition-transform duration-300 hover:-translate-y-1"
               >
                 {primaryLabel}
@@ -58,6 +58,7 @@ export function CtaBand({
               </Link>
               <Link
                 href={secondaryHref}
+                data-magnetic
                 className="group/cta2 inline-flex items-center gap-2.5 rounded-[6px] border-2 border-line px-8 py-4 text-[15px] font-bold text-fg transition-all duration-300 hover:border-brand-red hover:text-brand-red"
               >
                 {secondaryLabel}
@@ -66,7 +67,7 @@ export function CtaBand({
           </div>
 
           <motion.div
-            initial={reduced ? false : { opacity: 0, x: 30 }}
+            initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}

@@ -390,6 +390,115 @@ html:not(.js) .line-mask > * {
   }
 }
 
+/* Keep the cinematic opening clean: the consent banner waits
+   until the intro stage has handed over to the homepage. */
+html[data-intro-stage="overlay"] [data-cookie-banner] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ── Custom cursor (fine pointers only) ───────────────────── */
+html.mv-cursor,
+html.mv-cursor * {
+  cursor: none !important;
+}
+
+html.mv-cursor input,
+html.mv-cursor textarea,
+html.mv-cursor select,
+html.mv-cursor [contenteditable] {
+  cursor: auto !important;
+}
+
+.mv-cursor-dot,
+.mv-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 211;
+  border-radius: 9999px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  will-change: transform;
+}
+
+.mv-cursor-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--brand-red);
+  box-shadow: 0 0 12px rgba(227, 38, 54, 0.55);
+}
+
+.mv-cursor-ring {
+  z-index: 210;
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid rgba(227, 38, 54, 0.55);
+  background: rgba(227, 38, 54, 0.05);
+}
+
+.mv-cursor-ring.mv-punch {
+  animation: mv-punch 0.45s ease-out;
+}
+
+@keyframes mv-punch {
+  0% {
+    border-color: rgba(227, 38, 54, 0.9);
+  }
+  100% {
+    border-color: rgba(227, 38, 54, 0.55);
+  }
+}
+
+.mv-ripple {
+  position: fixed;
+  z-index: 209;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  background: rgba(227, 38, 54, 0.3);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  animation: mv-ripple 0.55s ease-out forwards;
+}
+
+@keyframes mv-ripple {
+  from {
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 0.65;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(3.8);
+    opacity: 0;
+  }
+}
+
+/* Magnetic lean */
+[data-magnetic] {
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+/* Image hover: subtle scale on card-link images only (no layout shift) */
+@media (hover: hover) and (pointer: fine) {
+  a.group img {
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  a.group:hover img {
+    transform: scale(1.045);
+  }
+}
+
+/* Touch devices: subtle tap feedback instead of the custom cursor */
+@media (hover: none), (pointer: coarse) {
+  button:active,
+  a:active {
+    transform: scale(0.975);
+    transition: transform 0.12s ease;
+  }
+}
+
 /* ── Reduced motion: kill decorative animations ───────────── */
 @media (prefers-reduced-motion: reduce) {
   html {

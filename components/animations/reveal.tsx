@@ -4,7 +4,7 @@
  * Scroll-reveal primitives built on Framer Motion.
  * All components respect `prefers-reduced-motion`.
  */
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import type { ReactNode } from "react";
 
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -22,11 +22,10 @@ export function Reveal({
   y?: number;
   once?: boolean;
 }) {
-  const reduced = useReducedMotion();
   return (
     <motion.div
       className={className}
-      initial={reduced ? false : { opacity: 0, y }}
+      initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once, margin: "-80px" }}
       transition={{ duration: 0.8, delay, ease }}
@@ -45,11 +44,10 @@ export function RevealLeft({
   className?: string;
   delay?: number;
 }) {
-  const reduced = useReducedMotion();
   return (
     <motion.div
       className={className}
-      initial={reduced ? false : { opacity: 0, x: -40 }}
+      initial={{ opacity: 0, x: -40 }}
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.85, delay, ease }}
@@ -78,12 +76,11 @@ export function StaggerGroup({
   className?: string;
   margin?: string;
 }) {
-  const reduced = useReducedMotion();
   return (
     <motion.div
       className={className}
-      variants={reduced ? undefined : groupVariants}
-      initial={reduced ? false : "hidden"}
+      variants={groupVariants}
+      initial={"hidden"}
       whileInView="show"
       viewport={{ once: true, margin }}
     >
@@ -99,9 +96,8 @@ export function StaggerItem({
   children: ReactNode;
   className?: string;
 }) {
-  const reduced = useReducedMotion();
   return (
-    <motion.div className={className} variants={reduced ? undefined : itemVariants}>
+    <motion.div className={className} variants={itemVariants}>
       {children}
     </motion.div>
   );
@@ -124,15 +120,14 @@ export function MaskedLines({
   active?: boolean;
   delay?: number;
 }) {
-  const reduced = useReducedMotion();
   return (
     <span className={className}>
       {lines.map((line, i) => (
         <span key={i} className="line-mask">
           <motion.span
             className={`block ${lineClassName}`}
-            initial={reduced ? false : { y: "110%" }}
-            animate={active || reduced ? { y: "0%" } : { y: "110%" }}
+            initial={{ y: "110%" }}
+            animate={active ? { y: "0%" } : { y: "110%" }}
             transition={{ duration: 0.95, delay: delay + i * 0.12, ease }}
           >
             {line}

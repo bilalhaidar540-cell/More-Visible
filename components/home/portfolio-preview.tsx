@@ -5,14 +5,13 @@
  */
 import Link from "next/link";
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { DemoPill } from "@/components/ui/badges";
 import { portfolioItems } from "@/data/projects";
 
 export function PortfolioPreview() {
-  const reduced = useReducedMotion();
 
   return (
     <section className="relative overflow-hidden bg-card py-24 lg:py-32">
@@ -40,7 +39,7 @@ export function PortfolioPreview() {
           {portfolioItems.slice(0, 8).map((item, i) => (
             <motion.div
               key={item.slug}
-              initial={reduced ? false : { opacity: 0, y: 32 }}
+              initial={{ opacity: 0, y: 32 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.65, delay: (i % 4) * 0.09, ease: [0.16, 1, 0.3, 1] }}

@@ -59,7 +59,7 @@ export function TestimonialsSection() {
           <AnimatePresence mode="wait">
             <motion.figure
               key={t.id}
-              initial={reduced ? false : { opacity: 0, y: 26 }}
+              initial={{ opacity: 0, y: 26 }}
               animate={{ opacity: 1, y: 0 }}
               exit={reduced ? undefined : { opacity: 0, y: -18 }}
               transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}

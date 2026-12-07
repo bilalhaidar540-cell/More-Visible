@@ -138,7 +138,7 @@ export function Header() {
                   <AnimatePresence>
                     {hasChildren && openMenu === item.label && (
                       <motion.div
-                        initial={reduced ? false : { opacity: 0, y: 14, scale: 0.985 }}
+                        initial={{ opacity: 0, y: 14, scale: 0.985 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={reduced ? undefined : { opacity: 0, y: 10, scale: 0.985 }}
                         transition={{ duration: 0.35, ease: EASE }}
@@ -247,7 +247,7 @@ export function Header() {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            initial={reduced ? false : { opacity: 0 }}
+            initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={reduced ? undefined : { opacity: 0 }}
             transition={{ duration: 0.3 }}
@@ -276,7 +276,7 @@ export function Header() {
                   return (
                     <motion.div
                       key={item.label}
-                      initial={reduced ? false : { opacity: 0, x: -24 }}
+                      initial={{ opacity: 0, x: -24 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ duration: 0.45, delay: reduced ? 0 : 0.08 + idx * 0.055, ease: EASE }}
                       className="border-b border-white/10"
@@ -303,7 +303,7 @@ export function Header() {
                       <AnimatePresence initial={false}>
                         {hasChildren && expanded && (
                           <motion.div
-                            initial={reduced ? false : { height: 0, opacity: 0 }}
+                            initial={{ height: 0, opacity: 0 }}
                             animate={{ height: "auto", opacity: 1 }}
                             exit={reduced ? undefined : { height: 0, opacity: 0 }}
                             transition={{ duration: 0.35, ease: EASE }}
@@ -329,7 +329,7 @@ export function Header() {
                 })}
 
                 <motion.div
-                  initial={reduced ? false : { opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: reduced ? 0 : 0.5, ease: EASE }}
                   className="mt-8 flex flex-col gap-4"

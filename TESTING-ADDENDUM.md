@@ -1,0 +1,97 @@
+# Testing Addendum — Red Theme & Animation Overhaul (2026-12-07)
+
+Supersedes the visual assertions in `TESTING-REPORT.md` for theme colors, buttons,
+and the homepage intro. Structural claims (routes, links, forms, schema, a11y) from
+the baseline report remain valid.
+
+## Scope of retest
+Full retheme to red (#E32636 / #B51224 / #FF3548) + black/white, light/dark mode,
+6px rectangular controls, scroll-driven MV logo intro, new hero imagery.
+
+## Automated results (`qa/theme-intro-check.mjs`, `qa/probe.mjs`, prod server)
+- Intro track present (2880px desktop); stage-1 dark overlay visible at rest
+- Logo reveal scrolls in (faint → prominent → wordmark + tagline → settle);
+  hero reveal triggers at 52% scroll progress and never replays
+- Header appears after intro; hidden behind the intro stage by design
+- Theme toggle → dark: class + localStorage set; survives reload
+- 14 routes × light/dark: all 200 with exactly one h1 (304s = cache hits, OK)
+- Mobile 390×844: intro stage, hero, burger drawer all functional
+- 0 pill-shaped buttons rendered on the homepage (DOM-measured)
+- 0 yellow UI colors in computed styles (logo artwork exempt by spec)
+- Computed-style probes: `bg-card/92` header tracks theme vars in both modes
+- Console/page errors: none, except two 404s caused by invented test slugs
+  (real slugs `/case-studies/urbanbasket-grocery`, `/blog/seo-fundamentals` = 200)
+
+## Visual review (qa2/ screenshots, both themes × desktop/mobile)
+Hero (light/dark), services (light/dark), case studies, blog, contact, mobile hero,
+mobile drawer, intro stages 1–4 — reviewed and signed off.
+
+## Bugs found & fixed during this round
+1. `bg-fg/[0-9]+` literal class from a bad regex replacement (9 spots) → semantic classes
+2. 18 files with unclosed `<section>` tags from the dark-band converter regex → repaired
+3. Hero lint error `react-hooks/set-state-in-effect` → rAF-deferred state write
+4. `header.tsx` `bg-white/92` rendered white in dark mode → `bg-card/92` (probe-verified)
+5. `.ha-bar`/`.ha-grow` inline sizes beat wait-state CSS → CSS-var sizing (`--h`/`--w`)
+6. Cookie banner 22px pill buttons → 6px
+
+## Manual verification notes
+- Reduced-motion: intro elements rest hidden, hero body visible immediately (CSS)
+- No-JS: `html:not(.js)` shows all content including hero
+- Demo content: DemoPill + footer + listing-page notices unchanged
+# Testing Addendum — Premium Preloader, Hero Entrance & Custom Cursor (2026-12-07)
+
+Second addendum: animated logo preloader, homepage entrance animation and
+interactive cursor effects. Structure/conventions from the earlier reports
+remain valid.
+
+## Scope
+1. Animated logo preloader (exact approved MV lockup, staged reveal, progress
+   line + counter, fade-out handoff, hard-cap fallback)
+2. Homepage entrance animation continuity (hero text-reveal + staggered
+   paragraph/CTAs + ambient drift)
+3. Custom cursor (red dot + eased follower ring, hover states, magnetic lean
+   on `[data-magnetic]`, click ripple, touch tap feedback)
+4. Light/dark + reduced-motion + mobile compatibility
+
+## Automated results (`qa/preloader-cursor-check.mjs`, prod server) — 17/17 PASS
+- Fresh session: preloader plays; mark/name/tagline/progress-line/counter all
+  render; fades out (no endless loader); hands off to the intro stage
+- Repeat session: preloader skipped (instant navigation)
+- Cursor: mounts on fine pointers, follows with easing, ring expands on
+  interactive hover, magnetic lean active on CTAs/cards, click ripple spawns
+- Touch: custom cursor disabled; tap ripple feedback works
+- Reduced motion: no preloader, no custom cursor, content fully visible
+- Tablet + mobile preloader renders correctly
+- Console/page errors: NONE
+
+## Visual verification (qa3/ screencast frames — real compositor frames)
+- `choreo-b-name.png` / `choreo-c-full.png`: full approved lockup on the dark
+  cinematic stage, tagline, red progress line, counter — premium and on-brand
+- `cursor-hover-cta.png`: ring + dot on the hero CTA, magnetic lean visible
+- `entrance-final.png`, `mobile-preloader.png`, `reduced-hero.png` reviewed
+
+## Bugs found & fixed during this round
+1. Preloader exit cut the choreography short on fast fonts.ready — minimum
+   choreography duration (2.35s) + hard cap (2.6s→exit) added
+2. `finishAt` timer math double-counted the start offset — corrected
+3. Pointer detection failed where `hover/pointer` media is absent (headless,
+   some embedded browsers) — `maxTouchPoints === 0` fallback added
+4. React hydration #418 (text + structure) under prefers-reduced-motion:
+   framer's `useReducedMotion` is not hydration-safe. All `initial={reduced ?
+   false : …}` / `variants={reduced ? undefined : …}` branches replaced with
+   constant values (16 files); `MaskedLines` animate + `Counter` text made
+   constant; reduced-motion now handled by framer's own snap-to-end behaviour
+   (zero motion, instant appearance) — server and client now render identical
+   markup in every media configuration
+5. Intro track removal on repeat visits raced first paint — skip/repeat
+   resolution moved to a pre-paint (iso) layout effect → no layout shift
+6. Cookie banner overlapped the cinematic intro stage — hidden while
+   `data-intro-stage="overlay"`
+7. Ambient lockup layer showed a faint box edge — radial mask applied
+
+## Manual verification notes
+- Preloader → intro stage → hero reveal is one continuous dark-to-light flow
+- Custom cursor never blocks clicks/selection/forms (`pointer-events: none`);
+  native cursor returns on text fields
+- Magnetic lean capped at 9px — layout never shifts (transform only)
+- Both themes: red cursor accents remain visible and on-brand

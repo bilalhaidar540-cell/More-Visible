@@ -2,19 +2,26 @@
 
 /**
  * ─────────────────────────────────────────────────────────────
- *  More Visible — initial loading animation + opening handoff
+ *  More Visible — premium animated logo preloader
  *
- *  Full-screen dark loader with the MV mark, a counting
- *  percentage and a red progress line. When ready it wipes
- *  upward in stacked panels, handing off seamlessly into the
- *  homepage hero opening sequence (see components/home/hero).
+ *  Full-screen dark opening built around the exact approved
+ *  brand lockup (public/logos/mv-logo-lockup):
+ *
+ *  1 · dark cinematic stage with subtle red glows
+ *  2 · the MV mark emerges (opacity + scale + subtle rise)
+ *  3 · the MORE VISIBLE name wipes in beside the mark
+ *  4 · the tagline settles beneath with tracked-out lettering
+ *  5 · a red progress line + counter track readiness
+ *  6 · the whole stage fades out into the homepage
  *
  *  Behaviour:
  *  • Shown once per browsing session (sessionStorage), so repeat
- *    navigation is instant.
- *  • Finishes when fonts + first paint are ready, capped at ~2.2s
+ *    navigation stays instant.
+ *  • Finishes when fonts + first paint are ready, capped at ~2.6s
  *    so a slow asset can never trap the visitor.
  *  • Skipped entirely for prefers-reduced-motion users.
+ *  • The approved artwork is revealed in stages through
+ *    blend-screen layers — no re-drawn or altered logo.
  * ─────────────────────────────────────────────────────────────
  */
 import {
@@ -22,12 +29,18 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   type ReactNode,
 } from "react";
+
+// Layout effect on the client (no SSR warning): skip/repeat-visit
+// resolution must happen BEFORE the first paint so the intro track
+// never flashes or shifts the page. Falls back to useEffect on the
+// server where layout effects do not run.
+const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { LogoMark } from "@/components/ui/logo";
 
 type IntroPhase = "loading" | "revealing" | "done";
 
@@ -39,12 +52,29 @@ const IntroContext = createContext<{ phase: IntroPhase; skip: boolean }>({
 export const useIntro = () => useContext(IntroContext);
 
 const SESSION_KEY = "mv-intro-seen";
-const MAX_MS = 2200;
+const MAX_MS = 2600;
+
+const lockupBg: React.CSSProperties = {
+  backgroundImage: "url(/logos/mv-logo-lockup.webp)",
+  backgroundSize: "100% 100%",
+  backgroundRepeat: "no-repeat",
+};
+
+/** Blend-screen slab of the exact lockup artwork. */
+function LockupSlab({ className = "", style }: { className?: string; style?: React.CSSProperties }) {
+  return (
+    <div
+      aria-hidden
+      className={`h-full w-full mix-blend-screen ${className}`}
+      style={{ ...lockupBg, ...style }}
+    />
+  );
+}
 
 export function IntroProvider({ children }: { children: ReactNode }) {
   const reduced = useReducedMotion();
   const [phase, setPhase] = useState<IntroPhase>("loading");
-  // skip=false holds the hero sequence until the loader curtain lifts;
+  // skip=false holds the hero sequence until the loader fades;
   // it flips to true immediately for reduced-motion or repeat visits.
   const [skip, setSkip] = useState(false);
   const [showLoader, setShowLoader] = useState(false);
@@ -55,22 +85,20 @@ export function IntroProvider({ children }: { children: ReactNode }) {
 
   const finish = useCallback(() => {
     setProgress(100);
-    // Lift the curtain, then declare the intro complete
-    window.setTimeout(() => setPhase("revealing"), 120);
+    // Let the counter land, fade the stage out, then hand over
+    window.setTimeout(() => setPhase("revealing"), 320);
+    window.setTimeout(() => setExit(true), 520);
     window.setTimeout(() => {
-      setExit(true);
       setShowLoader(false);
       setPhase("done");
-    }, 1080);
+    }, 1320);
   }, []);
 
-  useEffect(() => {
+  useIsoLayoutEffect(() => {
     if (reduced) {
-      const raf = requestAnimationFrame(() => {
-        setPhase("done");
-        setSkip(true);
-      });
-      return () => cancelAnimationFrame(raf);
+      setPhase("done");
+      setSkip(true);
+      return;
     }
     let seen = false;
     try {
@@ -80,22 +108,22 @@ export function IntroProvider({ children }: { children: ReactNode }) {
       seen = false;
     }
     if (seen) {
-      // Already played this session — resolve instantly (one frame)
-      const raf = requestAnimationFrame(() => {
-        setPhase("done");
-        setSkip(true);
-      });
-      return () => cancelAnimationFrame(raf);
+      // Already played this session — resolve before first paint so
+      // the intro track never flashes or shifts the page.
+      setPhase("done");
+      setSkip(true);
+      return;
     }
     // First visit this session → play the full intro
     const showRaf = requestAnimationFrame(() => setShowLoader(true));
+    const startAt = performance.now();
 
     // Simulated-but-responsive progress: eases toward 90% while
     // waiting for readiness, then finishes on ready or timeout.
     const tick = (t: number) => {
       if (!startRef.current) startRef.current = t;
       const elapsed = t - startRef.current;
-      const eased = Math.min(90, 90 * (1 - Math.exp(-elapsed / 700)));
+      const eased = Math.min(90, 90 * (1 - Math.exp(-elapsed / 900)));
       setProgress(eased);
       if (elapsed < MAX_MS) {
         rafRef.current = requestAnimationFrame(tick);
@@ -103,17 +131,22 @@ export function IntroProvider({ children }: { children: ReactNode }) {
     };
     rafRef.current = requestAnimationFrame(tick);
 
-    const ready = () => {
+    // The choreography must never be cut short: even when assets are
+    // ready early, the sequence plays out to MIN_MS; the hard cap in
+    // MAX_MS guarantees the loader can never trap the visitor.
+    const MIN_MS = 2350;
+    let finished = false;
+    const finishAt = (when: number) => {
+      if (finished) return;
+      finished = true;
       cancelAnimationFrame(rafRef.current);
-      finish();
+      window.setTimeout(finish, Math.max(0, when - performance.now()));
     };
-    const timeout = window.setTimeout(ready, MAX_MS);
+    const ready = () => finishAt(startAt + MIN_MS);
+    const timeout = window.setTimeout(() => finishAt(startAt + MAX_MS), MAX_MS);
     const onFonts = () => {
       // Small beat so the count visibly completes
-      window.setTimeout(() => {
-        window.clearTimeout(timeout);
-        ready();
-      }, 250);
+      window.setTimeout(ready, 350);
     };
     if (document.fonts?.ready) {
       document.fonts.ready.then(onFonts).catch(onFonts);
@@ -132,53 +165,91 @@ export function IntroProvider({ children }: { children: ReactNode }) {
         {showLoader && !reduced && (
           <motion.div
             key="preloader"
-            className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-brand-ink"
+            data-preloader
+            className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-[#0a0a0c]"
             initial={{ opacity: 1 }}
-            exit={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.55, ease: "easeInOut" }}
             aria-hidden
           >
-            {/* ambient glow */}
+            {/* ── 1 · dark cinematic stage, red glows + vignette ── */}
             <div className="pointer-events-none absolute inset-0">
-              <div className="absolute left-1/2 top-1/2 h-[70vmin] w-[70vmin] -translate-x-1/2 -translate-y-1/2 rounded-[6px] bg-brand-red/10 blur-[120px] animate-pulse-soft" />
+              <div className="absolute left-1/2 top-1/2 h-[80vmin] w-[80vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-red/12 blur-[130px] animate-pulse-soft" />
+              <div className="absolute -left-40 -top-32 h-[420px] w-[420px] rounded-full bg-brand-red-dark/14 blur-[120px]" />
+              <div className="absolute -bottom-32 -right-32 h-[420px] w-[420px] rounded-full bg-brand-red/10 blur-[120px]" />
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_75%_70%_at_50%_50%,transparent_35%,rgba(0,0,0,0.6)_100%)]" />
+              <div className="noise absolute inset-0" />
             </div>
 
-            {/* center: logo + wordmark */}
-            <div className="relative z-10 flex flex-col items-center gap-7 px-6">
-              <motion.div
-                initial={{ scale: 0.6, opacity: 0, rotate: -12 }}
-                animate={{ scale: 1, opacity: 1, rotate: 0 }}
-                transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-              >
-                <LogoMark className="h-20 w-20 sm:h-24 sm:w-24" />
-              </motion.div>
-              <motion.div
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                className="flex flex-col items-center"
-              >
-                <span className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
-                  More Visible
-                </span>
-                <span className="mt-2 text-[10px] font-medium uppercase tracking-[0.34em] text-brand-red">
-                  Boost Your Online Presence
-                </span>
-              </motion.div>
+            {/* ── 2–4 · approved lockup, revealed in stages ──────── */}
+            <motion.div
+              className="relative z-10 w-[min(90vw,880px)]"
+              animate={exit ? { scale: 1.035, opacity: 0 } : { scale: 1, opacity: 1 }}
+              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <div className="relative aspect-[1672/941] w-full isolate">
+                {/* ambient: the artwork's corner light streaks, soft */}
+                <motion.div
+                  className="absolute inset-0"
+                  initial={{ opacity: 0, scale: 1.06 }}
+                  animate={{ opacity: 0.45, scale: 1 }}
+                  transition={{ duration: 1.1, ease: "easeOut" }}
+                >
+                  <LockupSlab
+                    className="opacity-80 blur-[3px]"
+                    style={{
+                      maskImage: "radial-gradient(ellipse 78% 78% at 50% 50%, black 55%, transparent 100%)",
+                      WebkitMaskImage: "radial-gradient(ellipse 78% 78% at 50% 50%, black 55%, transparent 100%)",
+                    }}
+                  />
+                </motion.div>
 
-              {/* progress line */}
+                {/* MV mark — emerges with scale + subtle rise */}
+                <div className="absolute inset-0" style={{ clipPath: "inset(24% 55% 38% 8%)" }}>
+                  <motion.div
+                    className="h-full w-full"
+                    initial={{ opacity: 0, scale: 0.86, y: 28, filter: "blur(10px)" }}
+                    animate={{ opacity: 1, scale: 1, y: 0, filter: "blur(0px)" }}
+                    transition={{ duration: 1, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+                  >
+                    <LockupSlab />
+                  </motion.div>
+                </div>
+
+                {/* name — smooth wipe reveal */}
+                <motion.div
+                  className="absolute inset-0"
+                  initial={{ clipPath: "inset(27% 100% 44% 42%)" }}
+                  animate={{ clipPath: "inset(27% 14% 44% 42%)" }}
+                  transition={{ duration: 0.75, delay: 1, ease: [0.65, 0, 0.35, 1] }}
+                >
+                  <LockupSlab />
+                </motion.div>
+              </div>
+
+              {/* ── 4 · tagline — tracked-out text settles beneath ── */}
+              <motion.p
+                initial={{ opacity: 0, y: 14, letterSpacing: "0.6em" }}
+                animate={{ opacity: 1, y: 0, letterSpacing: "0.34em" }}
+                transition={{ duration: 0.8, delay: 1.55, ease: [0.16, 1, 0.3, 1] }}
+                className="-mt-2 text-center text-[10px] font-semibold uppercase text-white/75 sm:-mt-1 sm:text-[11px]"
+              >
+                Boost Your Online Presence
+              </motion.p>
+
+              {/* ── 5 · red progress line beneath the logo ────────── */}
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                transition={{ delay: 0.4 }}
-                className="h-px w-52 overflow-hidden bg-white/15 sm:w-64"
+                transition={{ delay: 1.15, duration: 0.5 }}
+                className="mx-auto mt-6 h-[2px] w-[min(64vw,420px)] overflow-hidden rounded-full bg-white/12"
               >
-                <motion.div
-                  className="h-full bg-brand-red"
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-brand-red-dark via-brand-red to-brand-red-accent transition-[width] duration-200 ease-linear"
                   style={{ width: `${progress}%` }}
-                  transition={{ ease: "linear" }}
                 />
               </motion.div>
-            </div>
+            </motion.div>
 
             {/* percentage counter */}
             <div className="absolute bottom-8 right-8 z-10 flex items-end gap-2 sm:bottom-10 sm:right-12">
@@ -194,28 +265,6 @@ export function IntroProvider({ children }: { children: ReactNode }) {
                 Loading the experience
               </span>
             </div>
-
-            {/* curtain panels — slide up on exit */}
-            <AnimatePresence>
-              {exit && (
-                <>
-                  <motion.div
-                    key="curtain-a"
-                    className="absolute inset-0 z-20 bg-brand-red"
-                    initial={{ y: 0 }}
-                    animate={{ y: "-100%" }}
-                    transition={{ duration: 0.85, ease: [0.83, 0, 0.17, 1] }}
-                  />
-                  <motion.div
-                    key="curtain-b"
-                    className="absolute inset-0 z-30 bg-brand-ink"
-                    initial={{ y: 0 }}
-                    animate={{ y: "-100%" }}
-                    transition={{ duration: 0.9, delay: 0.12, ease: [0.83, 0, 0.17, 1] }}
-                  />
-                </>
-              )}
-            </AnimatePresence>
           </motion.div>
         )}
       </AnimatePresence>

@@ -77,7 +77,7 @@ export function Accordion({
             <AnimatePresence initial={false}>
               {isOpen && (
                 <motion.div
-                  initial={reduced ? false : { height: 0, opacity: 0 }}
+                  initial={{ height: 0, opacity: 0 }}
                   animate={{ height: "auto", opacity: 1 }}
                   exit={reduced ? undefined : { height: 0, opacity: 0 }}
                   transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}

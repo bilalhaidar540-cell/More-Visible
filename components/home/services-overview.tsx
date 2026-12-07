@@ -5,7 +5,7 @@
  * with hover reveals linking to every service page.
  */
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowUpRight, Search, Target, Sparkles, Share2, Code2, Filter, Video, PenLine, Gauge, Workflow } from "lucide-react";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { StaggerGroup, StaggerItem } from "@/components/animations/reveal";
@@ -25,7 +25,6 @@ const iconMap: Record<string, React.ElementType> = {
 };
 
 export function ServicesOverview() {
-  const reduced = useReducedMotion();
 
   return (
     <section className="relative overflow-hidden bg-card py-24 lg:py-32">
@@ -39,7 +38,7 @@ export function ServicesOverview() {
             className="max-w-2xl"
           />
           <motion.div
-            initial={reduced ? false : { opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
@@ -61,7 +60,8 @@ export function ServicesOverview() {
               <StaggerItem key={service.slug}>
                 <Link
                   href={service.path}
-                  className="group relative flex h-full flex-col overflow-hidden rounded-[6px] border border-line bg-surface/60 p-7 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-2 hover:border-transparent hover:bg-surface hover:shadow-[0_30px_70px_rgba(23,23,23,0.18)]"
+                  data-magnetic
+                className="group relative flex h-full flex-col overflow-hidden rounded-[6px] border border-line bg-surface/60 p-7 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-2 hover:border-transparent hover:bg-surface hover:shadow-[0_30px_70px_rgba(23,23,23,0.18)]"
                 >
                   {/* red corner accent on hover */}
                   <span

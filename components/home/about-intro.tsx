@@ -31,7 +31,7 @@ export function AboutIntro() {
           {/* visual */}
           <div className="relative">
             <motion.div
-              initial={reduced ? false : { opacity: 0, clipPath: "inset(8% 8% 8% 8% round 24px)" }}
+              initial={{ opacity: 0, clipPath: "inset(8% 8% 8% 8% round 24px)" }}
               whileInView={{ opacity: 1, clipPath: "inset(0% 0% 0% 0% round 24px)" }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
@@ -51,7 +51,7 @@ export function AboutIntro() {
 
             {/* experience badge */}
             <motion.div
-              initial={reduced ? false : { opacity: 0, scale: 0.8, y: 24 }}
+              initial={{ opacity: 0, scale: 0.8, y: 24 }}
               whileInView={{ opacity: 1, scale: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
@@ -98,7 +98,7 @@ export function AboutIntro() {
               {points.map((point, i) => (
                 <motion.li
                   key={point}
-                  initial={reduced ? false : { opacity: 0, x: -22 }}
+                  initial={{ opacity: 0, x: -22 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.55, delay: 0.1 + i * 0.09, ease: [0.16, 1, 0.3, 1] }}

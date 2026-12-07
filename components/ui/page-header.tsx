@@ -4,7 +4,7 @@
  * Inner-page hero header — dark band with breadcrumbs, animated
  * title, description and optional highlights/visuals.
  */
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import type { ReactNode } from "react";
 import { Breadcrumbs, type Crumb } from "@/components/layout/breadcrumbs";
 
@@ -30,7 +30,6 @@ export function PageHeader({
   children?: ReactNode;
   compact?: boolean;
 }) {
-  const reduced = useReducedMotion();
 
   // Split title around the highlighted phrase
   const parts = highlight && title.includes(highlight) ? title.split(highlight) : [title];
@@ -59,7 +58,7 @@ export function PageHeader({
 
       <div className="container-x relative">
         <motion.div
-          initial={reduced ? false : { opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: EASE }}
         >
@@ -68,7 +67,7 @@ export function PageHeader({
 
         {eyebrow && (
           <motion.p
-            initial={reduced ? false : { opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.08, ease: EASE }}
             className="mb-4 inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.24em] text-brand-red"
@@ -84,7 +83,7 @@ export function PageHeader({
               <span className="line-mask">
                 <motion.span
                   className="block"
-                  initial={reduced ? false : { y: "112%" }}
+                  initial={{ y: "112%" }}
                   animate={{ y: "0%" }}
                   transition={{ duration: 0.95, delay: 0.15, ease: EASE }}
                 >
@@ -98,7 +97,7 @@ export function PageHeader({
             <span className="line-mask">
               <motion.span
                 className="block"
-                initial={reduced ? false : { y: "112%" }}
+                initial={{ y: "112%" }}
                 animate={{ y: "0%" }}
                 transition={{ duration: 0.95, delay: 0.15, ease: EASE }}
               >
@@ -110,7 +109,7 @@ export function PageHeader({
 
         {description && (
           <motion.p
-            initial={reduced ? false : { opacity: 0, y: 22 }}
+            initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.32, ease: EASE }}
             className="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg"
@@ -121,7 +120,7 @@ export function PageHeader({
 
         {highlights && highlights.length > 0 && (
           <motion.ul
-            initial={reduced ? false : { opacity: 0, y: 22 }}
+            initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.42, ease: EASE }}
             className="mt-8 flex flex-wrap gap-2.5"
@@ -140,7 +139,7 @@ export function PageHeader({
 
         {children && (
           <motion.div
-            initial={reduced ? false : { opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.5, ease: EASE }}
             className="mt-10"

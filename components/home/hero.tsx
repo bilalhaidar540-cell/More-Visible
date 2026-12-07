@@ -55,7 +55,10 @@ type HeroState = "done" | "wait" | "play";
 export function Hero() {
   const reduced = useReducedMotion();
   const { skip } = useIntro();
-  const playing = !skip && !reduced;
+  // Render-time value must match SSR and the first client render (skip
+  // resolves to true pre-paint for repeat visits / reduced motion), so
+  // the track markup never causes a hydration mismatch or layout shift.
+  const playing = !skip;
 
   const trackRef = useRef<HTMLElement>(null);
   const playedRef = useRef(false);
@@ -68,9 +71,16 @@ export function Hero() {
     const root = document.documentElement;
     // deferred to a frame so the effect body only manages the DOM
     const raf = requestAnimationFrame(() => {
-      if (!playing) {
+      if (reduced) {
         delete root.dataset.introStage;
         setHeroState("done");
+        return;
+      }
+      if (!playing) {
+        delete root.dataset.introStage;
+        // Repeat visits still get the hero entrance.
+        setHeroState("wait");
+        requestAnimationFrame(() => setHeroState("play"));
         return;
       }
       if (!playedRef.current) setHeroState("wait");
@@ -80,11 +90,11 @@ export function Hero() {
       cancelAnimationFrame(raf);
       delete root.dataset.introStage;
     };
-  }, [playing]);
+  }, [playing, reduced]);
 
   // Scroll-scrubbed logo reveal (GSAP + ScrollTrigger)
   useEffect(() => {
-    if (!playing || !trackRef.current) return;
+    if (!playing || reduced || !trackRef.current) return;
     let ctx: { revert: () => void } | undefined;
     let cancelled = false;
 
@@ -194,7 +204,7 @@ export function Hero() {
       cancelled = true;
       ctx?.revert();
     };
-  }, [playing]);
+  }, [playing, reduced]);
 
   return (
     <section
@@ -218,8 +228,8 @@ export function Hero() {
         <div aria-hidden className="pointer-events-none absolute inset-0">
           <div className="ha-anim ha-fade absolute inset-0" style={{ "--d": "0s" } as React.CSSProperties}>
             <div className="absolute -left-40 top-1/4 h-[560px] w-[560px] rounded-full bg-brand-red/10 blur-[160px] animate-pulse-soft" />
-            <div className="absolute -right-32 top-0 h-[420px] w-[420px] rounded-full bg-brand-red-dark/10 blur-[130px]" />
-            <div className="absolute bottom-0 left-1/2 h-[340px] w-[720px] -translate-x-1/2 rounded-full bg-brand-red/6 blur-[110px]" />
+            <div className="absolute -right-32 top-0 h-[420px] w-[420px] rounded-full bg-brand-red-dark/10 blur-[130px] animate-float" />
+            <div className="absolute bottom-0 left-1/2 h-[340px] w-[720px] -translate-x-1/2 rounded-full bg-brand-red/6 blur-[110px] animate-float" style={{ animationDelay: "-3.5s" }} />
             {/* fine grid */}
             <div
               className="absolute inset-0 opacity-[0.06]"
@@ -280,6 +290,7 @@ export function Hero() {
               >
                 <Link
                   href="/contact"
+                  data-magnetic
                   className="group/cta relative inline-flex items-center gap-2.5 overflow-hidden rounded-[6px] bg-brand-red px-8 py-4 text-[15px] font-bold text-white transition-transform duration-300 hover:-translate-y-1"
                 >
                   <span className="relative z-10">Get a Free Consultation</span>
@@ -291,6 +302,7 @@ export function Hero() {
                 </Link>
                 <Link
                   href="/services"
+                  data-magnetic
                   className="group/cta2 inline-flex items-center gap-2.5 rounded-[6px] border-2 border-fg/15 px-8 py-4 text-[15px] font-bold text-fg transition-all duration-300 hover:border-brand-red hover:text-brand-red"
                 >
                   Explore Our Services

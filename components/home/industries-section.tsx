@@ -4,13 +4,12 @@
  * Industries section — numbered rows with hover image reveal.
  */
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { industries } from "@/data/industries";
 
 export function IndustriesSection() {
-  const reduced = useReducedMotion();
 
   return (
     <section className="relative overflow-hidden bg-surface py-24 lg:py-32">
@@ -35,7 +34,7 @@ export function IndustriesSection() {
           {industries.slice(0, 5).map((industry, i) => (
             <motion.div
               key={industry.slug}
-              initial={reduced ? false : { opacity: 0, y: 26 }}
+              initial={{ opacity: 0, y: 26 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.6, delay: i * 0.07, ease: [0.16, 1, 0.3, 1] }}

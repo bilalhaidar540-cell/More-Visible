@@ -4,7 +4,7 @@
  * Section heading with eyebrow label, animated heading and optional description.
  */
 import { MaskedLines } from "@/components/animations/reveal";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import type { ReactNode } from "react";
 
 interface SectionHeadingProps {
@@ -27,7 +27,6 @@ export function SectionHeading({
   className = "",
   children,
 }: SectionHeadingProps) {
-  const reduced = useReducedMotion();
   const isDark = theme === "dark";
   const alignCls = align === "center" ? "text-center items-center" : "text-left items-start";
 
@@ -50,7 +49,7 @@ export function SectionHeading({
     <div className={`flex flex-col ${alignCls} ${className}`}>
       {eyebrow && (
         <motion.p
-          initial={reduced ? false : { opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
@@ -69,7 +68,7 @@ export function SectionHeading({
       </h2>
       {description && (
         <motion.p
-          initial={reduced ? false : { opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}

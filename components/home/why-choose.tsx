@@ -64,7 +64,7 @@ export function WhyChoose() {
               return (
                 <motion.div
                   key={reason.num}
-                  initial={reduced ? false : { opacity: 0, y: 28 }}
+                  initial={{ opacity: 0, y: 28 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-60px" }}
                   transition={{ duration: 0.65, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
@@ -104,7 +104,7 @@ export function WhyChoose() {
                   <AnimatePresence initial={false}>
                     {isOpen && (
                       <motion.div
-                        initial={reduced ? false : { height: 0, opacity: 0 }}
+                        initial={{ height: 0, opacity: 0 }}
                         animate={{ height: "auto", opacity: 1 }}
                         exit={reduced ? undefined : { height: 0, opacity: 0 }}
                         transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}

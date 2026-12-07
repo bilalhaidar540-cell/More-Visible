@@ -8,7 +8,7 @@
  * (email service / CRM) is configured. The UI states this clearly.
  */
 import { useState, type FormEvent } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle2, Loader2, Send, ShieldCheck, AlertCircle } from "lucide-react";
 import { services } from "@/data/services";
 import { siteConfig } from "@/data/site-config";
@@ -60,7 +60,6 @@ function validate(state: FormState): Errors {
 }
 
 export function ContactForm({ compact = false }: { compact?: boolean }) {
-  const reduced = useReducedMotion();
   const [form, setForm] = useState<FormState>(initialState);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
@@ -288,7 +287,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
         <AnimatePresence>
           {(status === "success" || status === "error") && (
             <motion.p
-              initial={reduced ? false : { opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.4 }}

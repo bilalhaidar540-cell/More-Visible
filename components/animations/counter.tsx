@@ -42,6 +42,9 @@ export function Counter({
   useEffect(() => {
     if (reduced) {
       motionValue.set(value);
+      if (ref.current) {
+        ref.current.textContent = `${prefix}${value.toLocaleString()}${suffix}`;
+      }
       return;
     }
     const unsubscribe = spring.on("change", (latest) => {
@@ -54,7 +57,7 @@ export function Counter({
 
   return (
     <span ref={ref} className={className} aria-label={`${prefix}${value}${suffix}`}>
-      {reduced ? `${prefix}${value.toLocaleString()}${suffix}` : `${prefix}0${suffix}`}
+      {`${prefix}0${suffix}`}
     </span>
   );
 }

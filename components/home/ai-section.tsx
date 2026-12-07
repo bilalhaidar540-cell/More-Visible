@@ -4,14 +4,13 @@
  * AI solutions section — "Make AI useful for your business" grid.
  */
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowUpRight, Sparkles } from "lucide-react";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { StaggerGroup, StaggerItem } from "@/components/animations/reveal";
 import { aiCapabilities } from "@/data/ai-solutions";
 
 export function AiSection() {
-  const reduced = useReducedMotion();
 
   return (
     <section className="relative overflow-hidden bg-surface py-24 lg:py-32">
@@ -37,7 +36,7 @@ export function AiSection() {
             className="max-w-3xl"
           />
           <motion.div
-            initial={reduced ? false : { opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}

@@ -3,6 +3,7 @@ import { siteConfig } from "@/data/site-config";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { IntroProvider } from "@/components/layout/preloader";
+import { CustomCursor } from "@/components/effects/custom-cursor";
 import { SmoothScroll } from "@/components/layout/smooth-scroll";
 import { CookieBanner } from "@/components/layout/cookie-banner";
 import "@/styles/globals.css";
@@ -132,6 +133,7 @@ export default function RootLayout({
             <Footer />
             <CookieBanner />
           </SmoothScroll>
+          <CustomCursor />
         </IntroProvider>
       </body>
     </html>

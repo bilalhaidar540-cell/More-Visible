@@ -31,15 +31,15 @@ export default function BlogPage() {
       />
 
       {/* featured post */}
-      <section className="bg-white py-16 lg:py-20">
+      <section className="bg-card py-16 lg:py-20">
         <div className="container-x">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-brand-gold">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-brand-red-dark">
             Latest article
           </p>
           <Reveal>
             <Link
               href={`/blog/${featured.slug}`}
-              className="group mt-6 grid items-center gap-10 overflow-hidden rounded-[28px] border border-brand-ink/8 bg-brand-mist/50 p-6 transition-all duration-500 hover:border-brand-yellow hover:shadow-[0_32px_80px_rgba(23,23,23,0.12)] lg:grid-cols-2 lg:p-8"
+              className="group mt-6 grid items-center gap-10 overflow-hidden rounded-[28px] border border-line bg-surface/50 p-6 transition-all duration-500 hover:border-brand-red hover:shadow-[0_32px_80px_rgba(23,23,23,0.12)] lg:grid-cols-2 lg:p-8"
             >
               <div className="relative aspect-[16/10] overflow-hidden rounded-2xl">
                 <Image
@@ -50,12 +50,12 @@ export default function BlogPage() {
                   className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
                   priority
                 />
-                <span className="absolute left-4 top-4 rounded-full bg-brand-yellow px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-brand-ink">
+                <span className="absolute left-4 top-4 rounded-[6px] bg-brand-red px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-white">
                   {featured.category}
                 </span>
               </div>
               <div>
-                <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-brand-ink/50">
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-fg/50">
                   <span className="flex items-center gap-1.5">
                     <Calendar className="h-3.5 w-3.5" />
                     {formatDate(featured.date)}
@@ -69,13 +69,13 @@ export default function BlogPage() {
                     {featured.author}
                   </span>
                 </div>
-                <h2 className="mt-4 font-display text-[clamp(1.6rem,3vw,2.3rem)] font-bold leading-tight tracking-tight text-brand-ink">
+                <h2 className="mt-4 font-display text-[clamp(1.6rem,3vw,2.3rem)] font-bold leading-tight tracking-tight text-fg">
                   {featured.title}
                 </h2>
-                <p className="mt-4 text-base leading-relaxed text-brand-ink/60">{featured.excerpt}</p>
-                <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand-ink">
+                <p className="mt-4 text-base leading-relaxed text-fg/60">{featured.excerpt}</p>
+                <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-fg">
                   Read article
-                  <ArrowUpRight className="h-4 w-4 text-brand-gold transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
+                  <ArrowUpRight className="h-4 w-4 text-brand-red-dark transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
                 </span>
               </div>
             </Link>
@@ -84,7 +84,7 @@ export default function BlogPage() {
       </section>
 
       {/* grid */}
-      <section className="bg-brand-mist py-16 lg:py-24">
+      <section className="bg-surface py-16 lg:py-24">
         <div className="container-x">
           <SectionHeading eyebrow="More Insights" title="Keep *Learning*" className="max-w-2xl" />
           <div className="mt-12 grid gap-6 lg:grid-cols-3">
@@ -92,7 +92,7 @@ export default function BlogPage() {
               <Reveal key={post.slug} delay={(i % 3) * 0.08}>
                 <Link
                   href={`/blog/${post.slug}`}
-                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-brand-ink/8 bg-white transition-all duration-500 hover:-translate-y-2 hover:border-brand-yellow hover:shadow-[0_28px_70px_rgba(23,23,23,0.12)]"
+                  className="group flex h-full flex-col overflow-hidden rounded-[6px] border border-line bg-card transition-all duration-500 hover:-translate-y-2 hover:border-brand-red hover:shadow-[0_28px_70px_rgba(23,23,23,0.12)]"
                 >
                   <div className="relative h-52 overflow-hidden">
                     <Image
@@ -102,12 +102,12 @@ export default function BlogPage() {
                       sizes="(max-width: 1024px) 90vw, 28vw"
                       className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-107"
                     />
-                    <span className="absolute left-4 top-4 rounded-full bg-brand-yellow px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-brand-ink">
+                    <span className="absolute left-4 top-4 rounded-[6px] bg-brand-red px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-white">
                       {post.category}
                     </span>
                   </div>
                   <div className="flex flex-1 flex-col p-6">
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-medium text-brand-ink/45">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-medium text-fg/45">
                       <span className="flex items-center gap-1.5">
                         <Calendar className="h-3 w-3" />
                         {formatDate(post.date)}
@@ -117,13 +117,13 @@ export default function BlogPage() {
                         {post.readTime}
                       </span>
                     </div>
-                    <h3 className="mt-3 font-display text-lg font-bold leading-snug tracking-tight text-brand-ink transition-colors group-hover:text-brand-gold">
+                    <h3 className="mt-3 font-display text-lg font-bold leading-snug tracking-tight text-fg transition-colors group-hover:text-brand-red-dark">
                       {post.title}
                     </h3>
-                    <p className="mt-2.5 flex-1 text-sm leading-relaxed text-brand-ink/55">{post.excerpt}</p>
-                    <div className="mt-5 flex items-center gap-2 text-sm font-semibold text-brand-ink">
+                    <p className="mt-2.5 flex-1 text-sm leading-relaxed text-fg/55">{post.excerpt}</p>
+                    <div className="mt-5 flex items-center gap-2 text-sm font-semibold text-fg">
                       Read article
-                      <ArrowUpRight className="h-4 w-4 text-brand-gold transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
+                      <ArrowUpRight className="h-4 w-4 text-brand-red-dark transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
                     </div>
                   </div>
                 </Link>

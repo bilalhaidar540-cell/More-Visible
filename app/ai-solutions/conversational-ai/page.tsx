@@ -95,7 +95,7 @@ export default function ConversationalAiPage() {
         highlights={["Website chat agents", "WhatsApp bots", "Lead qualification", "Human handoff"]}
       />
 
-      <section className="bg-white py-20 lg:py-28">
+      <section className="bg-card py-20 lg:py-28">
         <div className="container-x grid gap-12 lg:grid-cols-2 lg:gap-20">
           <div>
             <SectionHeading
@@ -104,7 +104,7 @@ export default function ConversationalAiPage() {
               description="Most website visitors have questions at the moment they're ready to decide — and most leave without asking. Conversational AI closes that gap instantly, politely and profitably."
             />
             <Reveal delay={0.12}>
-              <p className="mt-6 text-base leading-relaxed text-brand-ink/65">
+              <p className="mt-6 text-base leading-relaxed text-fg/65">
                 We design agents that sound like your brand, know your offerings and respect
                 your customers&apos; time. Routine questions resolved instantly; valuable
                 conversations handed to your team with full context.
@@ -119,8 +119,8 @@ export default function ConversationalAiPage() {
                   "Continuous improvement from real transcripts",
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-3">
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand-gold" />
-                    <span className="text-[15px] font-medium text-brand-ink/80">{item}</span>
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand-red-dark" />
+                    <span className="text-[15px] font-medium text-fg/80">{item}</span>
                   </li>
                 ))}
               </ul>
@@ -142,12 +142,12 @@ export default function ConversationalAiPage() {
               { icon: Clock, label: "Zero wait time", desc: "Instant answers at any hour" },
             ].map((item, i) => (
               <Reveal key={item.label} delay={i * 0.08}>
-                <div className="flex h-full flex-col rounded-2xl border border-brand-ink/8 bg-brand-mist p-6">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-yellow text-brand-ink">
+                <div className="flex h-full flex-col rounded-2xl border border-line bg-surface p-6">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-red text-white">
                     <item.icon className="h-5 w-5" />
                   </span>
-                  <h3 className="mt-4 font-display text-base font-bold text-brand-ink">{item.label}</h3>
-                  <p className="mt-1 text-xs text-brand-ink/55">{item.desc}</p>
+                  <h3 className="mt-4 font-display text-base font-bold text-fg">{item.label}</h3>
+                  <p className="mt-1 text-xs text-fg/55">{item.desc}</p>
                 </div>
               </Reveal>
             ))}
@@ -155,15 +155,15 @@ export default function ConversationalAiPage() {
         </div>
       </section>
 
-      <section className="bg-brand-mist py-20 lg:py-28">
+      <section className="bg-surface py-20 lg:py-28">
         <div className="container-x">
           <SectionHeading eyebrow="Capabilities" title="What Our Agents *Do*" className="max-w-2xl" />
           <StaggerGroup className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {features.map((f) => (
               <StaggerItem key={f.title}>
-                <div className="h-full rounded-2xl border border-brand-ink/8 bg-white p-7 transition-all duration-500 hover:-translate-y-2 hover:border-brand-yellow">
-                  <h3 className="font-display text-lg font-bold text-brand-ink">{f.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-brand-ink/60">{f.text}</p>
+                <div className="h-full rounded-[6px] border border-line bg-card p-7 transition-all duration-500 hover:-translate-y-2 hover:border-brand-red">
+                  <h3 className="font-display text-lg font-bold text-fg">{f.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-fg/60">{f.text}</p>
                 </div>
               </StaggerItem>
             ))}
@@ -171,38 +171,38 @@ export default function ConversationalAiPage() {
         </div>
       </section>
 
-      <section className="bg-brand-ink py-16 lg:py-20">
+      <section className="bg-surface py-16 lg:py-20">
         <div className="container-x">
-          <div className="grid gap-px overflow-hidden rounded-2xl bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-px overflow-hidden rounded-2xl bg-line sm:grid-cols-2 lg:grid-cols-4">
             {stats.map((stat) => (
-              <div key={stat.label} className="bg-brand-ink p-8">
-                <p className="font-display text-4xl font-bold leading-none text-brand-yellow">
+              <div key={stat.label} className="bg-surface p-8">
+                <p className="font-display text-4xl font-bold leading-none text-brand-red">
                   <Counter value={stat.value} suffix={stat.suffix} />
                 </p>
-                <p className="mt-3 text-sm text-white/60">{stat.label}</p>
+                <p className="mt-3 text-sm text-muted">{stat.label}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="bg-white py-20 lg:py-28">
+      <section className="bg-card py-20 lg:py-28">
         <div className="container-x grid gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
           <div>
             <SectionHeading eyebrow="FAQ" title="Conversational AI — *Questions, Answered*" />
             <Reveal delay={0.15}>
-              <div className="mt-8 rounded-2xl border border-brand-ink/8 bg-brand-mist p-7">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-gold">
+              <div className="mt-8 rounded-2xl border border-line bg-surface p-7">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-red-dark">
                   Related services
                 </p>
                 <div className="mt-4 flex flex-col gap-2.5">
-                  <Link href="/ai-solutions" className="link-underline text-sm font-semibold text-brand-ink">
+                  <Link href="/ai-solutions" className="link-underline text-sm font-semibold text-fg">
                     All AI Solutions
                   </Link>
-                  <Link href="/lead-generation" className="link-underline text-sm font-semibold text-brand-ink">
+                  <Link href="/lead-generation" className="link-underline text-sm font-semibold text-fg">
                     Lead Generation
                   </Link>
-                  <Link href="/marketing-automation" className="link-underline text-sm font-semibold text-brand-ink">
+                  <Link href="/marketing-automation" className="link-underline text-sm font-semibold text-fg">
                     Marketing Automation
                   </Link>
                 </div>

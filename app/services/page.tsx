@@ -52,7 +52,7 @@ export default function ServicesPage() {
       />
 
       {/* Pillars */}
-      <section className="bg-white py-20 lg:py-28">
+      <section className="bg-card py-20 lg:py-28">
         <div className="container-x">
           <SectionHeading
             eyebrow="The Full Stack"
@@ -65,11 +65,11 @@ export default function ServicesPage() {
               <Reveal key={p.title} delay={i * 0.08}>
                 <Link
                   href={p.href}
-                  className="group flex h-full flex-col rounded-2xl border border-brand-ink/8 bg-brand-mist/60 p-7 transition-all duration-500 hover:-translate-y-2 hover:border-brand-yellow hover:bg-white hover:shadow-[0_26px_60px_rgba(23,23,23,0.1)]"
+                  className="group flex h-full flex-col rounded-[6px] border border-line bg-surface/60 p-7 transition-all duration-500 hover:-translate-y-2 hover:border-brand-red hover:bg-card hover:shadow-[0_26px_60px_rgba(23,23,23,0.1)]"
                 >
-                  <h3 className="font-display text-xl font-bold text-brand-ink">{p.title}</h3>
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-brand-ink/60">{p.text}</p>
-                  <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand-gold">
+                  <h3 className="font-display text-xl font-bold text-fg">{p.title}</h3>
+                  <p className="mt-3 flex-1 text-sm leading-relaxed text-fg/60">{p.text}</p>
+                  <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand-red-dark">
                     Explore
                     <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
                   </span>
@@ -81,7 +81,7 @@ export default function ServicesPage() {
       </section>
 
       {/* All services grid */}
-      <section className="bg-brand-mist py-20 lg:py-28">
+      <section className="bg-surface py-20 lg:py-28">
         <div className="container-x">
           <SectionHeading
             eyebrow="All Services"
@@ -95,13 +95,12 @@ export default function ServicesPage() {
       </section>
 
       {/* Engagement model */}
-      <section className="bg-brand-ink py-20 lg:py-28">
+      <section className="bg-surface py-20 lg:py-28">
         <div className="container-x grid gap-12 lg:grid-cols-2 lg:gap-20">
           <div>
             <SectionHeading
               eyebrow="How We Engage"
               title="Flexible Models. *Serious Standards.*"
-              theme="dark"
               description="Every engagement includes a dedicated strategist, transparent reporting and senior oversight — whatever the shape."
             />
           </div>
@@ -125,11 +124,11 @@ export default function ServicesPage() {
               },
             ].map((model, i) => (
               <Reveal key={model.title} delay={i * 0.08}>
-                <div className="flex items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-6">
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand-yellow" />
+                <div className="flex items-start gap-4 rounded-2xl border border-line bg-fg/[0.04] p-6">
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand-red" />
                   <div>
-                    <h3 className="font-display text-lg font-bold text-white">{model.title}</h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-white/55">{model.text}</p>
+                    <h3 className="font-display text-lg font-bold text-fg">{model.title}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-muted">{model.text}</p>
                   </div>
                 </div>
               </Reveal>
@@ -139,7 +138,7 @@ export default function ServicesPage() {
       </section>
 
       {/* FAQ */}
-      <section className="bg-white py-20 lg:py-28">
+      <section className="bg-card py-20 lg:py-28">
         <div className="container-x grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <div>
             <SectionHeading eyebrow="FAQ" title="Common *Questions*" />

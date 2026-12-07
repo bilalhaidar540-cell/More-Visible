@@ -52,7 +52,7 @@ export const caseStudies: CaseStudy[] = [
       { value: "45+", label: "Top-10 keyword positions" },
     ],
     image: "/images/case-northbay.jpg",
-    color: "#FFC400",
+    color: "#E32636",
     featured: true,
   },
   {
@@ -79,7 +79,7 @@ export const caseStudies: CaseStudy[] = [
       { value: "190+", label: "New five-star reviews" },
     ],
     image: "/images/case-medora.jpg",
-    color: "#FFC400",
+    color: "#E32636",
     featured: true,
   },
   {
@@ -106,7 +106,7 @@ export const caseStudies: CaseStudy[] = [
       { value: "3.9x", label: "Return on ad spend" },
     ],
     image: "/images/case-finbridge.jpg",
-    color: "#FFC400",
+    color: "#E32636",
     featured: true,
   },
   {
@@ -133,7 +133,7 @@ export const caseStudies: CaseStudy[] = [
       { value: "−22%", label: "Third-party commission share" },
     ],
     image: "/images/case-casaverde.jpg",
-    color: "#FFC400",
+    color: "#E32636",
   },
   {
     slug: "lumina-saas",
@@ -159,7 +159,7 @@ export const caseStudies: CaseStudy[] = [
       { value: "+44%", label: "Organic demo requests" },
     ],
     image: "/images/case-lumina.jpg",
-    color: "#FFC400",
+    color: "#E32636",
   },
   {
     slug: "vantage-industrial",
@@ -185,7 +185,7 @@ export const caseStudies: CaseStudy[] = [
       { value: "−45%", label: "Bounce rate on product pages" },
     ],
     image: "/images/case-vantage.jpg",
-    color: "#FFC400",
+    color: "#E32636",
   },
   {
     slug: "elara-education",
@@ -211,7 +211,7 @@ export const caseStudies: CaseStudy[] = [
       { value: "12", label: "Video stories produced" },
     ],
     image: "/images/case-elara.jpg",
-    color: "#FFC400",
+    color: "#E32636",
   },
   {
     slug: "urbanbasket-ecommerce",
@@ -237,7 +237,7 @@ export const caseStudies: CaseStudy[] = [
       { value: "4.6x", label: "Return on ad spend" },
     ],
     image: "/images/case-urbanbasket.jpg",
-    color: "#FFC400",
+    color: "#E32636",
   },
 ];
 

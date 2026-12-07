@@ -49,20 +49,20 @@ export function Breadcrumbs({
                   href={item.href}
                   className={`transition-colors ${
                     theme === "dark"
-                      ? "text-white/50 hover:text-brand-yellow"
-                      : "text-brand-ink/45 hover:text-brand-gold"
+                      ? "text-white/50 hover:text-brand-red"
+                      : "text-fg/45 hover:text-brand-red-dark"
                   }`}
                 >
                   {item.label}
                 </Link>
               ) : (
-                <span className={theme === "dark" ? "text-white/85" : "text-brand-ink/80"}>
+                <span className={theme === "dark" ? "text-white/85" : "text-fg/80"}>
                   {item.label}
                 </span>
               )}
               {!isLast && (
                 <ChevronRight
-                  className={`h-3 w-3 ${theme === "dark" ? "text-white/25" : "text-brand-ink/25"}`}
+                  className={`h-3 w-3 ${theme === "dark" ? "text-white/25" : "text-fg/25"}`}
                 />
               )}
             </span>

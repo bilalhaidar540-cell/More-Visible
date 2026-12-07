@@ -26,7 +26,7 @@ export default function IndustriesPage() {
         highlights={industries.map((i) => i.shortTitle)}
       />
 
-      <section className="bg-white py-20 lg:py-28">
+      <section className="bg-card py-20 lg:py-28">
         <div className="container-x">
           <SectionHeading
             eyebrow="Sector Expertise"
@@ -39,26 +39,26 @@ export default function IndustriesPage() {
               <StaggerItem key={industry.slug}>
                 <Link
                   href={`/industries/${industry.slug}`}
-                  className="group flex h-full flex-col rounded-3xl border border-brand-ink/8 bg-brand-mist/50 p-7 transition-all duration-500 hover:-translate-y-2 hover:border-brand-yellow hover:bg-white hover:shadow-[0_28px_70px_rgba(23,23,23,0.12)]"
+                  className="group flex h-full flex-col rounded-[6px] border border-line bg-surface/50 p-7 transition-all duration-500 hover:-translate-y-2 hover:border-brand-red hover:bg-card hover:shadow-[0_28px_70px_rgba(23,23,23,0.12)]"
                 >
                   <div className="flex items-start justify-between">
-                    <span className="font-display text-sm font-bold tabular-nums text-brand-ink/30 transition-colors group-hover:text-brand-gold">
+                    <span className="font-display text-sm font-bold tabular-nums text-fg/30 transition-colors group-hover:text-brand-red-dark">
                       {industry.num}
                     </span>
-                    <span className="flex h-10 w-10 items-center justify-center rounded-full border border-brand-ink/10 text-brand-ink transition-all duration-500 group-hover:rotate-45 group-hover:border-brand-yellow group-hover:bg-brand-yellow">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full border border-line text-fg transition-all duration-500 group-hover:rotate-45 group-hover:border-brand-red group-hover:bg-brand-red">
                       <ArrowUpRight className="h-4 w-4" />
                     </span>
                   </div>
-                  <h2 className="mt-5 font-display text-xl font-bold tracking-tight text-brand-ink">
+                  <h2 className="mt-5 font-display text-xl font-bold tracking-tight text-fg">
                     {industry.title}
                   </h2>
-                  <p className="mt-3 text-sm leading-relaxed text-brand-ink/60">{industry.tagline}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-fg/60">{industry.tagline}</p>
                   <div className="mt-5 flex flex-1 flex-col justify-end">
                     <div className="flex flex-wrap gap-1.5">
                       {industry.services.slice(0, 3).map((s) => (
                         <span
                           key={s}
-                          className="rounded-full bg-brand-yellow/12 px-2.5 py-1 text-[10px] font-semibold text-brand-gold"
+                          className="rounded-[6px] bg-brand-red/12 px-2.5 py-1 text-[10px] font-semibold text-brand-red-dark"
                         >
                           {s.replace(/-/g, " ")}
                         </span>
@@ -72,12 +72,11 @@ export default function IndustriesPage() {
         </div>
       </section>
 
-      <section className="bg-brand-ink py-20 lg:py-24">
+      <section className="bg-surface py-20 lg:py-24">
         <div className="container-x">
           <SectionHeading
             eyebrow="Cross-Industry Advantage"
             title="Experience That *Travels*"
-            theme="dark"
             description="Patterns discovered in one sector often unlock growth in another. Our teams share learnings across every engagement — you benefit from the whole portfolio of experience."
             className="max-w-2xl"
           />
@@ -97,9 +96,9 @@ export default function IndustriesPage() {
               },
             ].map((item, i) => (
               <Reveal key={item.title} delay={i * 0.1}>
-                <div className="h-full rounded-2xl border border-white/10 bg-white/[0.04] p-7">
-                  <h3 className="font-display text-lg font-bold text-white">{item.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-white/55">{item.text}</p>
+                <div className="h-full rounded-2xl border border-line bg-fg/[0.04] p-7">
+                  <h3 className="font-display text-lg font-bold text-fg">{item.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted">{item.text}</p>
                 </div>
               </Reveal>
             ))}

@@ -27,16 +27,16 @@ export default function TestimonialsPage() {
         highlights={["SEO & Content", "Performance Marketing", "Web Development", "AI Solutions"]}
       />
 
-      <section className="bg-brand-mist py-12">
+      <section className="bg-surface py-12">
         <div className="container-x flex flex-wrap items-center justify-between gap-4">
-          <p className="max-w-2xl text-sm leading-relaxed text-brand-ink/60">
-            <strong className="text-brand-ink">Demonstration notice:</strong> {siteConfig.demoNotice}
+          <p className="max-w-2xl text-sm leading-relaxed text-fg/60">
+            <strong className="text-fg">Demonstration notice:</strong> {siteConfig.demoNotice}
           </p>
           <DemoPill label="Demo testimonials" />
         </div>
       </section>
 
-      <section className="bg-white py-16 lg:py-24">
+      <section className="bg-card py-16 lg:py-24">
         <div className="container-x">
           <SectionHeading
             eyebrow="In Their Words"
@@ -46,30 +46,30 @@ export default function TestimonialsPage() {
           <StaggerGroup className="mt-14 grid gap-6 lg:grid-cols-2">
             {testimonials.map((t) => (
               <StaggerItem key={t.id}>
-                <figure className="relative flex h-full flex-col overflow-hidden rounded-3xl border border-brand-ink/8 bg-brand-mist/50 p-8 transition-all duration-500 hover:-translate-y-2 hover:border-brand-yellow hover:bg-white hover:shadow-[0_28px_70px_rgba(23,23,23,0.1)]">
-                  <Quote className="absolute right-6 top-6 h-12 w-12 text-brand-yellow/20" aria-hidden />
+                <figure className="relative flex h-full flex-col overflow-hidden rounded-[6px] border border-line bg-surface/50 p-8 transition-all duration-500 hover:-translate-y-2 hover:border-brand-red hover:bg-card hover:shadow-[0_28px_70px_rgba(23,23,23,0.1)]">
+                  <Quote className="absolute right-6 top-6 h-12 w-12 text-brand-red/20" aria-hidden />
                   <div className="flex gap-1" aria-label={`${t.rating} out of 5 stars`}>
                     {Array.from({ length: t.rating }).map((_, s) => (
-                      <Star key={s} className="h-4 w-4 fill-brand-yellow text-brand-yellow" />
+                      <Star key={s} className="h-4 w-4 fill-brand-red text-brand-red" />
                     ))}
                   </div>
-                  <blockquote className="mt-5 flex-1 font-display text-lg font-medium leading-relaxed tracking-tight text-brand-ink">
+                  <blockquote className="mt-5 flex-1 font-display text-lg font-medium leading-relaxed tracking-tight text-fg">
                     &ldquo;{t.quote}&rdquo;
                   </blockquote>
-                  <figcaption className="mt-7 flex items-center gap-4 border-t border-brand-ink/8 pt-6">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-ink font-display text-sm font-bold text-brand-yellow">
+                  <figcaption className="mt-7 flex items-center gap-4 border-t border-line pt-6">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-surface font-display text-sm font-bold text-brand-red">
                       {t.name
                         .split(" ")
                         .map((w) => w[0])
                         .join("")}
                     </span>
                     <div>
-                      <p className="text-sm font-bold text-brand-ink">{t.name}</p>
-                      <p className="text-xs text-brand-ink/55">
+                      <p className="text-sm font-bold text-fg">{t.name}</p>
+                      <p className="text-xs text-fg/55">
                         {t.role} — {t.company}
                       </p>
                     </div>
-                    <span className="ml-auto rounded-full bg-brand-yellow/15 px-3.5 py-1.5 text-[11px] font-semibold text-brand-gold">
+                    <span className="ml-auto rounded-[6px] bg-brand-red/15 px-3.5 py-1.5 text-[11px] font-semibold text-brand-red-dark">
                       {t.service}
                     </span>
                   </figcaption>

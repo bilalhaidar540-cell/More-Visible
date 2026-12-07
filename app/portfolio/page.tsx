@@ -30,17 +30,17 @@ export default function PortfolioPage() {
         highlights={categories.slice(1)}
       />
 
-      <section className="bg-brand-mist py-12">
+      <section className="bg-surface py-12">
         <div className="container-x flex flex-wrap items-center justify-between gap-4">
-          <p className="text-sm text-brand-ink/60">
-            <strong className="text-brand-ink">{siteConfig.name} portfolio (demonstration):</strong>{" "}
-            replace these entries in <code className="rounded bg-white px-1.5 py-0.5 text-xs">/data/projects.ts</code>.
+          <p className="text-sm text-fg/60">
+            <strong className="text-fg">{siteConfig.name} portfolio (demonstration):</strong>{" "}
+            replace these entries in <code className="rounded bg-card px-1.5 py-0.5 text-xs">/data/projects.ts</code>.
           </p>
           <DemoPill />
         </div>
       </section>
 
-      <section className="bg-white py-16 lg:py-24">
+      <section className="bg-card py-16 lg:py-24">
         <div className="container-x">
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {portfolioItems.map((item, i) => (
@@ -72,7 +72,7 @@ export default function PortfolioPage() {
                         <p className="mt-1 text-sm text-white/65">{item.description}</p>
                       </div>
 
-                      <span className="absolute right-5 top-5 flex h-11 w-11 translate-y-2 items-center justify-center rounded-full bg-brand-yellow text-brand-ink opacity-0 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0 group-hover:opacity-100">
+                      <span className="absolute right-5 top-5 flex h-11 w-11 translate-y-2 items-center justify-center rounded-[6px] bg-brand-red text-white opacity-0 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0 group-hover:opacity-100">
                         <ArrowUpRight className="h-4.5 w-4.5" />
                       </span>
                     </div>

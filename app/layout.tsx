@@ -67,7 +67,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FFC400",
+  themeColor: "#E32636",
   width: "device-width",
   initialScale: 1,
 };
@@ -109,7 +109,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Theme + JS bootstrap: applies the saved (or system) theme
+            before first paint so there is no flash of the wrong theme. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{var t=localStorage.getItem('mv-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}if(t==='dark'){document.documentElement.classList.add('dark');}document.documentElement.style.colorScheme=t;}catch(e){}document.documentElement.classList.add('js');})();",
+          }}
+        />
+      </head>
       <body className="font-body antialiased">
         <script
           type="application/ld+json"

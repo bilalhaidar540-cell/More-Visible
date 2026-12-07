@@ -5,7 +5,7 @@
  *  More Visible — initial loading animation + opening handoff
  *
  *  Full-screen dark loader with the MV mark, a counting
- *  percentage and a yellow progress line. When ready it wipes
+ *  percentage and a red progress line. When ready it wipes
  *  upward in stacked panels, handing off seamlessly into the
  *  homepage hero opening sequence (see components/home/hero).
  *
@@ -139,7 +139,7 @@ export function IntroProvider({ children }: { children: ReactNode }) {
           >
             {/* ambient glow */}
             <div className="pointer-events-none absolute inset-0">
-              <div className="absolute left-1/2 top-1/2 h-[70vmin] w-[70vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-yellow/10 blur-[120px] animate-pulse-soft" />
+              <div className="absolute left-1/2 top-1/2 h-[70vmin] w-[70vmin] -translate-x-1/2 -translate-y-1/2 rounded-[6px] bg-brand-red/10 blur-[120px] animate-pulse-soft" />
             </div>
 
             {/* center: logo + wordmark */}
@@ -160,7 +160,7 @@ export function IntroProvider({ children }: { children: ReactNode }) {
                 <span className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
                   More Visible
                 </span>
-                <span className="mt-2 text-[10px] font-medium uppercase tracking-[0.34em] text-brand-yellow">
+                <span className="mt-2 text-[10px] font-medium uppercase tracking-[0.34em] text-brand-red">
                   Boost Your Online Presence
                 </span>
               </motion.div>
@@ -173,7 +173,7 @@ export function IntroProvider({ children }: { children: ReactNode }) {
                 className="h-px w-52 overflow-hidden bg-white/15 sm:w-64"
               >
                 <motion.div
-                  className="h-full bg-brand-yellow"
+                  className="h-full bg-brand-red"
                   style={{ width: `${progress}%` }}
                   transition={{ ease: "linear" }}
                 />
@@ -185,7 +185,7 @@ export function IntroProvider({ children }: { children: ReactNode }) {
               <span className="font-display text-[clamp(3rem,8vw,5.5rem)] font-bold leading-none tabular-nums text-white">
                 {Math.round(progress)}
               </span>
-              <span className="mb-1.5 font-display text-xl font-bold text-brand-yellow">%</span>
+              <span className="mb-1.5 font-display text-xl font-bold text-brand-red">%</span>
             </div>
 
             {/* loading caption */}
@@ -201,7 +201,7 @@ export function IntroProvider({ children }: { children: ReactNode }) {
                 <>
                   <motion.div
                     key="curtain-a"
-                    className="absolute inset-0 z-20 bg-brand-yellow"
+                    className="absolute inset-0 z-20 bg-brand-red"
                     initial={{ y: 0 }}
                     animate={{ y: "-100%" }}
                     transition={{ duration: 0.85, ease: [0.83, 0, 0.17, 1] }}

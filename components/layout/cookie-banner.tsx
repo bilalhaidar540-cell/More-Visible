@@ -42,15 +42,15 @@ export function CookieBanner() {
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           role="region"
           aria-label="Cookie notice"
-          className="fixed bottom-5 left-5 right-5 z-[70] mx-auto max-w-lg rounded-2xl border border-brand-ink/10 bg-white p-5 shadow-[0_24px_60px_rgba(23,23,23,0.18)] sm:left-auto sm:right-6 sm:mx-0"
+          className="fixed bottom-5 left-5 right-5 z-[70] mx-auto max-w-lg rounded-2xl border border-line bg-card p-5 shadow-[0_24px_60px_rgba(23,23,23,0.18)] sm:left-auto sm:right-6 sm:mx-0"
         >
           <div className="flex items-start gap-3.5">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-yellow/15 text-brand-gold">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[6px] bg-brand-red/15 text-brand-red-dark">
               <Cookie className="h-5 w-5" />
             </span>
             <div>
-              <p className="text-sm font-semibold text-brand-ink">Cookies</p>
-              <p className="mt-1 text-xs leading-relaxed text-brand-ink/60">
+              <p className="text-sm font-semibold text-fg">Cookies</p>
+              <p className="mt-1 text-xs leading-relaxed text-fg/60">
                 We use cookies to analyse site usage and improve your experience. You can accept
                 or reject non-essential cookies.
               </p>
@@ -58,14 +58,14 @@ export function CookieBanner() {
                 <button
                   type="button"
                   onClick={() => decide("rejected")}
-                  className="rounded-full border border-brand-ink/12 px-5 py-2 text-xs font-semibold text-brand-ink/70 transition-colors hover:border-brand-ink/30"
+                  className="rounded-[6px] border border-line px-5 py-2 text-xs font-semibold text-fg/70 transition-colors hover:border-line"
                 >
                   Reject
                 </button>
                 <button
                   type="button"
                   onClick={() => decide("accepted")}
-                  className="rounded-full bg-brand-ink px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-brand-gold hover:text-brand-ink"
+                  className="rounded-[6px] bg-fg px-5 py-2 text-xs font-semibold text-bg transition-colors hover:bg-brand-red-dark hover:text-white"
                 >
                   Accept
                 </button>

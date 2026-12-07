@@ -10,6 +10,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronDown, Menu, X, ArrowUpRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/ui/logo";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { mainNav, ctaNav } from "@/data/navigation";
 import { siteConfig } from "@/data/site-config";
 import { cn } from "@/lib/utils";
@@ -73,7 +74,7 @@ export function Header() {
           "fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
           transparent
             ? "bg-transparent py-4"
-            : "border-b border-brand-ink/8 bg-white/92 py-2.5 backdrop-blur-xl shadow-[0_8px_30px_rgba(23,23,23,0.06)]",
+            : "border-b border-line bg-card/92 py-2.5 backdrop-blur-xl shadow-[0_8px_30px_rgba(23,23,23,0.06)]",
         )}
       >
         <div className="container-x flex items-center justify-between gap-6">
@@ -108,12 +109,12 @@ export function Header() {
                     <Link
                       href={item.href}
                       className={cn(
-                        "relative flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-2 text-[13px] font-semibold tracking-tight transition-colors duration-300",
+                        "relative flex items-center gap-1 whitespace-nowrap rounded-[6px] px-3 py-2 text-[13px] font-semibold tracking-tight transition-colors duration-300",
                         transparent
                           ? "text-white/90 hover:text-white"
                           : active
-                            ? "text-brand-ink"
-                            : "text-brand-ink/70 hover:text-brand-ink",
+                            ? "text-fg"
+                            : "text-fg/70 hover:text-fg",
                       )}
                       aria-expanded={hasChildren ? openMenu === item.label : undefined}
                       onFocus={() => hasChildren && openWithDelay(item.label)}
@@ -128,7 +129,7 @@ export function Header() {
                         />
                       )}
                       {(active || (transparent && item.label === "Home")) && (
-                        <span className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-brand-yellow" />
+                        <span className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-brand-red" />
                       )}
                     </Link>
                   </motion.div>
@@ -143,24 +144,24 @@ export function Header() {
                         transition={{ duration: 0.35, ease: EASE }}
                         className="absolute left-1/2 top-full w-[min(46rem,84vw)] -translate-x-1/2 pt-3"
                       >
-                        <div className="overflow-hidden rounded-3xl border border-brand-ink/8 bg-white p-3 shadow-[0_30px_80px_rgba(23,23,23,0.14)]">
+                        <div className="overflow-hidden rounded-[6px] border border-line bg-card p-2 shadow-[0_30px_80px_rgba(23,23,23,0.14)]">
                           <div className={cn("grid gap-1", item.children!.length > 4 ? "grid-cols-2" : "grid-cols-1")}>
                             {item.children!.map((child, ci) => (
                               <Link
                                 key={child.href}
                                 href={child.href}
-                                className="group/child flex items-start gap-3 rounded-2xl p-3.5 transition-colors duration-300 hover:bg-brand-mist"
+                                className="group/child flex items-start gap-3 rounded-[6px] p-3.5 transition-colors duration-300 hover:bg-surface"
                               >
-                                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-yellow/15 font-display text-[11px] font-bold text-brand-gold transition-colors duration-300 group-hover/child:bg-brand-yellow group-hover/child:text-brand-ink">
+                                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-red/15 font-display text-[11px] font-bold text-brand-red-dark transition-colors duration-300 group-hover/child:bg-brand-red group-hover/child:text-white">
                                   {String(ci + 1).padStart(2, "0")}
                                 </span>
                                 <span className="flex-1">
-                                  <span className="flex items-center gap-1.5 text-sm font-semibold text-brand-ink">
+                                  <span className="flex items-center gap-1.5 text-sm font-semibold text-fg">
                                     {child.label}
                                     <ArrowUpRight className="h-3.5 w-3.5 -translate-x-1 opacity-0 transition-all duration-300 group-hover/child:translate-x-0 group-hover/child:opacity-100" />
                                   </span>
                                   {child.description && (
-                                    <span className="mt-0.5 block text-xs leading-relaxed text-brand-ink/55">
+                                    <span className="mt-0.5 block text-xs leading-relaxed text-fg/55">
                                       {child.description}
                                     </span>
                                   )}
@@ -188,12 +189,12 @@ export function Header() {
               <span
                 className={cn(
                   "inline-flex items-center gap-2 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors duration-300",
-                  transparent ? "bg-white/10 text-white/85" : "bg-brand-mist text-brand-ink/60",
+                  transparent ? "bg-white/10 text-white/85" : "bg-surface text-fg/60",
                 )}
               >
                 <span className="relative flex h-1.5 w-1.5">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-yellow opacity-70" />
-                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-brand-yellow" />
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-red opacity-70" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-brand-red" />
                 </span>
                 Pakistan · Serving Worldwide
               </span>
@@ -208,17 +209,15 @@ export function Header() {
               <Link
                 href={ctaNav.href}
                 className={cn(
-                  "group/cta relative inline-flex items-center gap-2 overflow-hidden whitespace-nowrap rounded-full px-6 py-3 text-[13px] font-bold tracking-tight transition-colors duration-300",
-                  transparent
-                    ? "bg-brand-yellow text-brand-ink"
-                    : "bg-brand-ink text-white hover:text-brand-ink",
+                  "group/cta relative inline-flex items-center gap-2 overflow-hidden whitespace-nowrap rounded-[6px] px-6 py-3 text-[13px] font-bold tracking-tight transition-colors duration-300",
+                  "bg-brand-red text-white",
                 )}
               >
                 <span
                   aria-hidden
                   className={cn(
-                    "absolute inset-0 translate-y-full rounded-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/cta:translate-y-0",
-                    transparent ? "bg-white" : "bg-brand-yellow",
+                    "absolute inset-0 translate-y-full rounded-[6px] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/cta:translate-y-0",
+                    "bg-brand-red-dark",
                   )}
                 />
                 <span className="relative z-10">{ctaNav.label}</span>
@@ -226,12 +225,14 @@ export function Header() {
               </Link>
             </motion.div>
 
+            <ThemeToggle variant={transparent ? "on-dark" : "default"} />
+
             {/* Mobile burger */}
             <button
               type="button"
               className={cn(
-                "flex h-11 w-11 items-center justify-center rounded-full transition-colors duration-300 lg:hidden",
-                transparent ? "bg-white/10 text-white" : "bg-brand-mist text-brand-ink",
+                "flex h-11 w-11 items-center justify-center rounded-[6px] transition-colors duration-300 lg:hidden",
+                transparent ? "bg-white/10 text-white" : "bg-surface text-fg",
               )}
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation menu"
@@ -255,14 +256,17 @@ export function Header() {
             <div className="flex min-h-full flex-col">
               <div className="flex items-center justify-between px-5 py-5">
                 <Logo variant="light" />
-                <button
-                  type="button"
-                  onClick={() => setMobileOpen(false)}
-                  aria-label="Close navigation menu"
-                  className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white"
-                >
-                  <X className="h-5 w-5" />
-                </button>
+                <div className="flex items-center gap-2">
+                  <ThemeToggle variant="on-dark" />
+                  <button
+                    type="button"
+                    onClick={() => setMobileOpen(false)}
+                    aria-label="Close navigation menu"
+                    className="flex h-11 w-11 items-center justify-center rounded-[6px] bg-white/10 text-white"
+                  >
+                    <X className="h-5 w-5" />
+                  </button>
+                </div>
               </div>
 
               <nav className="flex-1 px-5 pb-10" aria-label="Mobile navigation">
@@ -290,7 +294,7 @@ export function Header() {
                             aria-label={`Toggle ${item.label} submenu`}
                             aria-expanded={expanded}
                             onClick={() => setMobileSection(expanded ? null : item.label)}
-                            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white"
+                            className="flex h-10 w-10 items-center justify-center rounded-[6px] border border-white/15 text-white"
                           >
                             <ChevronDown className={cn("h-4 w-4 transition-transform duration-300", expanded && "rotate-180")} />
                           </button>
@@ -310,9 +314,9 @@ export function Header() {
                                 <Link
                                   key={child.href}
                                   href={child.href}
-                                  className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-[15px] font-medium text-white/70 transition-colors hover:bg-white/5 hover:text-brand-yellow"
+                                  className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-[15px] font-medium text-white/70 transition-colors hover:bg-white/5 hover:text-brand-red"
                                 >
-                                  <span className="h-1.5 w-1.5 rounded-full bg-brand-yellow" />
+                                  <span className="h-1.5 w-1.5 rounded-full bg-brand-red" />
                                   {child.label}
                                 </Link>
                               ))}
@@ -332,16 +336,16 @@ export function Header() {
                 >
                   <Link
                     href={ctaNav.href}
-                    className="flex items-center justify-center gap-2 rounded-full bg-brand-yellow px-7 py-4 text-base font-bold text-brand-ink"
+                    className="flex items-center justify-center gap-2 rounded-[6px] bg-brand-red px-7 py-4 text-base font-bold text-white"
                   >
                     {ctaNav.label}
                     <ArrowUpRight className="h-4 w-4" />
                   </Link>
                   <div className="flex flex-col gap-1.5 text-sm text-white/60">
-                    <a href={`mailto:${siteConfig.email}`} className="hover:text-brand-yellow">
+                    <a href={`mailto:${siteConfig.email}`} className="hover:text-brand-red">
                       {siteConfig.email}
                     </a>
-                    <a href={`tel:${siteConfig.phone}`} className="hover:text-brand-yellow">
+                    <a href={`tel:${siteConfig.phone}`} className="hover:text-brand-red">
                       {siteConfig.phoneDisplay}
                     </a>
                   </div>
@@ -371,7 +375,7 @@ function ScrollLine() {
   return (
     <div className="fixed inset-x-0 top-0 z-[55] h-[3px] bg-transparent">
       <div
-        className="h-full origin-left bg-brand-yellow transition-[width] duration-150 ease-linear"
+        className="h-full origin-left bg-brand-red transition-[width] duration-150 ease-linear"
         style={{ width: `${progress}%` }}
       />
     </div>

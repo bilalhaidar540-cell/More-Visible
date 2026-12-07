@@ -41,7 +41,7 @@ export function WhyChoose() {
   const reduced = useReducedMotion();
 
   return (
-    <section className="relative overflow-hidden bg-white py-24 lg:py-32">
+    <section className="relative overflow-hidden bg-card py-24 lg:py-32">
       <div className="container-x">
         <div className="grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           {/* left */}
@@ -54,7 +54,7 @@ export function WhyChoose() {
             <div className="mt-8">
               <DemoPill />
             </div>
-            <div aria-hidden className="mt-10 hidden h-40 w-40 rounded-full border-[10px] border-brand-yellow/20 lg:block" />
+            <div aria-hidden className="mt-10 hidden h-40 w-40 rounded-full border-[10px] border-brand-red/20 lg:block" />
           </div>
 
           {/* right — rows */}
@@ -68,8 +68,8 @@ export function WhyChoose() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-60px" }}
                   transition={{ duration: 0.65, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
-                  className={`border-t border-brand-ink/10 last:border-b ${
-                    isOpen ? "bg-brand-mist/70" : ""
+                  className={`border-t border-line last:border-b ${
+                    isOpen ? "bg-surface/70" : ""
                   } rounded-2xl transition-colors duration-500`}
                 >
                   <button
@@ -80,22 +80,22 @@ export function WhyChoose() {
                   >
                     <span
                       className={`font-display text-lg font-bold tabular-nums transition-colors duration-300 ${
-                        isOpen ? "text-brand-yellow" : "text-brand-ink/25"
+                        isOpen ? "text-brand-red" : "text-fg/25"
                       }`}
                     >
                       {reason.num}
                     </span>
                     <span className="flex-1">
-                      <span className="block font-display text-xl font-bold leading-snug tracking-tight text-brand-ink sm:text-2xl">
+                      <span className="block font-display text-xl font-bold leading-snug tracking-tight text-fg sm:text-2xl">
                         {reason.title}
                       </span>
-                      <span className="mt-1.5 block text-sm text-brand-ink/50">{reason.short}</span>
+                      <span className="mt-1.5 block text-sm text-fg/50">{reason.short}</span>
                     </span>
                     <span
                       className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                         isOpen
-                          ? "rotate-45 border-brand-yellow bg-brand-yellow text-brand-ink"
-                          : "border-brand-ink/15 text-brand-ink"
+                          ? "rotate-45 border-brand-red bg-brand-red text-white"
+                          : "border-line text-fg"
                       }`}
                     >
                       <Plus className="h-4 w-4" strokeWidth={2.2} />
@@ -110,7 +110,7 @@ export function WhyChoose() {
                         transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                         className="overflow-hidden"
                       >
-                        <p className="max-w-2xl px-6 pb-8 pl-[4.1rem] text-[15px] leading-relaxed text-brand-ink/65 sm:px-8">
+                        <p className="max-w-2xl px-6 pb-8 pl-[4.1rem] text-[15px] leading-relaxed text-fg/65 sm:px-8">
                           {reason.body}
                         </p>
                       </motion.div>

@@ -10,7 +10,7 @@ import type { ReactNode } from "react";
 interface SectionHeadingProps {
   eyebrow?: string;
   title: string;
-  /** Words wrapped in *asterisks* render with the brand-yellow highlight */
+  /** Words wrapped in *asterisks* render with the brand-red highlight */
   description?: string;
   align?: "left" | "center";
   theme?: "light" | "dark";
@@ -37,7 +37,7 @@ export function SectionHeading({
   parts.forEach((part, i) => {
     if (part.startsWith("*") && part.endsWith("*")) {
       lines.push(
-        <span key={i} className="text-brand-yellow">
+        <span key={i} className="text-brand-red">
           {part.slice(1, -1)}
         </span>,
       );
@@ -54,15 +54,15 @@ export function SectionHeading({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className={`mb-4 inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.24em] ${isDark ? "text-brand-yellow" : "text-brand-gold"}`}
+          className={`mb-4 inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.24em] ${isDark ? "text-brand-red" : "text-brand-red-dark"}`}
         >
-          <span className={`h-px w-8 ${isDark ? "bg-brand-yellow" : "bg-brand-gold"}`} />
+          <span className={`h-px w-8 ${isDark ? "bg-brand-red" : "bg-brand-red-dark"}`} />
           {eyebrow}
         </motion.p>
       )}
       <h2
         className={`font-display text-[clamp(2rem,4.5vw,3.5rem)] font-bold leading-[1.05] tracking-tight ${
-          isDark ? "text-white" : "text-brand-ink"
+          isDark ? "text-white" : "text-fg"
         }`}
       >
         <MaskedLines lines={lines} active />
@@ -74,7 +74,7 @@ export function SectionHeading({
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
           className={`mt-6 max-w-2xl text-base leading-relaxed sm:text-lg ${
-            isDark ? "text-white/70" : "text-brand-ink/65"
+            isDark ? "text-white/70" : "text-fg/65"
           } ${align === "center" ? "mx-auto" : ""}`}
         >
           {description}

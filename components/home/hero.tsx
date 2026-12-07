@@ -2,25 +2,39 @@
 
 /**
  * ─────────────────────────────────────────────────────────────
- *  Homepage hero — opening animation sequence
+ *  Homepage — cinematic scroll-driven logo reveal + hero
  *
- *  Mirrors the reference opening style: masked headline lines
- *  rise into place, the visual panel un-clips from a zoomed
- *  state, floating analytics cards pop in around it and the
- *  marquee slides up at the end of the sequence.
+ *  Inspired by Canvas Digital's opening experience (behaviour
+ *  only — original implementation and branding):
  *
- *  The sequence starts the moment the preloader curtain lifts
- *  (see components/layout/preloader.tsx) — no jump, no flicker.
+ *  Stage 1 · A clean dark cinematic stage with subtle red
+ *            accents and a scroll cue.
+ *  Stage 2 · Scrolling scrubs the approved MV logo out of the
+ *            dark: it emerges, becomes prominent and settles
+ *            centre-stage with the brand name and tagline.
+ *  Stage 3 · The stage opens up and the homepage hero (headline,
+ *            message, CTAs, visual) reveals underneath.
+ *  Stage 4 · Normal scrolling continues into the homepage.
+ *
+ *  The logo sequence is synchronised with scroll position
+ *  (GSAP ScrollTrigger, scrubbed — works in both directions);
+ *  the hero reveal is a one-shot CSS animation triggered at the
+ *  hand-off, and never replays while scrolling.
+ *
+ *  Robustness: hero content is visible without JavaScript, the
+ *  intro collapses for prefers-reduced-motion and for repeat
+ *  visits within the session, and a try/catch fallback reveals
+ *  the hero if the animation system fails.
  * ─────────────────────────────────────────────────────────────
  */
 import Link from "next/link";
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { useReducedMotion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, MousePointerClick, Sparkles, TrendingUp, Users } from "lucide-react";
 import { useIntro } from "@/components/layout/preloader";
+import { LogoMark } from "@/components/ui/logo";
 import { Marquee } from "@/components/ui/marquee";
-
-const EASE = [0.16, 1, 0.3, 1] as const;
 
 const heroLines = ["Boost Your", "Online Presence."];
 
@@ -36,248 +50,436 @@ const marqueeItems = [
   "Conversion Optimization",
 ];
 
+type HeroState = "done" | "wait" | "play";
+
 export function Hero() {
   const reduced = useReducedMotion();
-  const { phase, skip } = useIntro();
-  // Start as soon as the loader is lifting (or instantly when skipped)
-  const started = reduced || skip || phase !== "loading";
+  const { skip } = useIntro();
+  const playing = !skip && !reduced;
+
+  const trackRef = useRef<HTMLElement>(null);
+  const playedRef = useRef(false);
+  // SSR renders "done" so the page is usable without JS; the
+  // opaque intro overlay covers the switch to "wait" on hydrate.
+  const [heroState, setHeroState] = useState<HeroState>("done");
+
+  // Manage the waiting state + header visibility stage
+  useEffect(() => {
+    const root = document.documentElement;
+    // deferred to a frame so the effect body only manages the DOM
+    const raf = requestAnimationFrame(() => {
+      if (!playing) {
+        delete root.dataset.introStage;
+        setHeroState("done");
+        return;
+      }
+      if (!playedRef.current) setHeroState("wait");
+      root.dataset.introStage = "overlay";
+    });
+    return () => {
+      cancelAnimationFrame(raf);
+      delete root.dataset.introStage;
+    };
+  }, [playing]);
+
+  // Scroll-scrubbed logo reveal (GSAP + ScrollTrigger)
+  useEffect(() => {
+    if (!playing || !trackRef.current) return;
+    let ctx: { revert: () => void } | undefined;
+    let cancelled = false;
+
+    const reveal = () => {
+      if (playedRef.current) return;
+      playedRef.current = true;
+      setHeroState("play");
+    };
+
+    (async () => {
+      try {
+        const gsapModule = await import("gsap");
+        const stModule = await import("gsap/ScrollTrigger");
+        if (cancelled) return;
+        const gsap = gsapModule.default;
+        const ScrollTrigger = stModule.ScrollTrigger;
+        gsap.registerPlugin(ScrollTrigger);
+
+        const q = gsap.utils.selector(trackRef);
+
+        ctx = gsap.context(() => {
+          const mm = gsap.matchMedia();
+          mm.add(
+            {
+              isDesktop: "(min-width: 768px)",
+              isMobile: "(max-width: 767px)",
+            },
+            (ctxMatch) => {
+              const isDesktop = Boolean(ctxMatch.conditions?.isDesktop);
+
+              // Initial cinematic state — faint ghost logo on a dark stage
+              gsap.set(q(".intro-logo"), {
+                opacity: 0.12,
+                scale: 0.84,
+                filter: "blur(7px)",
+              });
+              gsap.set(q(".intro-word-line"), { yPercent: 115 });
+              gsap.set(q(".intro-tag-line"), { yPercent: 115 });
+              gsap.set(q(".intro-rule"), { scaleX: 0 });
+
+              const tl = gsap.timeline({
+                scrollTrigger: {
+                  trigger: trackRef.current,
+                  start: "top top",
+                  end: "bottom bottom",
+                  scrub: 1,
+                  onUpdate: (self) => {
+                    const root = document.documentElement;
+                    if (self.progress >= 0.52) {
+                      root.dataset.introStage = "hero";
+                      reveal();
+                    } else if (playedRef.current) {
+                      // The intro plays once per visit — never replay it
+                      // when scrolling back up through the track.
+                      root.dataset.introStage = "hero";
+                      gsap.set(q("[data-intro-overlay]"), { opacity: 0 });
+                      gsap.set(q(".intro-hint"), { opacity: 0 });
+                    } else {
+                      root.dataset.introStage = "overlay";
+                    }
+                  },
+                },
+              });
+
+              // Normalised timeline (total = 1) — driven by scroll
+              tl.to(q(".intro-hint"), { opacity: 0, y: -14, duration: 0.06 }, 0)
+                // Stage 2 — the logo emerges and becomes prominent
+                .to(
+                  q(".intro-logo"),
+                  {
+                    opacity: 1,
+                    scale: 1,
+                    filter: "blur(0px)",
+                    duration: 0.3,
+                    ease: "power2.out",
+                  },
+                  isDesktop ? 0.08 : 0.06,
+                )
+                .to(q(".intro-rule"), { scaleX: 1, duration: 0.12, ease: "power2.inOut" }, isDesktop ? 0.28 : 0.22)
+                .to(q(".intro-word-line"), { yPercent: 0, duration: 0.16, ease: "power2.out" }, isDesktop ? 0.3 : 0.24)
+                .to(q(".intro-tag-line"), { yPercent: 0, duration: 0.14, ease: "power2.out" }, isDesktop ? 0.36 : 0.3)
+                // settle
+                .to(q(".intro-logo-wrap"), { scale: 1.035, duration: 0.1, ease: "power1.inOut" }, 0.48)
+                // Stage 3 — the stage opens up into the homepage
+                .to(
+                  q(".intro-stage"),
+                  { scale: 0.965, y: -26, opacity: 0, duration: 0.18, ease: "power1.in" },
+                  isDesktop ? 0.6 : 0.55,
+                )
+                .to(
+                  q("[data-intro-overlay]"),
+                  { opacity: 0, duration: 0.2, ease: "power1.inOut" },
+                  isDesktop ? 0.6 : 0.55,
+                );
+            },
+          );
+        }, trackRef);
+      } catch {
+        // Animation system failed — make sure the visitor still gets the site
+        reveal();
+        const overlay = trackRef.current?.querySelector<HTMLElement>("[data-intro-overlay]");
+        if (overlay) overlay.style.display = "none";
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+      ctx?.revert();
+    };
+  }, [playing]);
 
   return (
-    <section className="relative flex min-h-[100svh] flex-col overflow-hidden bg-brand-ink text-white">
-      {/* ── background atmosphere ─────────────────────────── */}
-      <div aria-hidden className="pointer-events-none absolute inset-0">
-        <motion.div
-          initial={reduced ? false : { opacity: 0 }}
-          animate={started ? { opacity: 1 } : { opacity: 0 }}
-          transition={{ duration: 1.2 }}
-          className="absolute inset-0"
-        >
-          <div className="absolute -left-40 top-1/4 h-[560px] w-[560px] rounded-full bg-brand-yellow/10 blur-[160px] animate-pulse-soft" />
-          <div className="absolute -right-32 top-0 h-[420px] w-[420px] rounded-full bg-brand-gold/10 blur-[130px]" />
-          <div className="absolute bottom-0 left-1/2 h-[340px] w-[720px] -translate-x-1/2 rounded-full bg-brand-yellow/6 blur-[110px]" />
-          {/* fine grid */}
-          <div
-            className="absolute inset-0 opacity-[0.055]"
-            style={{
-              backgroundImage:
-                "linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)",
-              backgroundSize: "72px 72px",
-              maskImage: "radial-gradient(ellipse 90% 70% at 50% 30%, black 30%, transparent 75%)",
-            }}
-          />
-        </motion.div>
-      </div>
-
-      {/* ── main grid ─────────────────────────────────────── */}
-      <div className="container-x relative z-10 flex flex-1 items-center pb-16 pt-32 lg:pb-24 lg:pt-36">
-        <div className="grid w-full items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
-          {/* Left column — copy */}
-          <div>
-            {/* eyebrow */}
-            <motion.div
-              initial={reduced ? false : { opacity: 0, y: 20 }}
-              animate={started ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-              transition={{ duration: 0.7, delay: 0.1, ease: EASE }}
-              className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-white/12 bg-white/5 px-4 py-2 backdrop-blur-sm"
-            >
-              <Sparkles className="h-3.5 w-3.5 text-brand-yellow" />
-              <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/80">
-                Digital Marketing Agency · Pakistan → Worldwide
-              </span>
-            </motion.div>
-
-            {/* headline */}
-            <h1 className="font-display text-[clamp(3rem,8.2vw,6.6rem)] font-bold leading-[0.96] tracking-tight">
-              {heroLines.map((line, i) => (
-                <span key={i} className="line-mask">
-                  <motion.span
-                    className={`block ${i === 1 ? "text-brand-yellow" : ""}`}
-                    initial={reduced ? false : { y: "112%" }}
-                    animate={started ? { y: "0%" } : { y: "112%" }}
-                    transition={{ duration: 1.05, delay: 0.22 + i * 0.14, ease: EASE }}
-                  >
-                    {line}
-                  </motion.span>
-                </span>
-              ))}
-            </h1>
-
-            {/* rotating subline */}
-            <motion.p
-              initial={reduced ? false : { opacity: 0, y: 24 }}
-              animate={started ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
-              transition={{ duration: 0.8, delay: 0.55, ease: EASE }}
-              className="mt-7 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg"
-            >
-              More Visible is a results-driven digital marketing agency helping ambitious
-              brands worldwide win attention, traffic and revenue — through SEO, performance
-              media, AI-powered marketing and creative that compounds.
-            </motion.p>
-
-            {/* CTAs */}
-            <motion.div
-              initial={reduced ? false : { opacity: 0, y: 24 }}
-              animate={started ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
-              transition={{ duration: 0.8, delay: 0.68, ease: EASE }}
-              className="mt-9 flex flex-wrap items-center gap-4"
-            >
-              <Link
-                href="/contact"
-                className="group/cta relative inline-flex items-center gap-2.5 overflow-hidden rounded-full bg-brand-yellow px-8 py-4 text-[15px] font-bold text-brand-ink transition-transform duration-300 hover:-translate-y-1"
-              >
-                <span className="relative z-10">Get a Free Consultation</span>
-                <ArrowUpRight className="relative z-10 h-5 w-5 transition-transform duration-300 group-hover/cta:translate-x-1 group-hover/cta:-translate-y-1" />
-                <span
-                  aria-hidden
-                  className="absolute inset-0 translate-y-full rounded-full bg-white transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/cta:translate-y-0"
-                />
-              </Link>
-              <Link
-                href="/services"
-                className="group/cta2 inline-flex items-center gap-2.5 rounded-full border-2 border-white/18 px-8 py-4 text-[15px] font-bold text-white transition-all duration-300 hover:border-brand-yellow hover:text-brand-yellow"
-              >
-                Explore Our Services
-                <ArrowRight className="h-4.5 w-4.5 transition-transform duration-300 group-hover/cta2:translate-x-1.5" />
-              </Link>
-            </motion.div>
-
-            {/* capability chips */}
-            <motion.div
-              initial={reduced ? false : { opacity: 0 }}
-              animate={started ? { opacity: 1 } : { opacity: 0 }}
-              transition={{ duration: 0.9, delay: 0.9 }}
-              className="mt-10 flex flex-wrap gap-2.5"
-            >
-              {["Strategy-Led", "Data-Driven", "AI-Powered", "Global Delivery"].map((chip) => (
-                <span
-                  key={chip}
-                  className="rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-semibold tracking-wide text-white/60"
-                >
-                  {chip}
-                </span>
-              ))}
-            </motion.div>
-          </div>
-
-          {/* Right column — visual composition */}
-          <div className="relative mx-auto w-full max-w-xl lg:max-w-none">
-            {/* main visual */}
-            <motion.div
-              initial={reduced ? false : { clipPath: "inset(12% 12% 12% 12% round 28px)", scale: 1.16, opacity: 0 }}
-              animate={
-                started
-                  ? { clipPath: "inset(0% 0% 0% 0% round 28px)", scale: 1, opacity: 1 }
-                  : {}
-              }
-              transition={{ duration: 1.3, delay: 0.35, ease: EASE }}
-              className="relative aspect-[4/5] w-full overflow-hidden rounded-[28px] border border-white/10 sm:aspect-[5/5]"
-            >
-              <Image
-                src="/images/hero-visual.jpg"
-                alt="Digital marketing growth dashboard visualization"
-                fill
-                priority
-                sizes="(max-width: 1024px) 90vw, 44vw"
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-brand-ink/70 via-brand-ink/10 to-transparent" />
-
-              {/* inner progress widget */}
-              <motion.div
-                initial={reduced ? false : { opacity: 0, y: 26 }}
-                animate={started ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.8, delay: 1.15, ease: EASE }}
-                className="absolute bottom-5 left-5 right-5 rounded-2xl border border-white/12 bg-brand-ink/70 p-4 backdrop-blur-md"
-              >
-                <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.18em] text-white/60">
-                  <span>Organic Visibility</span>
-                  <span className="text-brand-yellow">Last 6 months</span>
-                </div>
-                <div className="mt-3 flex items-end gap-1.5">
-                  {[24, 32, 30, 44, 52, 61, 74, 88, 96].map((h, i) => (
-                    <motion.span
-                      key={i}
-                      initial={reduced ? false : { height: 0 }}
-                      animate={started ? { height: `${h}%` } : {}}
-                      transition={{ duration: 0.7, delay: 1.25 + i * 0.06, ease: EASE }}
-                      className="w-full rounded-t-md bg-brand-yellow/85"
-                      style={{ height: `${h}%` }}
-                    />
-                  ))}
-                </div>
-                <div className="mt-2.5 h-1 overflow-hidden rounded-full bg-white/10">
-                  <motion.div
-                    initial={reduced ? false : { width: "0%" }}
-                    animate={started ? { width: "78%" } : {}}
-                    transition={{ duration: 1.2, delay: 1.7, ease: EASE }}
-                    className="h-full rounded-full bg-brand-yellow"
-                  />
-                </div>
-              </motion.div>
-            </motion.div>
-
-            {/* floating cards */}
-            <motion.div
-              initial={reduced ? false : { opacity: 0, x: 30, y: -18, scale: 0.85 }}
-              animate={started ? { opacity: 1, x: 0, y: 0, scale: 1 } : {}}
-              transition={{ duration: 0.9, delay: 1.35, ease: EASE }}
-              className="absolute -right-2 top-8 hidden rounded-2xl border border-white/12 bg-white/10 p-4 shadow-[0_20px_50px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:block lg:-right-8"
-            >
-              <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-yellow text-brand-ink">
-                  <TrendingUp className="h-5 w-5" />
-                </span>
-                <div>
-                  <p className="text-xs font-semibold text-white/60">Avg. growth</p>
-                  <p className="font-display text-lg font-bold text-white">+124%</p>
-                </div>
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={reduced ? false : { opacity: 0, x: -26, y: 18, scale: 0.85 }}
-              animate={started ? { opacity: 1, x: 0, y: 0, scale: 1 } : {}}
-              transition={{ duration: 0.9, delay: 1.5, ease: EASE }}
-              className="absolute -left-2 top-1/3 hidden rounded-2xl border border-white/12 bg-white/10 p-4 shadow-[0_20px_50px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:block lg:-left-10"
-            >
-              <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-yellow text-brand-ink">
-                  <Users className="h-5 w-5" />
-                </span>
-                <div>
-                  <p className="text-xs font-semibold text-white/60">Qualified leads</p>
-                  <p className="font-display text-lg font-bold text-white">3,400+</p>
-                </div>
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={reduced ? false : { opacity: 0, y: 26, scale: 0.85 }}
-              animate={started ? { opacity: 1, y: 0, scale: 1 } : {}}
-              transition={{ duration: 0.9, delay: 1.62, ease: EASE }}
-              className="absolute -bottom-4 right-6 hidden items-center gap-2.5 rounded-full border border-brand-yellow/30 bg-brand-yellow px-5 py-2.5 shadow-[0_16px_40px_rgba(255,196,0,0.28)] sm:flex"
-            >
-              <MousePointerClick className="h-4 w-4 text-brand-ink" />
-              <span className="text-xs font-bold text-brand-ink">Built for conversions</span>
-            </motion.div>
+    <section
+      ref={trackRef}
+      data-intro-track={playing ? "" : undefined}
+      data-hero-state={heroState}
+      className={
+        playing
+          ? "relative h-[300vh] md:h-[320vh]"
+          : "relative flex min-h-[100svh] flex-col overflow-hidden"
+      }
+    >
+      <div
+        className={
+          playing
+            ? "sticky top-0 flex min-h-[100svh] flex-col overflow-hidden bg-bg text-fg"
+            : "relative flex min-h-[100svh] flex-1 flex-col overflow-hidden bg-bg text-fg"
+        }
+      >
+        {/* ── background atmosphere ─────────────────────────── */}
+        <div aria-hidden className="pointer-events-none absolute inset-0">
+          <div className="ha-anim ha-fade absolute inset-0" style={{ "--d": "0s" } as React.CSSProperties}>
+            <div className="absolute -left-40 top-1/4 h-[560px] w-[560px] rounded-full bg-brand-red/10 blur-[160px] animate-pulse-soft" />
+            <div className="absolute -right-32 top-0 h-[420px] w-[420px] rounded-full bg-brand-red-dark/10 blur-[130px]" />
+            <div className="absolute bottom-0 left-1/2 h-[340px] w-[720px] -translate-x-1/2 rounded-full bg-brand-red/6 blur-[110px]" />
+            {/* fine grid */}
+            <div
+              className="absolute inset-0 opacity-[0.06]"
+              style={{
+                backgroundImage:
+                  "linear-gradient(rgba(227,38,54,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(227,38,54,0.5) 1px, transparent 1px)",
+                backgroundSize: "72px 72px",
+                maskImage: "radial-gradient(ellipse 90% 70% at 50% 30%, black 30%, transparent 75%)",
+              }}
+            />
           </div>
         </div>
-      </div>
 
-      {/* ── bottom marquee band ───────────────────────────── */}
-      <motion.div
-        initial={reduced ? false : { y: 60, opacity: 0 }}
-        animate={started ? { y: 0, opacity: 1 } : {}}
-        transition={{ duration: 0.9, delay: 1.05, ease: EASE }}
-        className="relative z-10 border-t border-white/8 bg-brand-ink/80 py-5 backdrop-blur-sm"
-      >
-        <Marquee
-          items={marqueeItems}
-          separator={<span className="text-brand-yellow">✦</span>}
-          className="font-display text-sm font-semibold uppercase tracking-[0.26em] text-white/55"
-          speed="normal"
-        />
-      </motion.div>
+        {/* ── main grid ─────────────────────────────────────── */}
+        <div className="container-x relative z-10 flex flex-1 items-center pb-16 pt-32 lg:pb-24 lg:pt-36">
+          <div className="grid w-full items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
+            {/* Left column — copy */}
+            <div>
+              {/* eyebrow */}
+              <div
+                className="ha-anim ha-rise mb-7 inline-flex items-center gap-2.5 rounded-full border border-line bg-fg/5 px-4 py-2"
+                style={{ "--d": "0.1s" } as React.CSSProperties}
+              >
+                <Sparkles className="h-3.5 w-3.5 text-brand-red" />
+                <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-fg/75">
+                  Digital Marketing Agency · Pakistan → Worldwide
+                </span>
+              </div>
+
+              {/* headline */}
+              <h1 className="font-display text-[clamp(3rem,8.2vw,6.6rem)] font-bold leading-[0.96] tracking-tight">
+                {heroLines.map((line, i) => (
+                  <span key={i} className="line-mask">
+                    <span
+                      className={`ha-anim ha-line block ${i === 1 ? "text-brand-red" : ""}`}
+                      style={{ "--d": `${0.22 + i * 0.14}s` } as React.CSSProperties}
+                    >
+                      {line}
+                    </span>
+                  </span>
+                ))}
+              </h1>
+
+              {/* subline */}
+              <p
+                className="ha-anim ha-rise mt-7 max-w-xl text-base leading-relaxed text-muted sm:text-lg"
+                style={{ "--d": "0.55s" } as React.CSSProperties}
+              >
+                More Visible is a results-driven digital marketing agency helping ambitious
+                brands worldwide win attention, traffic and revenue — through SEO, performance
+                media, AI-powered marketing and creative that compounds.
+              </p>
+
+              {/* CTAs */}
+              <div
+                className="ha-anim ha-rise mt-9 flex flex-wrap items-center gap-4"
+                style={{ "--d": "0.68s" } as React.CSSProperties}
+              >
+                <Link
+                  href="/contact"
+                  className="group/cta relative inline-flex items-center gap-2.5 overflow-hidden rounded-[6px] bg-brand-red px-8 py-4 text-[15px] font-bold text-white transition-transform duration-300 hover:-translate-y-1"
+                >
+                  <span className="relative z-10">Get a Free Consultation</span>
+                  <ArrowUpRight className="relative z-10 h-5 w-5 transition-transform duration-300 group-hover/cta:translate-x-1 group-hover/cta:-translate-y-1" />
+                  <span
+                    aria-hidden
+                    className="absolute inset-0 translate-y-full rounded-[6px] bg-brand-red-dark transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/cta:translate-y-0"
+                  />
+                </Link>
+                <Link
+                  href="/services"
+                  className="group/cta2 inline-flex items-center gap-2.5 rounded-[6px] border-2 border-fg/15 px-8 py-4 text-[15px] font-bold text-fg transition-all duration-300 hover:border-brand-red hover:text-brand-red"
+                >
+                  Explore Our Services
+                  <ArrowRight className="h-4.5 w-4.5 transition-transform duration-300 group-hover/cta2:translate-x-1.5" />
+                </Link>
+              </div>
+
+              {/* capability chips */}
+              <div
+                className="ha-anim ha-fade mt-10 flex flex-wrap gap-2.5"
+                style={{ "--d": "0.9s" } as React.CSSProperties}
+              >
+                {["Strategy-Led", "Data-Driven", "AI-Powered", "Global Delivery"].map((chip) => (
+                  <span
+                    key={chip}
+                    className="rounded-full border border-line bg-fg/5 px-4 py-1.5 text-xs font-semibold tracking-wide text-muted"
+                  >
+                    {chip}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Right column — visual composition */}
+            <div className="relative mx-auto w-full max-w-xl lg:max-w-none">
+              {/* main visual */}
+              <div
+                className="ha-anim ha-clip relative aspect-[4/5] w-full overflow-hidden rounded-[28px] border border-line sm:aspect-[5/5]"
+                style={{ "--d": "0.35s" } as React.CSSProperties}
+              >
+                <Image
+                  src="/images/hero-visual.jpg"
+                  alt="Digital marketing growth dashboard visualization"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 90vw, 44vw"
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-brand-ink/70 via-brand-ink/10 to-transparent" />
+
+                {/* inner progress widget (over the image — stays dark) */}
+                <div
+                  className="ha-anim ha-rise absolute bottom-5 left-5 right-5 rounded-2xl border border-white/12 bg-brand-ink/70 p-4 backdrop-blur-md"
+                  style={{ "--d": "1.15s" } as React.CSSProperties}
+                >
+                  <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.18em] text-white/60">
+                    <span>Organic Visibility</span>
+                    <span className="text-brand-red-accent">Last 6 months</span>
+                  </div>
+                  <div className="mt-3 flex items-end gap-1.5">
+                    {[24, 32, 30, 44, 52, 61, 74, 88, 96].map((h, i) => (
+                      <span
+                        key={i}
+                        className="ha-anim ha-bar w-full rounded-t-md bg-brand-red/85"
+                        style={
+                          {
+                            "--h": `${h}%`,
+                            "--d": `${1.25 + i * 0.06}s`,
+                          } as React.CSSProperties
+                        }
+                      />
+                    ))}
+                  </div>
+                  <div className="mt-2.5 h-1 overflow-hidden rounded-full bg-white/10">
+                    <div
+                      className="ha-anim ha-grow h-full rounded-full bg-brand-red"
+                      style={{ "--w": "78%", "--d": "1.7s" } as React.CSSProperties}
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* floating cards */}
+              <div
+                className="ha-anim ha-pop absolute -right-2 top-8 hidden rounded-2xl border border-line bg-card p-4 shadow-[0_20px_50px_rgba(17,17,17,0.12)] sm:block lg:-right-8"
+                style={{ "--d": "1.35s" } as React.CSSProperties}
+              >
+                <div className="flex items-center gap-3">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-red text-white">
+                    <TrendingUp className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <p className="text-xs font-semibold text-muted">Avg. growth</p>
+                    <p className="font-display text-lg font-bold text-fg">+124%</p>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                className="ha-anim ha-pop absolute -left-2 top-1/3 hidden rounded-2xl border border-line bg-card p-4 shadow-[0_20px_50px_rgba(17,17,17,0.12)] sm:block lg:-left-10"
+                style={{ "--d": "1.5s" } as React.CSSProperties}
+              >
+                <div className="flex items-center gap-3">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-red text-white">
+                    <Users className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <p className="text-xs font-semibold text-muted">Qualified leads</p>
+                    <p className="font-display text-lg font-bold text-fg">3,400+</p>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                className="ha-anim ha-pop absolute -bottom-4 right-6 hidden items-center gap-2.5 rounded-full bg-brand-red px-5 py-2.5 shadow-[0_16px_40px_rgba(227,38,54,0.3)] sm:flex"
+                style={{ "--d": "1.62s" } as React.CSSProperties}
+              >
+                <MousePointerClick className="h-4 w-4 text-white" />
+                <span className="text-xs font-bold text-white">Built for conversions</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* ── bottom marquee band ───────────────────────────── */}
+        <div
+          className="ha-anim ha-rise relative z-10 border-t border-line bg-bg/80 py-5 backdrop-blur-sm"
+          style={{ "--d": "1.05s" } as React.CSSProperties}
+        >
+          <Marquee
+            items={marqueeItems}
+            separator={<span className="text-brand-red">✦</span>}
+            className="font-display text-sm font-semibold uppercase tracking-[0.26em] text-muted"
+            speed="normal"
+          />
+        </div>
+
+        {/* ── Stage 1–3: cinematic scroll-driven logo reveal ─── */}
+        {playing && (
+          <div
+            data-intro-overlay
+            className="pointer-events-none absolute inset-0 z-40 overflow-hidden bg-brand-ink"
+            aria-hidden
+          >
+            {/* dark atmosphere with subtle red accents */}
+            <div className="absolute inset-0">
+              <div className="absolute left-1/2 top-1/2 h-[86vmin] w-[86vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-red/10 blur-[130px]" />
+              <div className="absolute -left-32 bottom-0 h-[420px] w-[420px] rounded-full bg-brand-red-dark/12 blur-[120px]" />
+              <div
+                className="absolute inset-0 opacity-[0.08]"
+                style={{
+                  backgroundImage:
+                    "linear-gradient(rgba(227,38,54,0.6) 1px, transparent 1px), linear-gradient(90deg, rgba(227,38,54,0.6) 1px, transparent 1px)",
+                  backgroundSize: "72px 72px",
+                  maskImage: "radial-gradient(ellipse 80% 65% at 50% 50%, black 20%, transparent 80%)",
+                }}
+              />
+              <div className="noise absolute inset-0" />
+              {/* vignette */}
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_75%_65%_at_50%_50%,transparent_35%,rgba(0,0,0,0.55)_100%)]" />
+            </div>
+
+            {/* logo stage */}
+            <div className="intro-stage absolute inset-0 flex flex-col items-center justify-center gap-8 px-6">
+              <div className="intro-logo-wrap">
+                <div className="intro-logo">
+                  <LogoMark className="h-[clamp(76px,11vw,124px)] w-[clamp(76px,11vw,124px)] drop-shadow-[0_18px_60px_rgba(227,38,54,0.35)]" />
+                </div>
+              </div>
+              <div className="flex flex-col items-center gap-5">
+                <span className="line-mask">
+                  <span className="intro-word-line block font-display text-[clamp(2.1rem,5vw,3.6rem)] font-bold tracking-tight text-white">
+                    More Visible
+                  </span>
+                </span>
+                <span className="line-mask">
+                  <span className="intro-tag-line block text-[11px] font-medium uppercase tracking-[0.36em] text-white/55">
+                    Boost Your Online Presence
+                  </span>
+                </span>
+              </div>
+              <div className="intro-rule h-[2px] w-24 origin-center bg-brand-red" />
+            </div>
+
+            {/* scroll cue */}
+            <div className="intro-hint absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-3">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.32em] text-white/50">
+                Scroll to begin
+              </span>
+              <div className="relative h-10 w-[2px] overflow-hidden rounded-full bg-white/12">
+                <div
+                  className="h-4 w-full rounded-full bg-brand-red"
+                  style={{ animation: "hint-drop 1.7s ease-in-out infinite" }}
+                />
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
     </section>
   );
 }

@@ -87,20 +87,20 @@ export default function PrivacyPolicyPage() {
         compact
       />
 
-      <section className="bg-white py-16 lg:py-20">
+      <section className="bg-card py-16 lg:py-20">
         <div className="container-x">
-          <p className="mb-10 max-w-3xl text-sm text-brand-ink/55">
+          <p className="mb-10 max-w-3xl text-sm text-fg/55">
             Last updated: December 2026. This policy applies to the {siteConfig.name} website and
             services.
           </p>
           <div className="max-w-3xl">
             {sections.map((section) => (
               <section key={section.heading} className="mb-10">
-                <h2 className="font-display text-xl font-bold tracking-tight text-brand-ink sm:text-2xl">
+                <h2 className="font-display text-xl font-bold tracking-tight text-fg sm:text-2xl">
                   {section.heading}
                 </h2>
                 {section.paragraphs.map((para, i) => (
-                  <p key={i} className="mt-4 text-[15px] leading-[1.85] text-brand-ink/70">
+                  <p key={i} className="mt-4 text-[15px] leading-[1.85] text-fg/70">
                     {para}
                   </p>
                 ))}

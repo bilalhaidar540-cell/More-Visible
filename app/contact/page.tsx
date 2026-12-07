@@ -53,7 +53,7 @@ export default function ContactPage() {
       />
 
       {/* contact cards */}
-      <section className="bg-white pb-4 pt-16 lg:pt-20">
+      <section className="bg-card pb-4 pt-16 lg:pt-20">
         <div className="container-x">
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {[
@@ -87,27 +87,27 @@ export default function ContactPage() {
                   href={card.href}
                   target={card.href.startsWith("http") ? "_blank" : undefined}
                   rel={card.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                  className="group flex h-full flex-col rounded-2xl border border-brand-ink/8 bg-brand-mist/60 p-6 transition-all duration-500 hover:-translate-y-2 hover:border-brand-yellow hover:bg-white hover:shadow-[0_24px_60px_rgba(23,23,23,0.1)]"
+                  className="group flex h-full flex-col rounded-[6px] border border-line bg-surface/60 p-6 transition-all duration-500 hover:-translate-y-2 hover:border-brand-red hover:bg-card hover:shadow-[0_24px_60px_rgba(23,23,23,0.1)]"
                 >
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-yellow text-brand-ink">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-red text-white">
                     <card.icon className="h-5 w-5" />
                   </span>
-                  <p className="mt-4 text-xs font-semibold uppercase tracking-[0.16em] text-brand-ink/45">
+                  <p className="mt-4 text-xs font-semibold uppercase tracking-[0.16em] text-fg/45">
                     {card.label}
                   </p>
-                  <p className="mt-1.5 text-[15px] font-bold text-brand-ink">{card.value}</p>
+                  <p className="mt-1.5 text-[15px] font-bold text-fg">{card.value}</p>
                 </a>
               </Reveal>
             ))}
           </div>
 
-          <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-2 text-xs text-brand-ink/50">
+          <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-2 text-xs text-fg/50">
             <span className="flex items-center gap-2">
-              <Clock className="h-3.5 w-3.5 text-brand-gold" />
+              <Clock className="h-3.5 w-3.5 text-brand-red-dark" />
               {siteConfig.hours}
             </span>
             <span className="flex items-center gap-2">
-              <Globe2 className="h-3.5 w-3.5 text-brand-gold" />
+              <Globe2 className="h-3.5 w-3.5 text-brand-red-dark" />
               Serving clients worldwide
             </span>
           </div>
@@ -115,16 +115,16 @@ export default function ContactPage() {
       </section>
 
       {/* form + map */}
-      <section className="bg-white py-16 lg:py-20">
+      <section className="bg-card py-16 lg:py-20">
         <div className="container-x grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
           <Reveal>
-            <div className="rounded-[28px] border border-brand-ink/8 bg-brand-mist/50 p-7 sm:p-10">
-              <h2 className="font-display text-[clamp(1.7rem,3vw,2.3rem)] font-bold leading-tight tracking-tight text-brand-ink">
+            <div className="rounded-[28px] border border-line bg-surface/50 p-7 sm:p-10">
+              <h2 className="font-display text-[clamp(1.7rem,3vw,2.3rem)] font-bold leading-tight tracking-tight text-fg">
                 Book a free digital marketing consultation
               </h2>
-              <p className="mt-2.5 text-sm leading-relaxed text-brand-ink/55">
+              <p className="mt-2.5 text-sm leading-relaxed text-fg/55">
                 Tell us where you want to grow. Fields marked with{" "}
-                <span className="text-brand-gold">*</span> are required.
+                <span className="text-brand-red-dark">*</span> are required.
               </p>
               <div className="mt-8">
                 <ContactForm />
@@ -136,7 +136,7 @@ export default function ContactPage() {
             <Reveal delay={0.1}>
               <div>
                 <SectionHeading eyebrow="Our Office" title="Headquartered in *Pakistan*. Built for the World." />
-                <p className="mt-5 text-sm leading-relaxed text-brand-ink/60">
+                <p className="mt-5 text-sm leading-relaxed text-fg/60">
                   {siteConfig.address.line1}
                   <br />
                   {siteConfig.address.line2}
@@ -150,7 +150,7 @@ export default function ContactPage() {
                   href={siteConfig.address.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand-gold underline underline-offset-4"
+                  className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand-red-dark underline underline-offset-4"
                 >
                   Open in Google Maps →
                 </a>
@@ -158,7 +158,7 @@ export default function ContactPage() {
             </Reveal>
 
             <Reveal delay={0.18}>
-              <div className="overflow-hidden rounded-2xl border border-brand-ink/8 bg-brand-mist">
+              <div className="overflow-hidden rounded-2xl border border-line bg-surface">
                 <iframe
                   title="More Visible office location"
                   src="https://maps.google.com/maps?q=Gulberg%20III%20Lahore&t=&z=14&ie=UTF8&iwloc=&output=embed"
@@ -174,7 +174,7 @@ export default function ContactPage() {
       </section>
 
       {/* FAQ */}
-      <section className="bg-brand-mist py-16 lg:py-24">
+      <section className="bg-surface py-16 lg:py-24">
         <div className="container-x grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <div>
             <SectionHeading eyebrow="Before You Ask" title="Quick *Answers*" />

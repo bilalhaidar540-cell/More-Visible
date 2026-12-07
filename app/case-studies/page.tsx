@@ -28,11 +28,11 @@ export default function CaseStudiesPage() {
         highlights={["SEO & organic growth", "Paid performance", "Web & CRO", "AI & automation"]}
       />
 
-      <section className="bg-brand-mist py-16 lg:py-20">
+      <section className="bg-surface py-16 lg:py-20">
         <div className="container-x">
           <div className="flex flex-wrap items-center justify-between gap-5">
-            <p className="max-w-2xl text-sm leading-relaxed text-brand-ink/60">
-              <strong className="text-brand-ink">{siteConfig.name} demonstration content:</strong>{" "}
+            <p className="max-w-2xl text-sm leading-relaxed text-fg/60">
+              <strong className="text-fg">{siteConfig.name} demonstration content:</strong>{" "}
               {siteConfig.demoNotice}
             </p>
             <DemoPill label="All results are illustrative" />
@@ -40,14 +40,14 @@ export default function CaseStudiesPage() {
         </div>
       </section>
 
-      <section className="bg-white py-16 lg:py-24">
+      <section className="bg-card py-16 lg:py-24">
         <div className="container-x">
           <div className="grid gap-8 lg:grid-cols-2">
             {caseStudies.map((cs, i) => (
               <Reveal key={cs.slug} delay={(i % 2) * 0.1}>
                 <Link
                   href={`/case-studies/${cs.slug}`}
-                  className="group flex h-full flex-col overflow-hidden rounded-3xl border border-brand-ink/8 bg-white transition-all duration-500 hover:-translate-y-2 hover:border-brand-yellow hover:shadow-[0_32px_80px_rgba(23,23,23,0.13)]"
+                  className="group flex h-full flex-col overflow-hidden rounded-[6px] border border-line bg-card transition-all duration-500 hover:-translate-y-2 hover:border-brand-red hover:shadow-[0_32px_80px_rgba(23,23,23,0.13)]"
                 >
                   <div className="relative h-64 overflow-hidden">
                     <Image
@@ -60,7 +60,7 @@ export default function CaseStudiesPage() {
                     <div className="absolute inset-0 bg-gradient-to-t from-brand-ink/80 via-brand-ink/10 to-transparent" />
                     <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6">
                       <div>
-                        <span className="inline-flex rounded-full bg-brand-yellow px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-brand-ink">
+                        <span className="inline-flex rounded-[6px] bg-brand-red px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-white">
                           {cs.industry}
                         </span>
                         <p className="mt-2 text-xs font-semibold uppercase tracking-[0.16em] text-white/75">
@@ -72,23 +72,23 @@ export default function CaseStudiesPage() {
                   </div>
 
                   <div className="flex flex-1 flex-col p-7">
-                    <h2 className="font-display text-xl font-bold leading-snug tracking-tight text-brand-ink transition-colors duration-300 group-hover:text-brand-gold">
+                    <h2 className="font-display text-xl font-bold leading-snug tracking-tight text-fg transition-colors duration-300 group-hover:text-brand-red-dark">
                       {cs.title}
                     </h2>
-                    <p className="mt-3 text-sm leading-relaxed text-brand-ink/60">{cs.summary}</p>
+                    <p className="mt-3 text-sm leading-relaxed text-fg/60">{cs.summary}</p>
 
                     <div className="mt-6 grid grid-cols-2 gap-3">
                       {cs.stats.slice(0, 4).map((stat) => (
-                        <div key={stat.label} className="rounded-xl bg-brand-mist p-3.5">
-                          <p className="font-display text-xl font-bold text-brand-ink">{stat.value}</p>
-                          <p className="mt-0.5 text-[11px] leading-tight text-brand-ink/55">{stat.label}</p>
+                        <div key={stat.label} className="rounded-xl bg-surface p-3.5">
+                          <p className="font-display text-xl font-bold text-fg">{stat.value}</p>
+                          <p className="mt-0.5 text-[11px] leading-tight text-fg/55">{stat.label}</p>
                         </div>
                       ))}
                     </div>
 
-                    <div className="mt-6 flex items-center gap-2 text-sm font-semibold text-brand-ink">
+                    <div className="mt-6 flex items-center gap-2 text-sm font-semibold text-fg">
                       Read the case study
-                      <ArrowUpRight className="h-4 w-4 text-brand-gold transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
+                      <ArrowUpRight className="h-4 w-4 text-brand-red-dark transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
                     </div>
                   </div>
                 </Link>

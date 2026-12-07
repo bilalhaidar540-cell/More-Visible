@@ -77,7 +77,7 @@ export default function AboutPage() {
       />
 
       {/* Mission / vision */}
-      <section className="relative overflow-hidden bg-white py-20 lg:py-28">
+      <section className="relative overflow-hidden bg-card py-20 lg:py-28">
         <div className="container-x">
           <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
             <div>
@@ -86,7 +86,7 @@ export default function AboutPage() {
                 title="Make Great Businesses *Impossible to Overlook*"
               />
               <Reveal delay={0.1}>
-                <p className="mt-6 text-base leading-relaxed text-brand-ink/65">
+                <p className="mt-6 text-base leading-relaxed text-fg/65">
                   Our mission is simple: help outstanding businesses get the visibility they
                   deserve. We combine proven digital expertise with practical AI to turn
                   marketing investment into measurable growth — qualified leads, stronger
@@ -94,7 +94,7 @@ export default function AboutPage() {
                 </p>
               </Reveal>
               <Reveal delay={0.18}>
-                <p className="mt-4 text-base leading-relaxed text-brand-ink/65">
+                <p className="mt-4 text-base leading-relaxed text-fg/65">
                   From our base in {siteConfig.address.city}, {siteConfig.address.country}, we
                   work as an extension of teams across the world — bringing structure,
                   accountability and senior judgment to every engagement.
@@ -104,7 +104,7 @@ export default function AboutPage() {
             <div>
               <SectionHeading eyebrow="Our Vision" title="A World Where Marketing *Actually Pays Off*" />
               <Reveal delay={0.12}>
-                <p className="mt-6 text-base leading-relaxed text-brand-ink/65">
+                <p className="mt-6 text-base leading-relaxed text-fg/65">
                   We envision a market where businesses of any size can access enterprise-grade
                   digital strategy — where every campaign is traceable to revenue, every agency
                   relationship is built on trust, and AI makes marketing smarter without making
@@ -119,8 +119,8 @@ export default function AboutPage() {
                     "Technology in service of people — never the reverse",
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-3">
-                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand-gold" />
-                      <span className="text-[15px] font-medium text-brand-ink/80">{item}</span>
+                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand-red-dark" />
+                      <span className="text-[15px] font-medium text-fg/80">{item}</span>
                     </li>
                   ))}
                 </ul>
@@ -129,14 +129,14 @@ export default function AboutPage() {
           </div>
 
           {/* stats */}
-          <div className="mt-16 grid gap-px overflow-hidden rounded-2xl bg-brand-ink/8 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-16 grid gap-px overflow-hidden rounded-2xl bg-surface/8 sm:grid-cols-2 lg:grid-cols-4">
             {siteConfig.stats.map((stat) => (
-              <div key={stat.label} className="bg-brand-mist/60 p-8">
-                <p className="font-display text-4xl font-bold leading-none text-brand-ink">
+              <div key={stat.label} className="bg-surface/60 p-8">
+                <p className="font-display text-4xl font-bold leading-none text-fg">
                   <Counter value={stat.value} suffix={stat.suffix} />
                 </p>
-                <p className="mt-3 text-sm font-semibold text-brand-ink/75">{stat.label}</p>
-                <p className="mt-1 text-xs text-brand-ink/45">{stat.detail}</p>
+                <p className="mt-3 text-sm font-semibold text-fg/75">{stat.label}</p>
+                <p className="mt-1 text-xs text-fg/45">{stat.detail}</p>
               </div>
             ))}
           </div>
@@ -147,7 +147,7 @@ export default function AboutPage() {
       </section>
 
       {/* Visual band */}
-      <section className="relative overflow-hidden bg-brand-ink py-20 lg:py-24">
+      <section className="relative overflow-hidden bg-surface py-20 lg:py-24">
         <div className="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <div className="relative aspect-[16/11] overflow-hidden rounded-[28px]">
             <Image
@@ -163,13 +163,12 @@ export default function AboutPage() {
             <SectionHeading
               eyebrow="Why We Exist"
               title="Built for the Way *Modern Growth* Works"
-              theme="dark"
               description="Attention is fragmented, buyers self-educate, and AI is rewriting discovery. More Visible exists to help ambitious brands navigate that complexity with clarity — one integrated team, one growth plan, complete transparency."
             />
             <Reveal delay={0.15}>
               <Link
                 href="/careers"
-                className="group mt-8 inline-flex items-center gap-2.5 rounded-full bg-brand-yellow px-7 py-3.5 text-sm font-bold text-brand-ink transition-transform duration-300 hover:-translate-y-1"
+                className="group mt-8 inline-flex items-center gap-2.5 rounded-[6px] bg-brand-red px-7 py-3.5 text-sm font-bold text-white transition-transform duration-300 hover:-translate-y-1"
               >
                 Join Our Team
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
@@ -180,7 +179,7 @@ export default function AboutPage() {
       </section>
 
       {/* Values */}
-      <section className="bg-brand-mist py-20 lg:py-28">
+      <section className="bg-surface py-20 lg:py-28">
         <div className="container-x">
           <SectionHeading
             eyebrow="Our Values"
@@ -190,12 +189,12 @@ export default function AboutPage() {
           <StaggerGroup className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {values.map((v) => (
               <StaggerItem key={v.title}>
-                <div className="group h-full rounded-2xl border border-brand-ink/8 bg-white p-7 transition-all duration-500 hover:-translate-y-2 hover:border-brand-yellow">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-yellow/12 text-brand-gold transition-colors duration-500 group-hover:bg-brand-yellow group-hover:text-brand-ink">
+                <div className="group h-full rounded-[6px] border border-line bg-card p-7 transition-all duration-500 hover:-translate-y-2 hover:border-brand-red">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-red/12 text-brand-red-dark transition-colors duration-500 group-hover:bg-brand-red group-hover:text-white">
                     <v.icon className="h-5 w-5" />
                   </span>
-                  <h3 className="mt-5 font-display text-lg font-bold text-brand-ink">{v.title}</h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-brand-ink/60">{v.text}</p>
+                  <h3 className="mt-5 font-display text-lg font-bold text-fg">{v.title}</h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-fg/60">{v.text}</p>
                 </div>
               </StaggerItem>
             ))}
@@ -204,7 +203,7 @@ export default function AboutPage() {
       </section>
 
       {/* Approach */}
-      <section className="bg-white py-20 lg:py-28">
+      <section className="bg-card py-20 lg:py-28">
         <div className="container-x">
           <SectionHeading
             eyebrow="Our Approach"
@@ -215,10 +214,10 @@ export default function AboutPage() {
           <div className="mt-14 grid gap-6 lg:grid-cols-4">
             {approach.map((a, i) => (
               <Reveal key={a.step} delay={i * 0.08}>
-                <div className="relative h-full rounded-2xl bg-brand-mist p-7">
-                  <span className="font-display text-3xl font-bold text-brand-yellow">{a.step}</span>
-                  <h3 className="mt-4 font-display text-lg font-bold text-brand-ink">{a.title}</h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-brand-ink/60">{a.text}</p>
+                <div className="relative h-full rounded-2xl bg-surface p-7">
+                  <span className="font-display text-3xl font-bold text-brand-red">{a.step}</span>
+                  <h3 className="mt-4 font-display text-lg font-bold text-fg">{a.title}</h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-fg/60">{a.text}</p>
                 </div>
               </Reveal>
             ))}
@@ -227,7 +226,7 @@ export default function AboutPage() {
       </section>
 
       {/* Team */}
-      <section className="bg-brand-mist py-20 lg:py-28">
+      <section className="bg-surface py-20 lg:py-28">
         <div className="container-x">
           <div className="flex flex-wrap items-end justify-between gap-8">
             <SectionHeading
@@ -241,19 +240,19 @@ export default function AboutPage() {
           <StaggerGroup className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {team.map((member) => (
               <StaggerItem key={member.name}>
-                <div className="group flex h-full flex-col rounded-2xl border border-brand-ink/8 bg-white p-7 transition-all duration-500 hover:-translate-y-2 hover:border-brand-yellow">
+                <div className="group flex h-full flex-col rounded-[6px] border border-line bg-card p-7 transition-all duration-500 hover:-translate-y-2 hover:border-brand-red">
                   <div className="flex items-center gap-4">
-                    <span className="flex h-14 w-14 items-center justify-center rounded-full bg-brand-ink font-display text-lg font-bold text-brand-yellow">
+                    <span className="flex h-14 w-14 items-center justify-center rounded-full bg-surface font-display text-lg font-bold text-brand-red">
                       {member.initials}
                     </span>
                     <div>
-                      <h3 className="font-display text-lg font-bold text-brand-ink">{member.name}</h3>
-                      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-brand-gold">
+                      <h3 className="font-display text-lg font-bold text-fg">{member.name}</h3>
+                      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-brand-red-dark">
                         {member.role}
                       </p>
                     </div>
                   </div>
-                  <p className="mt-5 flex-1 text-sm leading-relaxed text-brand-ink/60">{member.bio}</p>
+                  <p className="mt-5 flex-1 text-sm leading-relaxed text-fg/60">{member.bio}</p>
                 </div>
               </StaggerItem>
             ))}

@@ -2,13 +2,43 @@
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/space-grotesk";
 
+/* Dark-mode variant driven by the `dark` class on <html> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ── Theme variables (light = default, dark overrides) ─────── */
+:root {
+  --bg: #ffffff;
+  --surface: #f7f7f7;
+  --card: #ffffff;
+  --fg: #111111;
+  --muted: #777777;
+  --line: #e8e8e8;
+  --line-strong: rgba(17, 17, 17, 0.14);
+  --shadow-soft: 0 8px 30px rgba(17, 17, 17, 0.06);
+  --shadow-lift: 0 26px 60px rgba(17, 17, 17, 0.1);
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #111111;
+  --surface: #171717;
+  --card: #1c1c1c;
+  --fg: #ffffff;
+  --muted: #a6a6a6;
+  --line: #2b2b2b;
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --shadow-soft: 0 8px 30px rgba(0, 0, 0, 0.35);
+  --shadow-lift: 0 26px 60px rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+}
+
 @theme {
-  /* ── More Visible brand palette ─────────────────────────── */
-  --color-brand-yellow: #ffc400;
-  --color-brand-gold: #e5a900;
+  /* ── More Visible brand palette — red / black / white ────── */
+  --color-brand-red: #e32636;
+  --color-brand-red-dark: #b51224;
+  --color-brand-red-accent: #ff3548;
   --color-brand-ink: #171717;
   --color-brand-charcoal: #212121;
-  --color-brand-mist: #f7f7f7;
 
   --font-display: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
@@ -59,14 +89,24 @@
   }
 }
 
+/* Semantic (theme-flipping) tokens mapped to utilities */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+}
+
 /* ── Base ─────────────────────────────────────────────────── */
 html {
   scroll-behavior: smooth;
 }
 
 body {
-  background: #ffffff;
-  color: var(--color-brand-ink);
+  background: var(--bg);
+  color: var(--fg);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -74,8 +114,8 @@ body {
 }
 
 ::selection {
-  background: var(--color-brand-yellow);
-  color: var(--color-brand-ink);
+  background: var(--color-brand-red);
+  color: #ffffff;
 }
 
 h1,
@@ -88,21 +128,34 @@ h6 {
   letter-spacing: -0.025em;
 }
 
+/* ── Smooth theme switching ───────────────────────────────── */
+html.theming *,
+html.theming *::before,
+html.theming *::after {
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    color 0.35s ease,
+    fill 0.35s ease,
+    stroke 0.35s ease,
+    box-shadow 0.35s ease !important;
+}
+
 /* ── Custom scrollbar ─────────────────────────────────────── */
 ::-webkit-scrollbar {
   width: 10px;
   height: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--color-brand-mist);
+  background: var(--surface);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--color-brand-ink);
-  border: 2px solid var(--color-brand-mist);
+  background: var(--color-brand-red);
+  border: 2px solid var(--surface);
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-brand-gold);
+  background: var(--color-brand-red-dark);
 }
 
 /* ── Utilities ────────────────────────────────────────────── */
@@ -143,7 +196,7 @@ h6 {
     bottom: -3px;
     height: 2px;
     width: 100%;
-    background: var(--color-brand-yellow);
+    background: var(--color-brand-red);
     transform: scaleX(0);
     transform-origin: right;
     transition: transform 0.35s var(--ease-out-expo);
@@ -165,12 +218,179 @@ h6 {
 
 /* Focus visibility for keyboard users */
 :focus-visible {
-  outline: 2px solid var(--color-brand-yellow);
+  outline: 2px solid var(--color-brand-red);
   outline-offset: 3px;
   border-radius: 2px;
 }
 
-/* Reduced motion: kill decorative animations */
+/* ── Homepage scroll-driven intro ─────────────────────────── */
+/* The dark cinematic overlay + logo reveal is an enhancement:
+   without JS it is hidden and the track collapses to the hero. */
+html:not(.js) [data-intro-overlay] {
+  display: none;
+}
+html:not(.js) [data-intro-track] {
+  height: auto !important;
+}
+
+/* Header stays hidden while the cinematic overlay is on stage */
+html[data-intro-stage="overlay"] header {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+/* ── Hero opening reveal (CSS-class driven, JS enhancement) ─ */
+@keyframes ha-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ha-line-rise {
+  from {
+    transform: translateY(112%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes ha-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes ha-pop {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ha-clip {
+  from {
+    opacity: 0;
+    transform: scale(1.16);
+    clip-path: inset(12% 12% 12% 12% round 28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0% 0% 0% 0% round 28px);
+  }
+}
+@keyframes ha-bar {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--h);
+  }
+}
+@keyframes ha-grow {
+  from {
+    width: 0;
+  }
+  to {
+    width: var(--w);
+  }
+}
+
+/* waiting state (JS on, reveal not started yet) */
+html.js [data-hero-state="wait"] .ha-anim {
+  opacity: 0;
+}
+html.js [data-hero-state="wait"] .ha-rise {
+  transform: translateY(28px);
+}
+html.js [data-hero-state="wait"] .ha-line {
+  transform: translateY(112%);
+}
+html.js [data-hero-state="wait"] .ha-pop {
+  transform: translateY(22px) scale(0.86);
+}
+html.js [data-hero-state="wait"] .ha-clip {
+  transform: scale(1.16);
+  clip-path: inset(12% 12% 12% 12% round 28px);
+}
+/* Stat bar fills resolve their size from CSS vars so state rules can
+   override them (inline values would win over the wait-state reset). */
+.ha-bar {
+  height: var(--h, 0%);
+}
+
+.ha-grow {
+  width: var(--w, 0%);
+}
+
+html.js [data-hero-state="wait"] .ha-bar {
+  height: 0;
+}
+html.js [data-hero-state="wait"] .ha-grow {
+  width: 0;
+}
+
+/* playing state — run the entrance animations once */
+html.js [data-hero-state="play"] .ha-rise {
+  animation: ha-rise 0.85s var(--ease-out-expo) both;
+  animation-delay: var(--d, 0s);
+}
+html.js [data-hero-state="play"] .ha-line {
+  animation: ha-line-rise 1.05s var(--ease-out-expo) both;
+  animation-delay: var(--d, 0s);
+}
+html.js [data-hero-state="play"] .ha-fade {
+  animation: ha-fade 1s ease both;
+  animation-delay: var(--d, 0s);
+}
+html.js [data-hero-state="play"] .ha-pop {
+  animation: ha-pop 0.9s var(--ease-out-expo) both;
+  animation-delay: var(--d, 0s);
+}
+html.js [data-hero-state="play"] .ha-clip {
+  animation: ha-clip 1.3s var(--ease-out-expo) both;
+  animation-delay: var(--d, 0s);
+}
+html.js [data-hero-state="play"] .ha-bar {
+  animation: ha-bar 0.7s var(--ease-out-expo) both;
+  animation-delay: var(--d, 0s);
+}
+html.js [data-hero-state="play"] .ha-grow {
+  animation: ha-grow 1.2s var(--ease-out-expo) both;
+  animation-delay: var(--d, 0s);
+}
+
+/* No-JS safety: never leave content hidden without JavaScript */
+html:not(.js) [style*="opacity:0.001"] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+html:not(.js) .line-mask > * {
+  transform: none !important;
+}
+
+/* Scroll-hint droplet */
+@keyframes hint-drop {
+  0% {
+    transform: translateY(-110%);
+  }
+  60%,
+  100% {
+    transform: translateY(280%);
+  }
+}
+
+/* ── Reduced motion: kill decorative animations ───────────── */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -182,5 +402,12 @@ h6 {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001s !important;
     scroll-behavior: auto !important;
+  }
+  /* Skip the cinematic intro entirely */
+  [data-intro-track] {
+    height: auto !important;
+  }
+  [data-intro-overlay] {
+    display: none !important;
   }
 }

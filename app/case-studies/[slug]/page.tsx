@@ -61,10 +61,10 @@ export default async function CaseStudyDetailPage({
       />
 
       {/* demo disclaimer */}
-      <section className="border-b border-brand-ink/8 bg-brand-mist py-6">
+      <section className="border-b border-line bg-surface py-6">
         <div className="container-x flex flex-wrap items-center justify-between gap-4">
-          <p className="text-xs leading-relaxed text-brand-ink/55">
-            <strong className="text-brand-ink/75">Demonstration case study.</strong>{" "}
+          <p className="text-xs leading-relaxed text-fg/55">
+            <strong className="text-fg/75">Demonstration case study.</strong>{" "}
             {siteConfig.demoNotice}
           </p>
           <DemoPill />
@@ -72,7 +72,7 @@ export default async function CaseStudyDetailPage({
       </section>
 
       {/* hero visual */}
-      <section className="bg-white py-12 lg:py-16">
+      <section className="bg-card py-12 lg:py-16">
         <div className="container-x">
           <Reveal>
             <div className="relative aspect-[21/10] overflow-hidden rounded-[28px]">
@@ -91,16 +91,16 @@ export default async function CaseStudyDetailPage({
       </section>
 
       {/* stats */}
-      <section className="bg-brand-ink py-14 lg:py-16">
+      <section className="bg-surface py-14 lg:py-16">
         <div className="container-x">
-          <StaggerGroup className="grid gap-px overflow-hidden rounded-2xl bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+          <StaggerGroup className="grid gap-px overflow-hidden rounded-2xl bg-line sm:grid-cols-2 lg:grid-cols-4">
             {cs.stats.map((stat) => (
-              <StaggerItem key={stat.label} className="bg-brand-ink">
+              <StaggerItem key={stat.label} className="bg-surface">
                 <div className="p-8">
-                  <p className="font-display text-[clamp(2.2rem,4vw,3.2rem)] font-bold leading-none text-brand-yellow">
+                  <p className="font-display text-[clamp(2.2rem,4vw,3.2rem)] font-bold leading-none text-brand-red">
                     {stat.value}
                   </p>
-                  <p className="mt-3 text-sm text-white/60">{stat.label}</p>
+                  <p className="mt-3 text-sm text-muted">{stat.label}</p>
                 </div>
               </StaggerItem>
             ))}
@@ -109,7 +109,7 @@ export default async function CaseStudyDetailPage({
       </section>
 
       {/* story */}
-      <section className="bg-white py-20 lg:py-28">
+      <section className="bg-card py-20 lg:py-28">
         <div className="container-x grid gap-14 lg:grid-cols-[1fr_2fr] lg:gap-20">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <SectionHeading eyebrow="The Story" title="From Challenge to *Outcome*" />
@@ -117,7 +117,7 @@ export default async function CaseStudyDetailPage({
               {cs.services.map((s) => (
                 <span
                   key={s}
-                  className="rounded-full bg-brand-yellow/15 px-3.5 py-1.5 text-xs font-semibold text-brand-gold"
+                  className="rounded-[6px] bg-brand-red/15 px-3.5 py-1.5 text-xs font-semibold text-brand-red-dark"
                 >
                   {s}
                 </span>
@@ -125,7 +125,7 @@ export default async function CaseStudyDetailPage({
             </div>
             <Link
               href="/contact"
-              className="group mt-8 inline-flex items-center gap-2.5 rounded-full bg-brand-ink px-7 py-3.5 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-brand-yellow hover:text-brand-ink"
+              className="group mt-8 inline-flex items-center gap-2.5 rounded-[6px] bg-fg px-7 py-3.5 text-sm font-bold text-bg transition-all duration-300 hover:-translate-y-1 hover:bg-brand-red hover:text-white"
             >
               Start Your Story
               <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
@@ -142,12 +142,12 @@ export default async function CaseStudyDetailPage({
               <Reveal key={block.label} delay={i * 0.06}>
                 <div>
                   <div className="flex items-center gap-3">
-                    <CheckCircle2 className="h-5 w-5 text-brand-gold" />
-                    <h2 className="font-display text-2xl font-bold tracking-tight text-brand-ink">
+                    <CheckCircle2 className="h-5 w-5 text-brand-red-dark" />
+                    <h2 className="font-display text-2xl font-bold tracking-tight text-fg">
                       {block.label}
                     </h2>
                   </div>
-                  <p className="mt-4 text-base leading-relaxed text-brand-ink/65">{block.text}</p>
+                  <p className="mt-4 text-base leading-relaxed text-fg/65">{block.text}</p>
                 </div>
               </Reveal>
             ))}
@@ -156,15 +156,15 @@ export default async function CaseStudyDetailPage({
       </section>
 
       {/* related */}
-      <section className="bg-brand-mist py-16 lg:py-20">
+      <section className="bg-surface py-16 lg:py-20">
         <div className="container-x">
           <div className="flex flex-wrap items-center justify-between gap-6">
-            <h2 className="font-display text-2xl font-bold tracking-tight text-brand-ink">
+            <h2 className="font-display text-2xl font-bold tracking-tight text-fg">
               More demonstration stories
             </h2>
             <Link
               href="/case-studies"
-              className="group inline-flex items-center gap-2 text-sm font-semibold text-brand-ink/70 hover:text-brand-ink"
+              className="group inline-flex items-center gap-2 text-sm font-semibold text-fg/70 hover:text-fg"
             >
               <ArrowLeft className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-1" />
               Back to all case studies
@@ -175,15 +175,15 @@ export default async function CaseStudyDetailPage({
               <Link
                 key={r.slug}
                 href={`/case-studies/${r.slug}`}
-                className="group rounded-2xl border border-brand-ink/8 bg-white p-6 transition-all duration-500 hover:-translate-y-2 hover:border-brand-yellow"
+                className="group rounded-[6px] border border-line bg-card p-6 transition-all duration-500 hover:-translate-y-2 hover:border-brand-red"
               >
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-gold">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-red-dark">
                   {r.client}
                 </p>
-                <h3 className="mt-2 font-display text-lg font-bold leading-snug text-brand-ink">
+                <h3 className="mt-2 font-display text-lg font-bold leading-snug text-fg">
                   {r.title}
                 </h3>
-                <p className="mt-2 text-sm text-brand-ink/55">{r.summary}</p>
+                <p className="mt-2 text-sm text-fg/55">{r.summary}</p>
               </Link>
             ))}
           </div>

@@ -34,7 +34,7 @@ export function Accordion({
         return (
           <div
             key={i}
-            className={`border-t ${isDark ? "border-white/12" : "border-brand-ink/10"} last:border-b`}
+            className={`border-t ${isDark ? "border-white/12" : "border-line"} last:border-b`}
           >
             <button
               type="button"
@@ -45,7 +45,7 @@ export function Accordion({
               {numbered && (
                 <span
                   className={`mt-1 font-display text-sm font-semibold tabular-nums ${
-                    isOpen ? "text-brand-yellow" : isDark ? "text-white/40" : "text-brand-ink/35"
+                    isOpen ? "text-brand-red" : isDark ? "text-white/40" : "text-fg/35"
                   } transition-colors duration-300`}
                 >
                   {String(i + 1).padStart(2, "0")}
@@ -54,21 +54,21 @@ export function Accordion({
               <span
                 className={`flex-1 font-display text-lg font-semibold leading-snug tracking-tight transition-colors duration-300 sm:text-xl ${
                   isOpen
-                    ? "text-brand-yellow"
+                    ? "text-brand-red"
                     : isDark
                       ? "text-white hover:text-white/80"
-                      : "text-brand-ink hover:text-brand-ink/75"
+                      : "text-fg hover:text-fg/75"
                 }`}
               >
                 {item.question}
               </span>
               <span
-                className={`mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                className={`mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-[6px] border transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                   isOpen
-                    ? "rotate-45 border-brand-yellow bg-brand-yellow text-brand-ink"
+                    ? "rotate-45 border-brand-red bg-brand-red text-white"
                     : isDark
                       ? "border-white/20 text-white"
-                      : "border-brand-ink/15 text-brand-ink"
+                      : "border-line text-fg"
                 }`}
               >
                 <Plus className="h-4 w-4" strokeWidth={2.2} />
@@ -85,7 +85,7 @@ export function Accordion({
                 >
                   <p
                     className={`max-w-3xl pb-7 pl-0 text-[15px] leading-relaxed sm:pl-[calc(2rem+2rem)] sm:text-base ${
-                      isDark ? "text-white/65" : "text-brand-ink/65"
+                      isDark ? "text-white/65" : "text-fg/65"
                     }`}
                   >
                     {item.answer}

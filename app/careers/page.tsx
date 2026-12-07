@@ -30,7 +30,7 @@ export default function CareersPage() {
       />
 
       {/* benefits */}
-      <section className="bg-white py-20 lg:py-24">
+      <section className="bg-card py-20 lg:py-24">
         <div className="container-x">
           <SectionHeading
             eyebrow="Why More Visible"
@@ -43,12 +43,12 @@ export default function CareersPage() {
               const Icon = benefitIcons[i % benefitIcons.length];
               return (
                 <StaggerItem key={benefit.title}>
-                  <div className="group h-full rounded-2xl border border-brand-ink/8 bg-brand-mist/60 p-7 transition-all duration-500 hover:-translate-y-2 hover:border-brand-yellow hover:bg-white">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-yellow/12 text-brand-gold transition-colors duration-500 group-hover:bg-brand-yellow group-hover:text-brand-ink">
+                  <div className="group h-full rounded-[6px] border border-line bg-surface/60 p-7 transition-all duration-500 hover:-translate-y-2 hover:border-brand-red hover:bg-card">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-red/12 text-brand-red-dark transition-colors duration-500 group-hover:bg-brand-red group-hover:text-white">
                       <Icon className="h-5 w-5" />
                     </span>
-                    <h3 className="mt-5 font-display text-lg font-bold text-brand-ink">{benefit.title}</h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-brand-ink/60">{benefit.description}</p>
+                    <h3 className="mt-5 font-display text-lg font-bold text-fg">{benefit.title}</h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-fg/60">{benefit.description}</p>
                   </div>
                 </StaggerItem>
               );
@@ -58,13 +58,12 @@ export default function CareersPage() {
       </section>
 
       {/* openings */}
-      <section className="bg-brand-ink py-20 lg:py-28">
+      <section className="bg-surface py-20 lg:py-28">
         <div className="container-x">
           <div className="flex flex-wrap items-end justify-between gap-8">
             <SectionHeading
               eyebrow="Open Positions"
               title="Current *Opportunities*"
-              theme="dark"
               description="Don't see your role? Send us a speculative application — great people are always worth meeting."
             />
             <DemoPill label="Demo openings — edit in /data/careers.ts" />
@@ -73,58 +72,58 @@ export default function CareersPage() {
           <div className="mt-12 flex flex-col gap-5">
             {jobOpenings.map((job, i) => (
               <Reveal key={job.id} delay={i * 0.07}>
-                <details className="group overflow-hidden rounded-2xl border border-white/10 bg-white/[0.045] transition-colors duration-500 open:border-brand-yellow/40">
+                <details className="group overflow-hidden rounded-2xl border border-line bg-fg/[0.045] transition-colors duration-500 open:border-brand-red/40">
                   <summary className="flex cursor-pointer list-none items-start gap-5 p-6 sm:p-8 [&::-webkit-details-marker]:hidden">
                     <div className="flex-1">
                       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                        <h3 className="font-display text-xl font-bold text-white sm:text-2xl">{job.title}</h3>
-                        <span className="rounded-full bg-brand-yellow/15 px-3 py-1 text-[11px] font-semibold text-brand-yellow">
+                        <h3 className="font-display text-xl font-bold text-fg sm:text-2xl">{job.title}</h3>
+                        <span className="rounded-[6px] bg-brand-red/15 px-3 py-1 text-[11px] font-semibold text-brand-red">
                           {job.type}
                         </span>
                       </div>
-                      <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-white/55">
+                      <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-muted">
                         <span className="flex items-center gap-1.5">
-                          <Briefcase className="h-3.5 w-3.5 text-brand-yellow" />
+                          <Briefcase className="h-3.5 w-3.5 text-brand-red" />
                           {job.department}
                         </span>
                         <span className="flex items-center gap-1.5">
-                          <MapPin className="h-3.5 w-3.5 text-brand-yellow" />
+                          <MapPin className="h-3.5 w-3.5 text-brand-red" />
                           {job.location}
                         </span>
                         <span className="flex items-center gap-1.5">
-                          <Clock className="h-3.5 w-3.5 text-brand-yellow" />
+                          <Clock className="h-3.5 w-3.5 text-brand-red" />
                           {job.type}
                         </span>
                       </div>
                     </div>
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 text-white transition-all duration-500 group-open:rotate-45 group-open:border-brand-yellow group-open:bg-brand-yellow group-open:text-brand-ink">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line text-fg transition-all duration-500 group-open:rotate-45 group-open:border-brand-red group-open:bg-brand-red group-open:text-white">
                       +
                     </span>
                   </summary>
-                  <div className="border-t border-white/8 px-6 pb-8 pt-6 sm:px-8">
-                    <p className="max-w-3xl text-sm leading-relaxed text-white/65">{job.summary}</p>
+                  <div className="border-t border-line px-6 pb-8 pt-6 sm:px-8">
+                    <p className="max-w-3xl text-sm leading-relaxed text-muted">{job.summary}</p>
                     <div className="mt-6 grid gap-8 lg:grid-cols-2">
                       <div>
-                        <h4 className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-yellow">
+                        <h4 className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-red">
                           What you&apos;ll do
                         </h4>
                         <ul className="mt-3.5 flex flex-col gap-2">
                           {job.responsibilities.map((r) => (
-                            <li key={r} className="flex items-start gap-2.5 text-sm text-white/65">
-                              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-yellow" />
+                            <li key={r} className="flex items-start gap-2.5 text-sm text-muted">
+                              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-[6px] bg-brand-red" />
                               {r}
                             </li>
                           ))}
                         </ul>
                       </div>
                       <div>
-                        <h4 className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-yellow">
+                        <h4 className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-red">
                           What you&apos;ll bring
                         </h4>
                         <ul className="mt-3.5 flex flex-col gap-2">
                           {job.requirements.map((r) => (
-                            <li key={r} className="flex items-start gap-2.5 text-sm text-white/65">
-                              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-yellow" />
+                            <li key={r} className="flex items-start gap-2.5 text-sm text-muted">
+                              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-[6px] bg-brand-red" />
                               {r}
                             </li>
                           ))}
@@ -145,7 +144,7 @@ export default function CareersPage() {
       </section>
 
       {/* culture note */}
-      <section className="bg-brand-mist py-16">
+      <section className="bg-surface py-16">
         <div className="container-x max-w-3xl text-center">
           <SectionHeading
             eyebrow="Our Culture"

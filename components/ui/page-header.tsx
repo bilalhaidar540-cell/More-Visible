@@ -22,7 +22,7 @@ export function PageHeader({
 }: {
   eyebrow?: string;
   title: string;
-  /** Word/phrase rendered in brand yellow */
+  /** Word/phrase rendered in brand red */
   highlight?: string;
   description?: string;
   crumbs: Crumb[];
@@ -38,19 +38,19 @@ export function PageHeader({
 
   return (
     <section
-      className={`relative overflow-hidden bg-brand-ink text-white ${
+      className={`relative overflow-hidden bg-surface text-fg ${
         compact ? "pb-16 pt-32 lg:pb-20 lg:pt-40" : "pb-20 pt-32 lg:pb-28 lg:pt-44"
       }`}
     >
       {/* atmosphere */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute -left-32 top-0 h-[420px] w-[420px] rounded-full bg-brand-yellow/8 blur-[130px]" />
-        <div className="absolute -right-20 bottom-0 h-[360px] w-[360px] rounded-full bg-brand-gold/8 blur-[120px]" />
+        <div className="absolute -left-32 top-0 h-[420px] w-[420px] rounded-[6px] bg-brand-red/8 blur-[130px]" />
+        <div className="absolute -right-20 bottom-0 h-[360px] w-[360px] rounded-[6px] bg-brand-red-dark/8 blur-[120px]" />
         <div
           className="absolute inset-0 opacity-[0.05]"
           style={{
             backgroundImage:
-              "linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)",
+              "linear-gradient(rgba(227,38,54,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(227,38,54,0.5) 1px, transparent 1px)",
             backgroundSize: "64px 64px",
             maskImage: "radial-gradient(ellipse 80% 70% at 50% 20%, black 20%, transparent 75%)",
           }}
@@ -63,7 +63,7 @@ export function PageHeader({
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: EASE }}
         >
-          <Breadcrumbs items={crumbs} theme="dark" className="mb-7" />
+          <Breadcrumbs items={crumbs} className="mb-7" />
         </motion.div>
 
         {eyebrow && (
@@ -71,9 +71,9 @@ export function PageHeader({
             initial={reduced ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.08, ease: EASE }}
-            className="mb-4 inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.24em] text-brand-yellow"
+            className="mb-4 inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.24em] text-brand-red"
           >
-            <span className="h-px w-8 bg-brand-yellow" />
+            <span className="h-px w-8 bg-brand-red" />
             {eyebrow}
           </motion.p>
         )}
@@ -89,7 +89,7 @@ export function PageHeader({
                   transition={{ duration: 0.95, delay: 0.15, ease: EASE }}
                 >
                   {parts[0]}
-                  <span className="text-brand-yellow">{highlight}</span>
+                  <span className="text-brand-red">{highlight}</span>
                   {parts[1]}
                 </motion.span>
               </span>
@@ -113,7 +113,7 @@ export function PageHeader({
             initial={reduced ? false : { opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.32, ease: EASE }}
-            className="mt-6 max-w-2xl text-base leading-relaxed text-white/65 sm:text-lg"
+            className="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg"
           >
             {description}
           </motion.p>
@@ -129,9 +129,9 @@ export function PageHeader({
             {highlights.map((h) => (
               <li
                 key={h}
-                className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/5 px-4 py-2 text-xs font-semibold text-white/75"
+                className="inline-flex items-center gap-2 rounded-full border border-line bg-fg/5 px-4 py-2 text-xs font-semibold text-muted"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-brand-yellow" />
+                <span className="h-1.5 w-1.5 rounded-[6px] bg-brand-red" />
                 {h}
               </li>
             ))}

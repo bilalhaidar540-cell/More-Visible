@@ -12,9 +12,9 @@ import { Marquee } from "@/components/ui/marquee";
 
 export function ContactCta() {
   return (
-    <section id="contact" className="relative overflow-hidden bg-brand-mist">
+    <section id="contact" className="relative overflow-hidden bg-surface">
       {/* marquee above */}
-      <div className="border-y border-brand-ink/8 bg-brand-ink py-4">
+      <div className="border-y border-line bg-surface py-4">
         <Marquee
           items={[
             "Boost Your Online Presence",
@@ -22,8 +22,8 @@ export function ContactCta() {
             "Let's Grow Together",
             "More Visible",
           ]}
-          separator={<span className="text-brand-yellow">✦</span>}
-          className="font-display text-sm font-semibold uppercase tracking-[0.3em] text-white/60"
+          separator={<span className="text-brand-red">✦</span>}
+          className="font-display text-sm font-semibold uppercase tracking-[0.3em] text-muted"
           reverse
         />
       </div>
@@ -42,16 +42,16 @@ export function ContactCta() {
               <Reveal delay={0.1}>
                 <a
                   href={`mailto:${siteConfig.email}`}
-                  className="group flex items-center gap-4 rounded-2xl border border-brand-ink/8 bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-brand-yellow hover:shadow-[0_18px_46px_rgba(23,23,23,0.09)]"
+                  className="group flex items-center gap-4 rounded-[6px] border border-line bg-card p-5 transition-all duration-300 hover:-translate-y-1 hover:border-brand-red hover:shadow-[0_18px_46px_rgba(23,23,23,0.09)]"
                 >
-                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-yellow text-brand-ink">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-[6px] bg-brand-red text-white">
                     <Mail className="h-5 w-5" />
                   </span>
                   <span>
-                    <span className="block text-xs font-semibold uppercase tracking-[0.16em] text-brand-ink/45">
+                    <span className="block text-xs font-semibold uppercase tracking-[0.16em] text-fg/45">
                       Email
                     </span>
-                    <span className="block text-[15px] font-bold text-brand-ink">{siteConfig.email}</span>
+                    <span className="block text-[15px] font-bold text-fg">{siteConfig.email}</span>
                   </span>
                 </a>
               </Reveal>
@@ -59,16 +59,16 @@ export function ContactCta() {
               <Reveal delay={0.16}>
                 <a
                   href={`tel:${siteConfig.phone}`}
-                  className="group flex items-center gap-4 rounded-2xl border border-brand-ink/8 bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-brand-yellow hover:shadow-[0_18px_46px_rgba(23,23,23,0.09)]"
+                  className="group flex items-center gap-4 rounded-[6px] border border-line bg-card p-5 transition-all duration-300 hover:-translate-y-1 hover:border-brand-red hover:shadow-[0_18px_46px_rgba(23,23,23,0.09)]"
                 >
-                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-yellow text-brand-ink">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-[6px] bg-brand-red text-white">
                     <Phone className="h-5 w-5" />
                   </span>
                   <span>
-                    <span className="block text-xs font-semibold uppercase tracking-[0.16em] text-brand-ink/45">
+                    <span className="block text-xs font-semibold uppercase tracking-[0.16em] text-fg/45">
                       Phone
                     </span>
-                    <span className="block text-[15px] font-bold text-brand-ink">{siteConfig.phoneDisplay}</span>
+                    <span className="block text-[15px] font-bold text-fg">{siteConfig.phoneDisplay}</span>
                   </span>
                 </a>
               </Reveal>
@@ -78,16 +78,16 @@ export function ContactCta() {
                   href={siteConfig.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center gap-4 rounded-2xl border border-brand-ink/8 bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-brand-yellow hover:shadow-[0_18px_46px_rgba(23,23,23,0.09)]"
+                  className="group flex items-center gap-4 rounded-[6px] border border-line bg-card p-5 transition-all duration-300 hover:-translate-y-1 hover:border-brand-red hover:shadow-[0_18px_46px_rgba(23,23,23,0.09)]"
                 >
-                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-yellow text-brand-ink">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-[6px] bg-brand-red text-white">
                     <MessageCircle className="h-5 w-5" />
                   </span>
                   <span>
-                    <span className="block text-xs font-semibold uppercase tracking-[0.16em] text-brand-ink/45">
+                    <span className="block text-xs font-semibold uppercase tracking-[0.16em] text-fg/45">
                       WhatsApp
                     </span>
-                    <span className="block text-[15px] font-bold text-brand-ink">Live chat — connect now</span>
+                    <span className="block text-[15px] font-bold text-fg">Live chat — connect now</span>
                   </span>
                 </a>
               </Reveal>
@@ -97,16 +97,16 @@ export function ContactCta() {
                   href={siteConfig.address.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-start gap-4 rounded-2xl border border-brand-ink/8 bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-brand-yellow hover:shadow-[0_18px_46px_rgba(23,23,23,0.09)]"
+                  className="group flex items-start gap-4 rounded-[6px] border border-line bg-card p-5 transition-all duration-300 hover:-translate-y-1 hover:border-brand-red hover:shadow-[0_18px_46px_rgba(23,23,23,0.09)]"
                 >
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-yellow text-brand-ink">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[6px] bg-brand-red text-white">
                     <MapPin className="h-5 w-5" />
                   </span>
                   <span>
-                    <span className="block text-xs font-semibold uppercase tracking-[0.16em] text-brand-ink/45">
+                    <span className="block text-xs font-semibold uppercase tracking-[0.16em] text-fg/45">
                       Office
                     </span>
-                    <span className="block text-[15px] font-bold leading-relaxed text-brand-ink">
+                    <span className="block text-[15px] font-bold leading-relaxed text-fg">
                       {siteConfig.address.line1}, {siteConfig.address.line2}
                       <br />
                       {siteConfig.address.city}, {siteConfig.address.country}
@@ -116,7 +116,7 @@ export function ContactCta() {
               </Reveal>
 
               <Reveal delay={0.32}>
-                <p className="flex items-center gap-2.5 px-2 text-xs text-brand-ink/50">
+                <p className="flex items-center gap-2.5 px-2 text-xs text-fg/50">
                   <Clock className="h-3.5 w-3.5" />
                   {siteConfig.hours}
                 </p>
@@ -126,12 +126,12 @@ export function ContactCta() {
 
           {/* right — form */}
           <Reveal delay={0.15}>
-            <div className="rounded-[28px] border border-brand-ink/8 bg-white p-7 shadow-[0_30px_80px_rgba(23,23,23,0.08)] sm:p-10">
-              <h3 className="font-display text-2xl font-bold tracking-tight text-brand-ink">
+            <div className="rounded-[28px] border border-line bg-card p-7 shadow-[0_30px_80px_rgba(23,23,23,0.08)] sm:p-10">
+              <h3 className="font-display text-2xl font-bold tracking-tight text-fg">
                 Book a free digital marketing consultation
               </h3>
-              <p className="mt-2 text-sm text-brand-ink/55">
-                Fields marked with <span className="text-brand-gold">*</span> are required.
+              <p className="mt-2 text-sm text-fg/55">
+                Fields marked with <span className="text-brand-red-dark">*</span> are required.
               </p>
               <div className="mt-8">
                 <ContactForm />

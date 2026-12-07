@@ -57,7 +57,7 @@ export default async function IndustryDetailPage({
       />
 
       {/* challenges */}
-      <section className="bg-white py-20 lg:py-28">
+      <section className="bg-card py-20 lg:py-28">
         <div className="container-x">
           <SectionHeading
             eyebrow="The Landscape"
@@ -67,12 +67,12 @@ export default async function IndustryDetailPage({
           <StaggerGroup className="mt-12 grid gap-5 lg:grid-cols-3">
             {industry.challenges.map((c) => (
               <StaggerItem key={c.title}>
-                <div className="flex h-full flex-col rounded-2xl border border-brand-ink/8 bg-brand-mist/60 p-7">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-ink text-brand-yellow">
+                <div className="flex h-full flex-col rounded-2xl border border-line bg-surface/60 p-7">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-surface text-brand-red">
                     <AlertTriangle className="h-5 w-5" />
                   </span>
-                  <h3 className="mt-5 font-display text-lg font-bold text-brand-ink">{c.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-brand-ink/60">{c.description}</p>
+                  <h3 className="mt-5 font-display text-lg font-bold text-fg">{c.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-fg/60">{c.description}</p>
                 </div>
               </StaggerItem>
             ))}
@@ -81,23 +81,22 @@ export default async function IndustryDetailPage({
       </section>
 
       {/* solutions */}
-      <section className="bg-brand-ink py-20 lg:py-28">
+      <section className="bg-surface py-20 lg:py-28">
         <div className="container-x">
           <SectionHeading
             eyebrow="Our Approach"
             title="How We Drive Growth in *Your Sector*"
-            theme="dark"
             className="max-w-2xl"
           />
           <StaggerGroup className="mt-12 grid gap-5 lg:grid-cols-3">
             {industry.solutions.map((s) => (
               <StaggerItem key={s.title}>
-                <div className="flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.045] p-7 transition-colors duration-500 hover:border-brand-yellow/40">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-yellow text-brand-ink">
+                <div className="flex h-full flex-col rounded-2xl border border-line bg-fg/[0.045] p-7 transition-colors duration-500 hover:border-brand-red/40">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-red text-white">
                     <Sparkles className="h-5 w-5" />
                   </span>
-                  <h3 className="mt-5 font-display text-lg font-bold text-white">{s.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-white/55">{s.description}</p>
+                  <h3 className="mt-5 font-display text-lg font-bold text-fg">{s.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted">{s.description}</p>
                 </div>
               </StaggerItem>
             ))}
@@ -106,7 +105,7 @@ export default async function IndustryDetailPage({
       </section>
 
       {/* services */}
-      <section className="bg-brand-mist py-20 lg:py-24">
+      <section className="bg-surface py-20 lg:py-24">
         <div className="container-x">
           <SectionHeading
             eyebrow="Recommended Services"
@@ -121,18 +120,18 @@ export default async function IndustryDetailPage({
                 <Reveal key={slug} delay={i * 0.07}>
                   <Link
                     href={service.path}
-                    className="group flex h-full flex-col rounded-2xl border border-brand-ink/8 bg-white p-6 transition-all duration-500 hover:-translate-y-2 hover:border-brand-yellow"
+                    className="group flex h-full flex-col rounded-[6px] border border-line bg-card p-6 transition-all duration-500 hover:-translate-y-2 hover:border-brand-red"
                   >
-                    <span className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-gold">
+                    <span className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-red-dark">
                       {service.category}
                     </span>
-                    <h3 className="mt-2.5 font-display text-lg font-bold text-brand-ink">
+                    <h3 className="mt-2.5 font-display text-lg font-bold text-fg">
                       {service.shortTitle}
                     </h3>
-                    <p className="mt-2.5 flex-1 text-sm leading-relaxed text-brand-ink/55">
+                    <p className="mt-2.5 flex-1 text-sm leading-relaxed text-fg/55">
                       {service.tagline}
                     </p>
-                    <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-ink transition-colors group-hover:text-brand-gold">
+                    <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-fg transition-colors group-hover:text-brand-red-dark">
                       Learn more
                       <ArrowIcon className="h-3.5 w-3.5" />
                     </span>
@@ -145,15 +144,15 @@ export default async function IndustryDetailPage({
       </section>
 
       {/* stats */}
-      <section className="bg-white py-16">
+      <section className="bg-card py-16">
         <div className="container-x grid gap-6 lg:grid-cols-3">
           {industry.stats.map((stat, i) => (
             <Reveal key={stat.label} delay={i * 0.08}>
-              <div className="flex items-start gap-4 rounded-2xl bg-brand-mist p-7">
-                <CheckCircle2 className="mt-1 h-5 w-5 shrink-0 text-brand-gold" />
+              <div className="flex items-start gap-4 rounded-2xl bg-surface p-7">
+                <CheckCircle2 className="mt-1 h-5 w-5 shrink-0 text-brand-red-dark" />
                 <div>
-                  <p className="font-display text-3xl font-bold text-brand-ink">{stat.value}</p>
-                  <p className="mt-1.5 text-sm text-brand-ink/60">{stat.label}</p>
+                  <p className="font-display text-3xl font-bold text-fg">{stat.value}</p>
+                  <p className="mt-1.5 text-sm text-fg/60">{stat.label}</p>
                 </div>
               </div>
             </Reveal>
@@ -162,15 +161,15 @@ export default async function IndustryDetailPage({
       </section>
 
       {/* other industries */}
-      <section className="bg-brand-mist py-16 lg:py-20">
+      <section className="bg-surface py-16 lg:py-20">
         <div className="container-x">
           <div className="flex flex-wrap items-center justify-between gap-6">
-            <h2 className="font-display text-2xl font-bold tracking-tight text-brand-ink">
+            <h2 className="font-display text-2xl font-bold tracking-tight text-fg">
               Explore other industries
             </h2>
             <Link
               href="/industries"
-              className="group inline-flex items-center gap-2 text-sm font-semibold text-brand-ink/70 hover:text-brand-ink"
+              className="group inline-flex items-center gap-2 text-sm font-semibold text-fg/70 hover:text-fg"
             >
               <ArrowLeft className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-1" />
               All industries
@@ -183,7 +182,7 @@ export default async function IndustryDetailPage({
                 <Link
                   key={i.slug}
                   href={`/industries/${i.slug}`}
-                  className="rounded-full border border-brand-ink/10 bg-white px-5 py-2.5 text-sm font-semibold text-brand-ink/75 transition-all duration-300 hover:border-brand-yellow hover:bg-brand-yellow hover:text-brand-ink"
+                  className="rounded-[6px] border border-line bg-card px-5 py-2.5 text-sm font-semibold text-fg/75 transition-all duration-300 hover:border-brand-red hover:bg-brand-red hover:text-white"
                 >
                   {i.shortTitle}
                 </Link>

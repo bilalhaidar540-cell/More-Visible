@@ -98,16 +98,16 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
   };
 
   const inputCls = (key: keyof FormState) =>
-    `w-full rounded-xl border px-4 py-3.5 text-[15px] text-brand-ink placeholder:text-brand-ink/35 outline-none transition-all duration-300 focus:border-brand-gold focus:ring-4 focus:ring-brand-yellow/20 ${
-      errors[key] ? "border-red-400 bg-red-50/40" : "border-brand-ink/12 bg-white"
+    `w-full rounded-[6px] border px-4 py-3.5 text-[15px] text-fg placeholder:text-fg/35 outline-none transition-all duration-300 focus:border-brand-red-dark focus:ring-4 focus:ring-brand-red/20 ${
+      errors[key] ? "border-brand-red bg-brand-red/5" : "border-line bg-card"
     }`;
 
   return (
     <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="cf-name" className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-brand-ink/60">
-            Name <span className="text-brand-gold">*</span>
+          <label htmlFor="cf-name" className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-fg/60">
+            Name <span className="text-brand-red-dark">*</span>
           </label>
           <input
             id="cf-name"
@@ -122,8 +122,8 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
           <FieldError message={errors.name} />
         </div>
         <div>
-          <label htmlFor="cf-email" className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-brand-ink/60">
-            Email <span className="text-brand-gold">*</span>
+          <label htmlFor="cf-email" className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-fg/60">
+            Email <span className="text-brand-red-dark">*</span>
           </label>
           <input
             id="cf-email"
@@ -138,7 +138,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
           <FieldError message={errors.email} />
         </div>
         <div>
-          <label htmlFor="cf-phone" className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-brand-ink/60">
+          <label htmlFor="cf-phone" className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-fg/60">
             Phone
           </label>
           <input
@@ -154,7 +154,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
           <FieldError message={errors.phone} />
         </div>
         <div>
-          <label htmlFor="cf-company" className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-brand-ink/60">
+          <label htmlFor="cf-company" className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-fg/60">
             Company
           </label>
           <input
@@ -168,8 +168,8 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
           />
         </div>
         <div>
-          <label htmlFor="cf-service" className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-brand-ink/60">
-            Required Service <span className="text-brand-gold">*</span>
+          <label htmlFor="cf-service" className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-fg/60">
+            Required Service <span className="text-brand-red-dark">*</span>
           </label>
           <select
             id="cf-service"
@@ -189,7 +189,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
           <FieldError message={errors.service} />
         </div>
         <div>
-          <label htmlFor="cf-budget" className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-brand-ink/60">
+          <label htmlFor="cf-budget" className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-fg/60">
             Project Budget
           </label>
           <select
@@ -209,8 +209,8 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
       </div>
 
       <div>
-        <label htmlFor="cf-message" className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-brand-ink/60">
-          Message <span className="text-brand-gold">*</span>
+        <label htmlFor="cf-message" className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-fg/60">
+          Message <span className="text-brand-red-dark">*</span>
         </label>
         <textarea
           id="cf-message"
@@ -230,12 +230,12 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
             type="checkbox"
             checked={form.consent}
             onChange={(e) => set("consent", e.target.checked)}
-            className="mt-0.5 h-4.5 w-4.5 rounded border-brand-ink/25 accent-[#FFC400]"
+            className="mt-0.5 h-4.5 w-4.5 rounded border-line accent-[#E32636]"
             aria-invalid={Boolean(errors.consent)}
           />
-          <span className="text-xs leading-relaxed text-brand-ink/60">
+          <span className="text-xs leading-relaxed text-fg/60">
             I agree with the terms of the{" "}
-            <a href="/privacy-policy" className="font-semibold text-brand-gold underline underline-offset-2">
+            <a href="/privacy-policy" className="font-semibold text-brand-red-dark underline underline-offset-2">
               Privacy Policy
             </a>
             . Your information is 100% secure and confidential.
@@ -245,12 +245,12 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
       </div>
 
       {/* honest status messaging */}
-      <div className="flex items-start gap-2.5 rounded-xl border border-brand-gold/25 bg-brand-yellow/8 px-4 py-3">
-        <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-brand-gold" />
-        <p className="text-xs leading-relaxed text-brand-ink/60">
+      <div className="flex items-start gap-2.5 rounded-[6px] border border-brand-red-dark/25 bg-brand-red/8 px-4 py-3">
+        <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-brand-red-dark" />
+        <p className="text-xs leading-relaxed text-fg/60">
           {siteConfig.formDemoMode ? (
             <>
-              <strong className="text-brand-ink/80">Demo form:</strong> your message is validated
+              <strong className="text-fg/80">Demo form:</strong> your message is validated
               and sent to the local demo endpoint only. Configure the API route with your email
               or CRM provider to begin receiving real submissions.
             </>
@@ -264,13 +264,13 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="group/submit relative inline-flex items-center gap-2.5 overflow-hidden rounded-full bg-brand-ink px-8 py-4 text-[15px] font-bold text-white transition-all duration-300 hover:-translate-y-1 disabled:opacity-60"
+          className="group/submit relative inline-flex items-center gap-2.5 overflow-hidden rounded-[6px] bg-brand-red px-8 py-4 text-[15px] font-bold text-white transition-all duration-300 hover:-translate-y-1 disabled:opacity-60"
         >
           <span
             aria-hidden
-            className="absolute inset-0 translate-y-full rounded-full bg-brand-yellow transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/submit:translate-y-0"
+            className="absolute inset-0 translate-y-full rounded-[6px] bg-brand-red-dark transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/submit:translate-y-0"
           />
-          <span className="relative z-10 flex items-center gap-2.5 transition-colors duration-300 group-hover/submit:text-brand-ink">
+          <span className="relative z-10 flex items-center gap-2.5 transition-colors duration-300 group-hover/submit:text-white">
             {status === "submitting" ? (
               <>
                 <Loader2 className="h-4 w-4 animate-spin" />

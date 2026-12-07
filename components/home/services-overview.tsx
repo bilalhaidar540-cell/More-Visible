@@ -28,8 +28,8 @@ export function ServicesOverview() {
   const reduced = useReducedMotion();
 
   return (
-    <section className="relative overflow-hidden bg-white py-24 lg:py-32">
-      <div aria-hidden className="pointer-events-none absolute right-0 top-20 h-[420px] w-[420px] rounded-full bg-brand-yellow/8 blur-[130px]" />
+    <section className="relative overflow-hidden bg-card py-24 lg:py-32">
+      <div aria-hidden className="pointer-events-none absolute right-0 top-20 h-[420px] w-[420px] rounded-[6px] bg-brand-red/8 blur-[130px]" />
       <div className="container-x relative">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
@@ -46,7 +46,7 @@ export function ServicesOverview() {
           >
             <Link
               href="/services"
-              className="group inline-flex items-center gap-2.5 rounded-full border-2 border-brand-ink px-7 py-3.5 text-sm font-bold text-brand-ink transition-colors duration-300 hover:bg-brand-ink hover:text-white"
+              className="group inline-flex items-center gap-2.5 rounded-[6px] border-2 border-fg px-7 py-3.5 text-sm font-bold text-fg transition-colors duration-300 hover:bg-fg hover:text-bg"
             >
               View All Services
               <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
@@ -61,33 +61,33 @@ export function ServicesOverview() {
               <StaggerItem key={service.slug}>
                 <Link
                   href={service.path}
-                  className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-brand-ink/8 bg-brand-mist/60 p-7 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-2 hover:border-transparent hover:bg-brand-ink hover:shadow-[0_30px_70px_rgba(23,23,23,0.18)]"
+                  className="group relative flex h-full flex-col overflow-hidden rounded-[6px] border border-line bg-surface/60 p-7 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-2 hover:border-transparent hover:bg-surface hover:shadow-[0_30px_70px_rgba(23,23,23,0.18)]"
                 >
-                  {/* yellow corner accent on hover */}
+                  {/* red corner accent on hover */}
                   <span
                     aria-hidden
-                    className="absolute right-0 top-0 h-24 w-24 translate-x-8 -translate-y-8 rounded-full bg-brand-yellow opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-40"
+                    className="absolute right-0 top-0 h-24 w-24 translate-x-8 -translate-y-8 rounded-[6px] bg-brand-red opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-40"
                   />
                   <div className="flex items-start justify-between">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-yellow text-brand-ink transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110 group-hover:rotate-6">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-red text-white transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110 group-hover:rotate-6">
                       <Icon className="h-5.5 w-5.5" strokeWidth={2} />
                     </span>
-                    <span className="font-display text-sm font-bold tabular-nums text-brand-ink/25 transition-colors duration-500 group-hover:text-brand-yellow">
+                    <span className="font-display text-sm font-bold tabular-nums text-fg/25 transition-colors duration-500 group-hover:text-brand-red">
                       {service.num}
                     </span>
                   </div>
 
-                  <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-gold">
+                  <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-red-dark">
                     {service.category}
                   </p>
-                  <h3 className="mt-2 font-display text-xl font-bold leading-snug tracking-tight text-brand-ink transition-colors duration-500 group-hover:text-white">
+                  <h3 className="mt-2 font-display text-xl font-bold leading-snug tracking-tight text-fg transition-colors duration-500 group-hover:text-fg">
                     {service.shortTitle}
                   </h3>
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-brand-ink/60 transition-colors duration-500 group-hover:text-white/65">
+                  <p className="mt-3 flex-1 text-sm leading-relaxed text-fg/60 transition-colors duration-500 group-hover:text-muted">
                     {service.tagline}
                   </p>
 
-                  <div className="mt-6 flex items-center gap-2 text-sm font-semibold text-brand-ink transition-colors duration-500 group-hover:text-brand-yellow">
+                  <div className="mt-6 flex items-center gap-2 text-sm font-semibold text-fg transition-colors duration-500 group-hover:text-brand-red">
                     Know More
                     <ArrowUpRight className="h-4 w-4 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1 group-hover:-translate-y-1" />
                   </div>

@@ -25,7 +25,7 @@ export function AboutIntro() {
   const y = useTransform(scrollYProgress, [0, 1], reduced ? ["0%", "0%"] : ["-6%", "6%"]);
 
   return (
-    <section ref={ref} className="relative overflow-hidden bg-brand-mist py-24 lg:py-32">
+    <section ref={ref} className="relative overflow-hidden bg-surface py-24 lg:py-32">
       <div className="container-x">
         <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
           {/* visual */}
@@ -55,12 +55,12 @@ export function AboutIntro() {
               whileInView={{ opacity: 1, scale: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute -bottom-7 -right-2 rounded-2xl bg-brand-yellow p-6 shadow-[0_24px_60px_rgba(255,196,0,0.35)] lg:right-8"
+              className="absolute -bottom-7 -right-2 rounded-2xl bg-brand-red p-6 shadow-[0_24px_60px_rgba(227, 38, 54,0.35)] lg:right-8"
             >
-              <p className="font-display text-4xl font-bold leading-none text-brand-ink">
+              <p className="font-display text-4xl font-bold leading-none text-fg">
                 10<span className="text-2xl">+</span>
               </p>
-              <p className="mt-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-brand-ink/70">
+              <p className="mt-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-fg/70">
                 Years of combined
                 <br />
                 experience
@@ -68,7 +68,7 @@ export function AboutIntro() {
             </motion.div>
 
             {/* decorative frame */}
-            <div aria-hidden className="absolute -left-5 -top-5 h-28 w-28 rounded-2xl border-2 border-brand-gold/25 lg:-left-8 lg:-top-8" />
+            <div aria-hidden className="absolute -left-5 -top-5 h-28 w-28 rounded-2xl border-2 border-brand-red-dark/25 lg:-left-8 lg:-top-8" />
           </div>
 
           {/* copy */}
@@ -78,7 +78,7 @@ export function AboutIntro() {
               title="A Digital Marketing Agency Built Around *Your* Growth"
             />
             <Reveal delay={0.1}>
-              <p className="mt-6 text-base leading-relaxed text-brand-ink/65">
+              <p className="mt-6 text-base leading-relaxed text-fg/65">
                 More Visible brings together strategists, SEO specialists, media buyers,
                 creatives, engineers and AI practitioners with one shared obsession: turning
                 digital visibility into measurable business growth. From our home in Pakistan,
@@ -86,7 +86,7 @@ export function AboutIntro() {
               </p>
             </Reveal>
             <Reveal delay={0.18}>
-              <p className="mt-4 text-base leading-relaxed text-brand-ink/65">
+              <p className="mt-4 text-base leading-relaxed text-fg/65">
                 We understand that no two businesses share the same audience, competitive
                 landscape or commercial priorities. Our 360° approach connects the right
                 capabilities around your objectives — then refines the strategy with data,
@@ -104,8 +104,8 @@ export function AboutIntro() {
                   transition={{ duration: 0.55, delay: 0.1 + i * 0.09, ease: [0.16, 1, 0.3, 1] }}
                   className="flex items-start gap-3"
                 >
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand-gold" />
-                  <span className="text-[15px] font-medium text-brand-ink/80">{point}</span>
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand-red-dark" />
+                  <span className="text-[15px] font-medium text-fg/80">{point}</span>
                 </motion.li>
               ))}
             </ul>
@@ -114,14 +114,14 @@ export function AboutIntro() {
               <div className="mt-9 flex flex-wrap items-center gap-4">
                 <Link
                   href="/about"
-                  className="group inline-flex items-center gap-2.5 rounded-full bg-brand-ink px-7 py-3.5 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-brand-yellow hover:text-brand-ink"
+                  className="group inline-flex items-center gap-2.5 rounded-[6px] bg-fg px-7 py-3.5 text-sm font-bold text-bg transition-all duration-300 hover:-translate-y-1 hover:bg-brand-red hover:text-white"
                 >
                   More About Us
                   <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
                 </Link>
                 <Link
                   href="/careers"
-                  className="link-underline text-sm font-semibold text-brand-ink/70 hover:text-brand-ink"
+                  className="link-underline text-sm font-semibold text-fg/70 hover:text-fg"
                 >
                   Join the team
                 </Link>

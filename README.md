@@ -83,14 +83,23 @@ styles/globals.css  # Tailwind 4 theme tokens (brand colors, fonts, utilities)
 
 | Token | Value |
 |---|---|
-| Primary Yellow | `#FFC400` |
-| Secondary Yellow | `#E5A900` |
-| Dark Black | `#171717` |
+| Primary Red | `#E32636` |
+| Dark Red | `#B51224` |
+| Accent Red | `#FF3548` |
+| Black | `#111111` |
+| Dark Background | `#171717` |
 | White | `#FFFFFF` |
 | Light Background | `#F7F7F7` |
+| Secondary Text | `#777777` |
 
 Typography: **Space Grotesk** (display) + **Inter** (body), bundled locally via Fontsource.
-Logo: yellow MV monogram with growth arrow + analytics bars — `components/ui/logo.tsx`, `app/icon.svg`.
+Logo: the approved yellow MV monogram with growth arrow + analytics bars (artwork unchanged)
+— `components/ui/logo.tsx`, `public/logos/logo.svg`, `app/icon.svg`.
+Buttons are rectangular with 6px corners throughout.
+
+**Light / Dark mode:** full site-wide theming via CSS variables (`styles/globals.css`),
+toggled from the navbar (Sun/Moon), persisted in `localStorage("mv-theme")`, defaulting to
+the system preference on first visit with no flash of the wrong theme.
 
 ## 🧪 Customizing
 

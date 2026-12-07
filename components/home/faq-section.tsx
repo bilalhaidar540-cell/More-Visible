@@ -11,8 +11,8 @@ import { Button, ArrowIcon } from "@/components/ui/button";
 
 export function FaqSection() {
   return (
-    <section className="relative overflow-hidden bg-white py-24 lg:py-32">
-      <div aria-hidden className="pointer-events-none absolute -right-24 top-10 select-none font-display text-[22rem] font-bold leading-none text-brand-yellow/8">
+    <section className="relative overflow-hidden bg-card py-24 lg:py-32">
+      <div aria-hidden className="pointer-events-none absolute -right-24 top-10 select-none font-display text-[22rem] font-bold leading-none text-brand-red/8">
         ?
       </div>
       <div className="container-x relative">

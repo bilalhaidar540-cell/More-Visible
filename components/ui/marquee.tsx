@@ -38,7 +38,7 @@ export function Marquee({
         {row.map((item, i) => (
           <span key={i} className="flex items-center gap-8">
             <span>{item}</span>
-            {separator ?? <span className="text-brand-yellow">✦</span>}
+            {separator ?? <span className="text-brand-red">✦</span>}
           </span>
         ))}
       </div>
@@ -54,7 +54,7 @@ export function Marquee({
         {row.map((item, i) => (
           <span key={i} className="flex items-center gap-8">
             <span>{item}</span>
-            {separator ?? <span className="text-brand-yellow">✦</span>}
+            {separator ?? <span className="text-brand-red">✦</span>}
           </span>
         ))}
       </div>

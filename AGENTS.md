@@ -12,7 +12,10 @@ Tailwind CSS v4 (tokens in styles/globals.css), Framer Motion, GSAP + ScrollTrig
 ## Conventions
 - One folder + page.tsx per route; page-specific sections live in `components/home` or `components/services`.
 - All editable content (business info, services, projects, testimonials, blog, nav) lives in `data/` — never hard-code it in components.
-- Brand colors: #FFC400 / #E5A900 / #171717 / #F7F7F7 — use Tailwind tokens (`brand-yellow`, `brand-gold`, `brand-ink`, `brand-mist`).
+- Brand colors: #E32636 / #B51224 / #FF3548 / #111111 / #171717 / #FFFFFF / #F7F7F7 / #777777 — use Tailwind tokens (`brand-red`, `brand-red-dark`, `brand-red-accent`) and theme-flipping semantic tokens (`bg-bg`, `bg-surface`, `bg-card`, `text-fg`, `text-muted`, `border-line`); never hard-code yellow.
+- The approved MV logo artwork (yellow monogram — `components/ui/logo.tsx`, `public/logos/logo.svg`) is used unchanged; theme colors apply to the interface, not the logo.
+- Buttons/inputs/interactive cards use `rounded-[6px]` (rectangular standard) — no pill buttons.
+- Light/Dark theming: components must use the semantic tokens above so both themes stay professional; the toggle lives in the navbar (`components/ui/theme-toggle.tsx`).
 - Motion: use `components/animations/reveal.tsx` primitives; always respect `prefers-reduced-motion`.
 - `cacheComponents` is enabled: no `new Date()`, `Math.random()` or route segment `dynamic` config in prerendered output. Resolve unstable values client-side (see `useCurrentYear` in footer).
 - Demonstration content (case studies, testimonials, team, stats) must stay labelled via `DemoPill` until replaced with real data.

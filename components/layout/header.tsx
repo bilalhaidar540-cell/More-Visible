@@ -108,7 +108,7 @@ export function Header() {
                     <Link
                       href={item.href}
                       className={cn(
-                        "relative flex items-center gap-1 rounded-full px-3.5 py-2 text-[13px] font-semibold tracking-tight transition-colors duration-300",
+                        "relative flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-2 text-[13px] font-semibold tracking-tight transition-colors duration-300",
                         transparent
                           ? "text-white/90 hover:text-white"
                           : active
@@ -183,11 +183,11 @@ export function Header() {
               initial={reduced || !isHome ? false : { opacity: 0, y: -12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: reduced ? 0 : 0.55, ease: EASE }}
-              className="hidden xl:block"
+              className="hidden 2xl:block"
             >
               <span
                 className={cn(
-                  "inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors duration-300",
+                  "inline-flex items-center gap-2 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors duration-300",
                   transparent ? "bg-white/10 text-white/85" : "bg-brand-mist text-brand-ink/60",
                 )}
               >
@@ -208,7 +208,7 @@ export function Header() {
               <Link
                 href={ctaNav.href}
                 className={cn(
-                  "group/cta relative inline-flex items-center gap-2 overflow-hidden rounded-full px-6 py-3 text-[13px] font-bold tracking-tight transition-colors duration-300",
+                  "group/cta relative inline-flex items-center gap-2 overflow-hidden whitespace-nowrap rounded-full px-6 py-3 text-[13px] font-bold tracking-tight transition-colors duration-300",
                   transparent
                     ? "bg-brand-yellow text-brand-ink"
                     : "bg-brand-ink text-white hover:text-brand-ink",

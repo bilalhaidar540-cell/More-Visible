@@ -135,20 +135,6 @@ export function Footer() {
               {siteConfig.address.city}, {siteConfig.address.country}
             </span>
           </a>
-          <div className="mt-2 flex gap-2.5">
-            {socials.map(({ label, href, icon: Icon }) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`More Visible on ${label}`}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-line text-muted transition-all duration-300 hover:-translate-y-1 hover:border-brand-red hover:bg-brand-red hover:text-white"
-              >
-                <Icon className="h-4 w-4" />
-              </a>
-            ))}
-          </div>
         </div>
       </div>
 
@@ -179,6 +165,21 @@ export function Footer() {
       <div className="border-t border-line">
         <div className="container-x flex flex-col gap-6 py-7 lg:flex-row lg:items-center lg:justify-between">
           <Logo variant="dark" />
+          {/* social profiles — footer bottom only */}
+          <div className="flex items-center gap-2.5">
+            {socials.map(({ label, href, icon: Icon }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`More Visible on ${label}`}
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-line text-muted transition-all duration-300 hover:-translate-y-1 hover:border-brand-red hover:bg-brand-red hover:text-white"
+              >
+                <Icon className="h-4 w-4" />
+              </a>
+            ))}
+          </div>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-muted">
             <Link href="/privacy-policy" className="link-underline transition-colors hover:text-fg">
               Privacy Policy

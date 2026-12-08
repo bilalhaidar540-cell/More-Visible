@@ -1,14 +1,14 @@
 "use client";
 
 /**
- * Testimonials — clean client cards. Approved placeholders only:
- * genuine client feedback is added verbatim as it is collected.
+ * Testimonials — premium sample-quote cards, clearly labeled as sample
+ * copy until verified client feedback replaces them.
  */
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Quote } from "lucide-react";
+import { ArrowUpRight, Quote, Sparkles } from "lucide-react";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { testimonials } from "@/data/testimonials";
+import { testimonials, testimonialNotice } from "@/data/testimonials";
 
 export function TestimonialsSection() {
   return (
@@ -19,7 +19,7 @@ export function TestimonialsSection() {
           <SectionHeading
             eyebrow="Client Voices"
             title="What Our *Clients* Say"
-            description="Verified client feedback is published here exactly as provided. Where a testimonial is pending, we show an approved placeholder — never fabricated praise."
+            description="Business-focused feedback on how we communicate, deliver and add value across SEO, web development, graphic designing and video editing."
             className="max-w-2xl"
           />
           <Link
@@ -31,34 +31,32 @@ export function TestimonialsSection() {
           </Link>
         </div>
 
-        <div className="mt-14 grid gap-6 sm:grid-cols-2">
+        {/* sample-copy notice */}
+        <p className="mt-8 flex items-start gap-2.5 rounded-[6px] border border-line bg-surface px-4 py-3 text-xs leading-relaxed text-muted">
+          <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-red" />
+          {testimonialNotice}
+        </p>
+
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {testimonials.map((t, i) => (
             <motion.div
               key={t.id}
               initial={{ opacity: 0, y: 28 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.6, delay: (i % 2) * 0.09, ease: [0.16, 1, 0.3, 1] }}
-              className="relative flex h-full flex-col rounded-[16px] border border-line bg-bg p-8 transition-all duration-500 hover:-translate-y-1.5 hover:border-brand-red/40 hover:shadow-[0_28px_70px_-20px_rgba(227,38,54,0.2)]"
+              transition={{ duration: 0.6, delay: (i % 3) * 0.09, ease: [0.16, 1, 0.3, 1] }}
+              className="group relative flex h-full flex-col rounded-[16px] border border-line bg-bg p-8 transition-all duration-500 hover:-translate-y-1.5 hover:border-brand-red/40 hover:shadow-[0_28px_70px_-20px_rgba(227,38,54,0.2)]"
             >
-              <Quote className="h-8 w-8 text-brand-red/25" />
-              <p className="mt-4 flex-1 text-base leading-relaxed text-fg/75 italic">{t.quote}</p>
-              <div className="mt-6 flex items-center gap-4 border-t border-line pt-5">
-                {t.logo ? (
-                  <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-[6px] border border-line bg-white p-1.5">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={t.logo} alt={`${t.company} logo`} className="h-full w-auto object-contain" />
-                  </span>
-                ) : (
-                  <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-[6px] bg-brand-red/10 font-display text-lg font-bold text-brand-red">
-                    {t.company.slice(0, 2).toUpperCase()}
-                  </span>
-                )}
-                <div>
-                  <p className="text-sm font-bold text-fg">{t.name}</p>
-                  <p className="text-xs text-muted">{t.role}</p>
-                  <p className="mt-0.5 text-xs font-semibold text-brand-red">{t.service}</p>
-                </div>
+              <div className="flex items-start justify-between gap-3">
+                <Quote className="h-8 w-8 text-brand-red/25" />
+                <span className="rounded-full border border-brand-red/30 bg-brand-red/8 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-brand-red">
+                  Sample
+                </span>
+              </div>
+              <p className="mt-4 flex-1 text-[15px] leading-[1.8] text-fg/75">{t.quote}</p>
+              <div className="mt-6 border-t border-line pt-5">
+                <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-red">{t.service}</p>
+                <p className="mt-1.5 text-xs leading-relaxed text-muted">{t.role}</p>
               </div>
             </motion.div>
           ))}

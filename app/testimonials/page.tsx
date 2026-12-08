@@ -1,17 +1,15 @@
 import type { Metadata } from "next";
-import { Star, Quote } from "lucide-react";
+import { Quote, Sparkles } from "lucide-react";
 import { PageHeader } from "@/components/ui/page-header";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { StaggerGroup, StaggerItem } from "@/components/animations/reveal";
-import { DemoPill } from "@/components/ui/badges";
 import { CtaBand } from "@/components/layout/cta-band";
-import { testimonials } from "@/data/testimonials";
-import { siteConfig } from "@/data/site-config";
+import { testimonials, testimonialNotice } from "@/data/testimonials";
 
 export const metadata: Metadata = {
-  title: "Testimonials — What Clients Say | More Visible",
+  title: "Testimonials — Client Feedback | More Visible",
   description:
-    "Read demonstration testimonials from the brands More Visible partners with — transparent, results-focused digital marketing experiences. Replace with real client feedback anytime.",
+    "Sample client testimonial copy covering SEO services, web development, graphic designing and video editing — clearly labeled until verified client feedback is published.",
   alternates: { canonical: "/testimonials" },
 };
 
@@ -22,17 +20,20 @@ export default function TestimonialsPage() {
         eyebrow="Testimonials"
         title="The Voices That Matter Most"
         highlight="Matter Most"
-        description="Honest feedback from the businesses we partner with — the clearest measure of what it's like to work with More Visible."
+        description="Business-focused feedback on what it's like to work with More Visible — communication, service quality and the value we deliver across every service line."
         crumbs={[{ label: "Testimonials" }]}
         highlights={["SEO Services", "Web Development", "Graphic Designing", "Video Editing"]}
       />
 
-      <section className="bg-surface py-12">
-        <div className="container-x flex flex-wrap items-center justify-between gap-4">
-          <p className="max-w-2xl text-sm leading-relaxed text-fg/60">
-            <strong className="text-fg">Demonstration notice:</strong> {siteConfig.demoNotice}
+      {/* sample-copy notice */}
+      <section className="border-b border-line bg-surface py-6">
+        <div className="container-x">
+          <p className="flex items-start gap-2.5 text-xs leading-relaxed text-fg/55">
+            <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-red" />
+            <span>
+              <strong className="text-fg/75">Sample testimonial copy.</strong> {testimonialNotice}
+            </span>
           </p>
-          <DemoPill label="Demo testimonials" />
         </div>
       </section>
 
@@ -41,45 +42,26 @@ export default function TestimonialsPage() {
           <SectionHeading
             eyebrow="In Their Words"
             title="Partnerships Built on *Trust & Results*"
+            description="Concise, honest reflections on working with our SEO, web development, design and video teams."
             className="max-w-2xl"
           />
-          <StaggerGroup className="mt-14 grid gap-6 lg:grid-cols-2">
+
+          <StaggerGroup className="mt-12 grid gap-6 sm:grid-cols-2">
             {testimonials.map((t) => (
               <StaggerItem key={t.id}>
-                <figure className="relative flex h-full flex-col overflow-hidden rounded-[6px] border border-line bg-surface/50 p-8 transition-all duration-500 hover:-translate-y-2 hover:border-brand-red hover:bg-card hover:shadow-[0_28px_70px_rgba(23,23,23,0.1)]">
-                  <Quote className="absolute right-6 top-6 h-12 w-12 text-brand-red/20" aria-hidden />
-                  {typeof t.rating === "number" ? (
-                    <div className="flex gap-1" aria-label={`${t.rating} out of 5 stars`}>
-                      {Array.from({ length: t.rating }).map((_, s) => (
-                        <Star key={s} className="h-4 w-4 fill-brand-red text-brand-red" />
-                      ))}
-                    </div>
-                  ) : (
-                    <div className="flex gap-1">
-                      <span className="rounded-full border border-line px-2.5 py-0.5 text-[11px] font-semibold text-muted">
-                        Awaiting verified client feedback
-                      </span>
-                    </div>
-                  )}
-                  <blockquote className="mt-5 flex-1 font-display text-lg font-medium leading-relaxed tracking-tight text-fg">
+                <figure className="group relative flex h-full flex-col rounded-[16px] border border-line bg-bg p-8 transition-all duration-500 hover:-translate-y-1.5 hover:border-brand-red/40 hover:shadow-[0_28px_70px_-20px_rgba(227,38,54,0.2)]">
+                  <div className="flex items-start justify-between gap-3">
+                    <Quote className="h-8 w-8 text-brand-red/25" />
+                    <span className="rounded-full border border-brand-red/30 bg-brand-red/8 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-brand-red">
+                      Sample
+                    </span>
+                  </div>
+                  <blockquote className="mt-4 flex-1 text-[15px] leading-[1.85] text-fg/75">
                     &ldquo;{t.quote}&rdquo;
                   </blockquote>
-                  <figcaption className="mt-7 flex items-center gap-4 border-t border-line pt-6">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-surface font-display text-sm font-bold text-brand-red">
-                      {t.name
-                        .split(" ")
-                        .map((w) => w[0])
-                        .join("")}
-                    </span>
-                    <div>
-                      <p className="text-sm font-bold text-fg">{t.name}</p>
-                      <p className="text-xs text-fg/55">
-                        {t.role} — {t.company}
-                      </p>
-                    </div>
-                    <span className="ml-auto rounded-[6px] bg-brand-red/15 px-3.5 py-1.5 text-[11px] font-semibold text-brand-red-dark">
-                      {t.service}
-                    </span>
+                  <figcaption className="mt-6 border-t border-line pt-5">
+                    <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-red">{t.service}</p>
+                    <p className="mt-1.5 text-xs leading-relaxed text-muted">{t.role}</p>
                   </figcaption>
                 </figure>
               </StaggerItem>
@@ -88,12 +70,7 @@ export default function TestimonialsPage() {
         </div>
       </section>
 
-      <CtaBand
-        title="Experience the *More Visible* Difference"
-        text="Join the brands that measure marketing by results. Your free consultation is one click away."
-        secondaryLabel="See Our Case Studies"
-        secondaryHref="/case-studies"
-      />
+      <CtaBand />
     </>
   );
 }

@@ -46,7 +46,7 @@ export const siteConfig = {
 
   /** Global demonstration notice — shown wherever demo content appears */
   demoNotice:
-    "Testimonials are approved placeholders pending verifiable client feedback. Case studies describe confirmed work qualitatively without invented performance figures.",
+    "Testimonials are clearly labeled sample copy pending verifiable client feedback. Case studies describe confirmed work qualitatively without invented performance figures.",
 
   /** Homepage animated counters (demonstration figures) */
   stats: [

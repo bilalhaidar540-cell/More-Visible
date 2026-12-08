@@ -39,7 +39,7 @@ export function AboutIntro() {
             >
               <motion.div style={{ y }} className="absolute inset-[-8%]">
                 <Image
-                  src="/images/about-team.jpg"
+                  src="/images/about-team-2.jpg"
                   alt="More Visible strategists collaborating on a campaign"
                   fill
                   sizes="(max-width: 1024px) 90vw, 42vw"

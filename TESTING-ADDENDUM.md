@@ -95,3 +95,23 @@ remain valid.
   native cursor returns on text fields
 - Magnetic lean capped at 9px — layout never shifts (transform only)
 - Both themes: red cursor accents remain visible and on-brand
+
+---
+
+## Addendum — Cinematic hero experience (nebula canvas + reveal + scroll indicator)
+
+Behaviour reference: canvasdigital.net hero (behaviour only — original code, visuals and branding).
+
+- `components/effects/hero-canvas.tsx` — original animated nebula engine: vortex-advected smoke
+  sprites (silver + red-tinted), twinkling starfield, occasional four-point sparkle flares,
+  pre-rendered dark backdrop. Deterministic seeded layout; DPR-aware; pauses off-screen/hidden
+  tab; `prefers-reduced-motion` → single static frame.
+- `components/home/hero.tsx` — hero is a dark cinematic stage in both themes; intro overlay now a
+  translucent scrim so the logo emerges from the nebula; GSAP reveal upgraded (logo zoom 0.42→1,
+  blur 10→0, red glow burst); hero content crossfades in at the hand-off (GSAP veil, sync'd with
+  the stage fade — never replays on scroll-back); pill scroll indicator (fixed, intersection-faded,
+  animated dot, click = smooth one-viewport scroll, free scrolling preserved — no pinning).
+- QA `qa/cinematic-hero-check.mjs` — **23/23 PASS, 0 console errors** (prod build): canvas alive +
+  scene depth, intro veils content, mid-reveal zoom + glow, hand-off crossfade complete, no replay
+  on scroll-back, pill geometry/animation/click, dark hero in light+dark themes, reduced motion
+  static + instant hero, mobile layout.

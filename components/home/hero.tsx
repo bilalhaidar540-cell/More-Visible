@@ -33,6 +33,7 @@ import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, MousePointerClick, Sparkles, TrendingUp, Users } from "lucide-react";
 import { useIntro } from "@/components/layout/preloader";
+import { HeroCanvas } from "@/components/effects/hero-canvas";
 import { LogoMark } from "@/components/ui/logo";
 import { Marquee } from "@/components/ui/marquee";
 
@@ -65,6 +66,18 @@ export function Hero() {
   // SSR renders "done" so the page is usable without JS; the
   // opaque intro overlay covers the switch to "wait" on hydrate.
   const [heroState, setHeroState] = useState<HeroState>("done");
+  // Pill indicator — visible while the hero is on screen.
+  const [showPill, setShowPill] = useState(true);
+
+  useEffect(() => {
+    const el = trackRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([entry]) => setShowPill(entry.isIntersecting), {
+      threshold: 0.04,
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   // Manage the waiting state + header visibility stage
   useEffect(() => {
@@ -125,15 +138,18 @@ export function Hero() {
             (ctxMatch) => {
               const isDesktop = Boolean(ctxMatch.conditions?.isDesktop);
 
-              // Initial cinematic state — faint ghost logo on a dark stage
+              // Initial cinematic state — the logo emerges from the nebula
               gsap.set(q(".intro-logo"), {
-                opacity: 0.12,
-                scale: 0.84,
-                filter: "blur(7px)",
+                opacity: 0,
+                scale: 0.42,
+                filter: "blur(10px)",
               });
+              gsap.set(q(".intro-glow"), { opacity: 0, scale: 0.3 });
               gsap.set(q(".intro-word-line"), { yPercent: 115 });
               gsap.set(q(".intro-tag-line"), { yPercent: 115 });
               gsap.set(q(".intro-rule"), { scaleX: 0 });
+              // Veil the hero content until the stage hands over
+              gsap.set(q(".hero-content"), { opacity: 0 });
 
               const tl = gsap.timeline({
                 scrollTrigger: {
@@ -151,7 +167,7 @@ export function Hero() {
                       // when scrolling back up through the track.
                       root.dataset.introStage = "hero";
                       gsap.set(q("[data-intro-overlay]"), { opacity: 0 });
-                      gsap.set(q(".intro-hint"), { opacity: 0 });
+                      gsap.set(q(".hero-content"), { opacity: 1 });
                     } else {
                       root.dataset.introStage = "overlay";
                     }
@@ -160,15 +176,20 @@ export function Hero() {
               });
 
               // Normalised timeline (total = 1) — driven by scroll
-              tl.to(q(".intro-hint"), { opacity: 0, y: -14, duration: 0.06 }, 0)
-                // Stage 2 — the logo emerges and becomes prominent
+              tl
+                // Stage 2 — a cinematic light burst and the logo zoom in
+                .to(
+                  q(".intro-glow"),
+                  { opacity: 0.9, scale: 1, duration: 0.22, ease: "power2.out" },
+                  isDesktop ? 0.06 : 0.05,
+                )
                 .to(
                   q(".intro-logo"),
                   {
                     opacity: 1,
                     scale: 1,
                     filter: "blur(0px)",
-                    duration: 0.3,
+                    duration: 0.32,
                     ease: "power2.out",
                   },
                   isDesktop ? 0.08 : 0.06,
@@ -178,10 +199,17 @@ export function Hero() {
                 .to(q(".intro-tag-line"), { yPercent: 0, duration: 0.14, ease: "power2.out" }, isDesktop ? 0.36 : 0.3)
                 // settle
                 .to(q(".intro-logo-wrap"), { scale: 1.035, duration: 0.1, ease: "power1.inOut" }, 0.48)
+                .to(q(".intro-glow"), { opacity: 0.45, duration: 0.14, ease: "power1.inOut" }, 0.5)
                 // Stage 3 — the stage opens up into the homepage
                 .to(
                   q(".intro-stage"),
                   { scale: 0.965, y: -26, opacity: 0, duration: 0.18, ease: "power1.in" },
+                  isDesktop ? 0.6 : 0.55,
+                )
+                .to(q(".intro-glow"), { opacity: 0, duration: 0.18, ease: "power1.in" }, isDesktop ? 0.6 : 0.55)
+                .to(
+                  q(".hero-content"),
+                  { opacity: 1, duration: 0.18, ease: "power1.out" },
                   isDesktop ? 0.6 : 0.55,
                 )
                 .to(
@@ -197,6 +225,9 @@ export function Hero() {
         reveal();
         const overlay = trackRef.current?.querySelector<HTMLElement>("[data-intro-overlay]");
         if (overlay) overlay.style.display = "none";
+        trackRef.current?.querySelectorAll<HTMLElement>(".hero-content").forEach((el) => {
+          el.style.opacity = "1";
+        });
       }
     })();
 
@@ -220,12 +251,15 @@ export function Hero() {
       <div
         className={
           playing
-            ? "sticky top-0 flex min-h-[100svh] flex-col overflow-hidden bg-bg text-fg"
-            : "relative flex min-h-[100svh] flex-1 flex-col overflow-hidden bg-bg text-fg"
+            ? "sticky top-0 flex min-h-[100svh] flex-col overflow-hidden bg-[#08080a] text-white"
+            : "relative flex min-h-[100svh] flex-1 flex-col overflow-hidden bg-[#08080a] text-white"
         }
       >
+        {/* ── animated nebula canvas (behind everything) ────── */}
+        <HeroCanvas className="absolute inset-0 z-0 h-full w-full" />
+
         {/* ── background atmosphere ─────────────────────────── */}
-        <div aria-hidden className="pointer-events-none absolute inset-0">
+        <div aria-hidden className="pointer-events-none absolute inset-0 z-[1]">
           <div className="ha-anim ha-fade absolute inset-0" style={{ "--d": "0s" } as React.CSSProperties}>
             <div className="absolute -left-40 top-1/4 h-[560px] w-[560px] rounded-full bg-brand-red/10 blur-[160px] animate-pulse-soft" />
             <div className="absolute -right-32 top-0 h-[420px] w-[420px] rounded-full bg-brand-red-dark/10 blur-[130px] animate-float" />
@@ -244,17 +278,17 @@ export function Hero() {
         </div>
 
         {/* ── main grid ─────────────────────────────────────── */}
-        <div className="container-x relative z-10 flex flex-1 items-center pb-16 pt-32 lg:pb-24 lg:pt-36">
+        <div className="hero-content container-x relative z-10 flex flex-1 items-center pb-16 pt-32 lg:pb-24 lg:pt-36">
           <div className="grid w-full items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
             {/* Left column — copy */}
             <div>
               {/* eyebrow */}
               <div
-                className="ha-anim ha-rise mb-7 inline-flex items-center gap-2.5 rounded-full border border-line bg-fg/5 px-4 py-2"
+                className="ha-anim ha-rise mb-7 inline-flex items-center gap-2.5 rounded-full border border-white/12 bg-white/6 px-4 py-2"
                 style={{ "--d": "0.1s" } as React.CSSProperties}
               >
-                <Sparkles className="h-3.5 w-3.5 text-brand-red" />
-                <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-fg/75">
+                <Sparkles className="h-3.5 w-3.5 text-brand-red-accent" />
+                <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/75">
                   Digital Marketing Agency · Pakistan → Worldwide
                 </span>
               </div>
@@ -275,7 +309,7 @@ export function Hero() {
 
               {/* subline */}
               <p
-                className="ha-anim ha-rise mt-7 max-w-xl text-base leading-relaxed text-muted sm:text-lg"
+                className="ha-anim ha-rise mt-7 max-w-xl text-base leading-relaxed text-white/60 sm:text-lg"
                 style={{ "--d": "0.55s" } as React.CSSProperties}
               >
                 More Visible is a results-driven digital marketing agency helping ambitious
@@ -303,7 +337,7 @@ export function Hero() {
                 <Link
                   href="/services"
                   data-magnetic
-                  className="group/cta2 inline-flex items-center gap-2.5 rounded-[6px] border-2 border-fg/15 px-8 py-4 text-[15px] font-bold text-fg transition-all duration-300 hover:border-brand-red hover:text-brand-red"
+                  className="group/cta2 inline-flex items-center gap-2.5 rounded-[6px] border-2 border-white/20 px-8 py-4 text-[15px] font-bold text-white transition-all duration-300 hover:border-brand-red hover:text-brand-red-accent"
                 >
                   Explore Our Services
                   <ArrowRight className="h-4.5 w-4.5 transition-transform duration-300 group-hover/cta2:translate-x-1.5" />
@@ -318,7 +352,7 @@ export function Hero() {
                 {["Strategy-Led", "Data-Driven", "AI-Powered", "Global Delivery"].map((chip) => (
                   <span
                     key={chip}
-                    className="rounded-full border border-line bg-fg/5 px-4 py-1.5 text-xs font-semibold tracking-wide text-muted"
+                    className="rounded-full border border-white/12 bg-white/6 px-4 py-1.5 text-xs font-semibold tracking-wide text-white/65"
                   >
                     {chip}
                   </span>
@@ -330,7 +364,7 @@ export function Hero() {
             <div className="relative mx-auto w-full max-w-xl lg:max-w-none">
               {/* main visual */}
               <div
-                className="ha-anim ha-clip relative aspect-[4/5] w-full overflow-hidden rounded-[28px] border border-line sm:aspect-[5/5]"
+                className="ha-anim ha-clip relative aspect-[4/5] w-full overflow-hidden rounded-[28px] border border-white/10 sm:aspect-[5/5]"
                 style={{ "--d": "0.35s" } as React.CSSProperties}
               >
                 <Image
@@ -377,7 +411,7 @@ export function Hero() {
 
               {/* floating cards */}
               <div
-                className="ha-anim ha-pop absolute -right-2 top-8 hidden rounded-2xl border border-line bg-card p-4 shadow-[0_20px_50px_rgba(17,17,17,0.12)] sm:block lg:-right-8"
+                className="ha-anim ha-pop absolute -right-2 top-8 hidden rounded-2xl border border-white/12 bg-white/[0.07] p-4 shadow-[0_20px_50px_rgba(0,0,0,0.35)] backdrop-blur-md sm:block lg:-right-8"
                 style={{ "--d": "1.35s" } as React.CSSProperties}
               >
                 <div className="flex items-center gap-3">
@@ -385,14 +419,14 @@ export function Hero() {
                     <TrendingUp className="h-5 w-5" />
                   </span>
                   <div>
-                    <p className="text-xs font-semibold text-muted">Avg. growth</p>
-                    <p className="font-display text-lg font-bold text-fg">+124%</p>
+                    <p className="text-xs font-semibold text-white/60">Avg. growth</p>
+                    <p className="font-display text-lg font-bold text-white">+124%</p>
                   </div>
                 </div>
               </div>
 
               <div
-                className="ha-anim ha-pop absolute -left-2 top-1/3 hidden rounded-2xl border border-line bg-card p-4 shadow-[0_20px_50px_rgba(17,17,17,0.12)] sm:block lg:-left-10"
+                className="ha-anim ha-pop absolute -left-2 top-1/3 hidden rounded-2xl border border-white/12 bg-white/[0.07] p-4 shadow-[0_20px_50px_rgba(0,0,0,0.35)] backdrop-blur-md sm:block lg:-left-10"
                 style={{ "--d": "1.5s" } as React.CSSProperties}
               >
                 <div className="flex items-center gap-3">
@@ -400,8 +434,8 @@ export function Hero() {
                     <Users className="h-5 w-5" />
                   </span>
                   <div>
-                    <p className="text-xs font-semibold text-muted">Qualified leads</p>
-                    <p className="font-display text-lg font-bold text-fg">3,400+</p>
+                    <p className="text-xs font-semibold text-white/60">Qualified leads</p>
+                    <p className="font-display text-lg font-bold text-white">3,400+</p>
                   </div>
                 </div>
               </div>
@@ -419,13 +453,13 @@ export function Hero() {
 
         {/* ── bottom marquee band ───────────────────────────── */}
         <div
-          className="ha-anim ha-rise relative z-10 border-t border-line bg-bg/80 py-5 backdrop-blur-sm"
+          className="ha-anim ha-rise hero-content relative z-10 border-t border-white/10 bg-black/35 py-5 backdrop-blur-sm"
           style={{ "--d": "1.05s" } as React.CSSProperties}
         >
           <Marquee
             items={marqueeItems}
-            separator={<span className="text-brand-red">✦</span>}
-            className="font-display text-sm font-semibold uppercase tracking-[0.26em] text-muted"
+            separator={<span className="text-brand-red-accent">✦</span>}
+            className="font-display text-sm font-semibold uppercase tracking-[0.26em] text-white/55"
             speed="normal"
           />
         </div>
@@ -434,7 +468,7 @@ export function Hero() {
         {playing && (
           <div
             data-intro-overlay
-            className="pointer-events-none absolute inset-0 z-40 overflow-hidden bg-brand-ink"
+            className="pointer-events-none absolute inset-0 z-40 overflow-hidden bg-[radial-gradient(ellipse_120%_110%_at_50%_45%,rgba(9,9,12,0.28)_0%,rgba(7,7,9,0.82)_78%)]"
             aria-hidden
           >
             {/* dark atmosphere with subtle red accents */}
@@ -455,11 +489,16 @@ export function Hero() {
               <div className="absolute inset-0 bg-[radial-gradient(ellipse_75%_65%_at_50%_50%,transparent_35%,rgba(0,0,0,0.55)_100%)]" />
             </div>
 
+            {/* cinematic light burst behind the logo */}
+            <div
+              className="intro-glow absolute left-1/2 top-1/2 h-[70vmin] w-[70vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(227,38,54,0.35)_0%,rgba(227,38,54,0.08)_45%,transparent_70%)]"
+            />
+
             {/* logo stage */}
             <div className="intro-stage absolute inset-0 flex flex-col items-center justify-center gap-8 px-6">
               <div className="intro-logo-wrap">
                 <div className="intro-logo">
-                  <LogoMark className="h-[clamp(76px,11vw,124px)] w-[clamp(76px,11vw,124px)] drop-shadow-[0_18px_60px_rgba(227,38,54,0.35)]" />
+                  <LogoMark className="h-[clamp(76px,11vw,124px)] w-[clamp(76px,11vw,124px)] drop-shadow-[0_18px_60px_rgba(227,38,54,0.45)]" />
                 </div>
               </div>
               <div className="flex flex-col items-center gap-5">
@@ -476,21 +515,31 @@ export function Hero() {
               </div>
               <div className="intro-rule h-[2px] w-24 origin-center bg-brand-red" />
             </div>
-
-            {/* scroll cue */}
-            <div className="intro-hint absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-3">
-              <span className="text-[10px] font-semibold uppercase tracking-[0.32em] text-white/50">
-                Scroll to begin
-              </span>
-              <div className="relative h-10 w-[2px] overflow-hidden rounded-full bg-white/12">
-                <div
-                  className="h-4 w-full rounded-full bg-brand-red"
-                  style={{ animation: "hint-drop 1.7s ease-in-out infinite" }}
-                />
-              </div>
-            </div>
           </div>
         )}
+
+        {/* ── scroll indicator (pill) ───────────────────────── */}
+        <div
+          className={`fixed bottom-7 left-1/2 z-50 -translate-x-1/2 transition-opacity duration-500 ${
+            showPill ? "opacity-100" : "pointer-events-none opacity-0"
+          }`}
+        >
+          <button
+            type="button"
+            aria-label="Scroll down to explore"
+            onClick={() =>
+              window.scrollBy({
+                top: window.innerHeight * 0.85,
+                behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+              })
+            }
+            className="group flex flex-col items-center gap-2.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+          >
+            <span className="flex h-[42px] w-[26px] items-start justify-center rounded-full border-2 border-white/35 p-1.5 transition-colors duration-300 group-hover:border-brand-red-accent">
+              <span className="scroll-dot h-1.5 w-1.5 rounded-full bg-white/90" />
+            </span>
+          </button>
+        </div>
       </div>
     </section>
   );

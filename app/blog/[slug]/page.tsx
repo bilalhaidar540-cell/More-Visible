@@ -56,7 +56,7 @@ export default async function BlogPostPage({
     publisher: {
       "@type": "Organization",
       name: "More Visible",
-      logo: { "@type": "ImageObject", url: "https://www.morevisible.com/icon.svg" },
+      logo: { "@type": "ImageObject", url: "https://www.morevisible.com/icon.png" },
     },
     mainEntityOfPage: `https://www.morevisible.com/blog/${post.slug}`,
   };

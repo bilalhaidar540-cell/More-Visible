@@ -1,9 +1,9 @@
 /**
  * More Visible brand logo — the exact approved MV monogram
- * (MV letterforms + upward growth arrow + analytics bars,
- * yellow tile with dark marks). Source of truth:
- * `public/logos/logo.svg` — the artwork is used unchanged
- * everywhere (header, footer, preloader, intro, favicon).
+ * (silver M + red V growth arrow + red swoosh + analytics bars on
+ * black). Source of truth: `public/logos/mv-monogram.png` — the
+ * uploaded artwork is used unchanged everywhere (header, footer,
+ * intro stage, favicon). No text, tagline or extra elements.
  */
 import Link from "next/link";
 
@@ -13,47 +13,15 @@ interface LogoMarkProps {
 
 export function LogoMark({ className = "h-10 w-10" }: LogoMarkProps) {
   return (
-    <svg
-      viewBox="0 0 96 96"
-      className={className}
-      role="img"
-      aria-label="More Visible logo"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <rect width="96" height="96" rx="24" fill="#FFC400" />
-      {/* Analytics bars */}
-      <rect x="12" y="58" width="8" height="18" rx="3" fill="#171717" opacity="0.9" />
-      <rect x="24" y="50" width="8" height="26" rx="3" fill="#171717" opacity="0.9" />
-      <rect x="36" y="42" width="8" height="34" rx="3" fill="#171717" opacity="0.9" />
-      {/* M */}
-      <path
-        d="M14 34 V 16 L 24 28 L 34 16 V 34"
-        fill="none"
-        stroke="#171717"
-        strokeWidth="7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      {/* V */}
-      <path
-        d="M46 16 L 57 36 L 68 16"
-        fill="none"
-        stroke="#171717"
-        strokeWidth="7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      {/* Upward growth arrow */}
-      <path
-        d="M52 66 L 68 50 L 78 58 L 90 34"
-        fill="none"
-        stroke="#171717"
-        strokeWidth="7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path d="M90 34 L 88 48 L 76 42 Z" fill="#171717" />
-    </svg>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src="/logos/mv-monogram.png"
+      alt="More Visible logo"
+      width={1024}
+      height={1024}
+      draggable={false}
+      className={`object-contain ${className}`}
+    />
   );
 }
 

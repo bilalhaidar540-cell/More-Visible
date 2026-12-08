@@ -13,7 +13,7 @@ Tailwind CSS v4 (tokens in styles/globals.css), Framer Motion, GSAP + ScrollTrig
 - One folder + page.tsx per route; page-specific sections live in `components/home` or `components/services`.
 - All editable content (business info, services, projects, testimonials, blog, nav) lives in `data/` — never hard-code it in components.
 - Brand colors: #E32636 / #B51224 / #FF3548 / #111111 / #171717 / #FFFFFF / #F7F7F7 / #777777 — use Tailwind tokens (`brand-red`, `brand-red-dark`, `brand-red-accent`) and theme-flipping semantic tokens (`bg-bg`, `bg-surface`, `bg-card`, `text-fg`, `text-muted`, `border-line`); never hard-code yellow.
-- The approved MV logo artwork (yellow monogram — `components/ui/logo.tsx`, `public/logos/logo.svg`) is used unchanged; theme colors apply to the interface, not the logo.
+- The approved MV monogram artwork (silver M + red V arrow on black — `components/ui/logo.tsx`, `public/logos/mv-monogram.png`) is used unchanged; theme colors apply to the interface, not the logo.
 - Buttons/inputs/interactive cards use `rounded-[6px]` (rectangular standard) — no pill buttons.
 - Light/Dark theming: components must use the semantic tokens above so both themes stay professional; the toggle lives in the navbar (`components/ui/theme-toggle.tsx`).
 - Motion: use `components/animations/reveal.tsx` primitives; always respect `prefers-reduced-motion`.

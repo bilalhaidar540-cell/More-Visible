@@ -56,7 +56,7 @@ app/                        # Next.js App Router — one folder per page
   terms-and-conditions/
   not-found.tsx             # Custom 404
   api/contact/              # Form endpoint (demo mode — wire up email/CRM here)
-  sitemap.ts  robots.ts  icon.svg
+  sitemap.ts  robots.ts  icon.ico / icon.png / apple-icon.png
 
 components/
   layout/     # header, footer, preloader + intro provider, smooth scroll,
@@ -94,7 +94,7 @@ styles/globals.css  # Tailwind 4 theme tokens (brand colors, fonts, utilities)
 
 Typography: **Space Grotesk** (display) + **Inter** (body), bundled locally via Fontsource.
 Logo: the approved yellow MV monogram with growth arrow + analytics bars (artwork unchanged)
-— `components/ui/logo.tsx`, `public/logos/logo.svg`, `app/icon.svg`.
+— `components/ui/logo.tsx`, `public/logos/mv-monogram.png` (mark), `public/logos/mv-logo-lockup.*` (horizontal lockup), favicon set in `app/`.
 Buttons are rectangular with 6px corners throughout.
 
 **Light / Dark mode:** full site-wide theming via CSS variables (`styles/globals.css`),

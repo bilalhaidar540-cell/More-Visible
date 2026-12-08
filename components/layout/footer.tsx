@@ -5,7 +5,7 @@
  * red accents, full navigation columns, contact block and legal bar.
  */
 import Link from "next/link";
-import { ArrowUpRight, Mail, Phone, MapPin } from "lucide-react";
+import { ArrowUpRight, Mail, Phone, MapPin, MessageCircle } from "lucide-react";
 import { useSyncExternalStore } from "react";
 import {
   LinkedinIcon,
@@ -53,10 +53,10 @@ export function Footer() {
           items={[
             "More Visible",
             "Boost Your Online Presence",
-            "SEO",
-            "Performance Marketing",
-            "AI Solutions",
+            "SEO Services",
             "Web Development",
+            "Graphic Designing",
+            "Video Editing",
             "Let's Grow Together",
           ]}
           separator={<span className="text-brand-red text-lg">✦</span>}
@@ -108,6 +108,17 @@ export function Footer() {
               <Phone className="h-4 w-4" />
             </span>
             <span className="text-sm font-semibold">{siteConfig.phoneDisplay}</span>
+          </a>
+          <a
+            href={siteConfig.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex items-center gap-3.5 text-fg/85 transition-colors hover:text-brand-red"
+          >
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-red/12 text-brand-red">
+              <MessageCircle className="h-4 w-4" />
+            </span>
+            <span className="text-sm font-semibold">WhatsApp Us</span>
           </a>
           <a
             href={siteConfig.address.mapsUrl}

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowUpRight, ArrowLeft, CheckCircle2 } from "lucide-react";
+import { ArrowUpRight, ArrowLeft, CheckCircle2, ExternalLink, Lightbulb } from "lucide-react";
 import { PageHeader } from "@/components/ui/page-header";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal, StaggerGroup, StaggerItem } from "@/components/animations/reveal";
@@ -64,10 +64,9 @@ export default async function CaseStudyDetailPage({
       <section className="border-b border-line bg-surface py-6">
         <div className="container-x flex flex-wrap items-center justify-between gap-4">
           <p className="text-xs leading-relaxed text-fg/55">
-            <strong className="text-fg/75">Demonstration case study.</strong>{" "}
+            <strong className="text-fg/75">Qualitative case study.</strong>{" "}
             {siteConfig.demoNotice}
           </p>
-          <DemoPill />
         </div>
       </section>
 
@@ -113,6 +112,16 @@ export default async function CaseStudyDetailPage({
         <div className="container-x grid gap-14 lg:grid-cols-[1fr_2fr] lg:gap-20">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <SectionHeading eyebrow="The Story" title="From Challenge to *Outcome*" />
+            <div className="mt-6 inline-flex items-center rounded-[6px] border border-line bg-white px-4 py-2.5">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={cs.logo.src}
+                alt={`${cs.client} logo`}
+                className="h-8 w-auto object-contain"
+                style={{ aspectRatio: cs.logo.ratio }}
+              />
+            </div>
+            <p className="mt-5 text-sm leading-relaxed text-fg/60">{cs.intro}</p>
             <div className="mt-8 flex flex-wrap gap-2">
               {cs.services.map((s) => (
                 <span
@@ -123,13 +132,24 @@ export default async function CaseStudyDetailPage({
                 </span>
               ))}
             </div>
-            <Link
-              href="/contact"
-              className="mv-fill group mt-8 inline-flex items-center gap-2.5 rounded-[6px] bg-fg px-7 py-3.5 text-sm font-bold text-bg transition-all duration-300 hover:-translate-y-1 hover:bg-brand-red hover:text-white"
-            >
-              Start Your Story
-              <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
-            </Link>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link
+                href="/contact"
+                className="mv-fill group inline-flex items-center gap-2.5 rounded-[6px] bg-fg px-7 py-3.5 text-sm font-bold text-bg"
+              >
+                Start Your Story
+                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
+              </Link>
+              <a
+                href={cs.website}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-[6px] border-2 border-fg px-7 py-3.5 text-sm font-bold text-fg transition-colors duration-300 hover:border-brand-red hover:text-brand-red"
+              >
+                Visit Client Website
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            </div>
           </div>
 
           <div className="flex flex-col gap-12">
@@ -151,6 +171,26 @@ export default async function CaseStudyDetailPage({
                 </div>
               </Reveal>
             ))}
+
+            {/* key takeaways */}
+            <Reveal>
+              <div className="rounded-2xl border border-line bg-surface p-8">
+                <div className="flex items-center gap-3">
+                  <Lightbulb className="h-5 w-5 text-brand-red" />
+                  <h2 className="font-display text-2xl font-bold tracking-tight text-fg">
+                    Key Takeaways
+                  </h2>
+                </div>
+                <ul className="mt-5 flex flex-col gap-3">
+                  {cs.takeaways.map((t) => (
+                    <li key={t} className="flex items-start gap-3">
+                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand-red-dark" />
+                      <span className="text-[15px] leading-relaxed text-fg/70">{t}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -186,6 +226,26 @@ export default async function CaseStudyDetailPage({
                 <p className="mt-2 text-sm text-fg/55">{r.summary}</p>
               </Link>
             ))}
+
+            {/* key takeaways */}
+            <Reveal>
+              <div className="rounded-2xl border border-line bg-surface p-8">
+                <div className="flex items-center gap-3">
+                  <Lightbulb className="h-5 w-5 text-brand-red" />
+                  <h2 className="font-display text-2xl font-bold tracking-tight text-fg">
+                    Key Takeaways
+                  </h2>
+                </div>
+                <ul className="mt-5 flex flex-col gap-3">
+                  {cs.takeaways.map((t) => (
+                    <li key={t} className="flex items-start gap-3">
+                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand-red-dark" />
+                      <span className="text-[15px] leading-relaxed text-fg/70">{t}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>

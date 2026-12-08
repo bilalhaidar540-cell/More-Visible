@@ -21,7 +21,7 @@ export const team: TeamMember[] = [
   },
   {
     name: "Daniel Reyes",
-    role: "Head of Performance Marketing",
+    role: "Head of SEO & Growth",
     bio: "Daniel manages paid acquisition across Google, Meta and LinkedIn with a discipline for clean tracking, creative testing and profitable scaling.",
     initials: "DR",
     linkedin: "https://www.linkedin.com/",
@@ -49,7 +49,7 @@ export const team: TeamMember[] = [
   },
   {
     name: "Marcus Chen",
-    role: "AI Solutions Lead",
+    role: "AI Search Lead",
     bio: "Marcus applies practical AI to marketing operations, GEO and conversational experiences — with humans firmly in control.",
     initials: "MC",
     linkedin: "https://www.linkedin.com/",

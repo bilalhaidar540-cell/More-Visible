@@ -15,79 +15,33 @@ export interface NavItem extends NavLink {
 
 export const mainNav: NavItem[] = [
   { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
   {
     label: "Services",
     href: "/services",
     children: [
       {
         label: "SEO Services",
-        href: "/seo",
-        description: "Technical, on-page, off-page and local SEO that compounds.",
-      },
-      {
-        label: "Performance Marketing",
-        href: "/performance-marketing",
-        description: "Google Ads, Meta Ads and PPC managed for profitable return.",
-      },
-      {
-        label: "Social Media Marketing",
-        href: "/social-media-marketing",
-        description: "Strategy, content, community and paid social that convert.",
+        href: "/services/seo",
+        description: "Core, local, e-commerce and AI SEO that compounds.",
       },
       {
         label: "Web Development",
-        href: "/web-development",
-        description: "Fast, SEO-friendly websites engineered around conversions.",
+        href: "/services/web-development",
+        description: "CMS, e-commerce, business and no-code websites that convert.",
       },
       {
-        label: "Lead Generation",
-        href: "/lead-generation",
-        description: "Full-funnel demand programs that fill your sales pipeline.",
+        label: "Graphic Designing",
+        href: "/services/graphic-designing",
+        description: "Logos, brand identity and creative that gets noticed.",
       },
       {
-        label: "Video Marketing",
-        href: "/video-marketing",
-        description: "Brand films, explainers and video ads that drive action.",
-      },
-      {
-        label: "Content Marketing",
-        href: "/content-marketing",
-        description: "Editorial strategy and content that earns trust and rankings.",
-      },
-      {
-        label: "Conversion Rate Optimization",
-        href: "/conversion-rate-optimization",
-        description: "Turn more of your existing traffic into leads and sales.",
-      },
-      {
-        label: "Marketing Automation",
-        href: "/marketing-automation",
-        description: "Lifecycle flows, CRM integration and always-on nurturing.",
+        label: "Basic Video Editing",
+        href: "/services/video-editing",
+        description: "Social-first video editing, captions and motion basics.",
       },
     ],
   },
-  {
-    label: "AI Solutions",
-    href: "/ai-solutions",
-    children: [
-      {
-        label: "AI Hub",
-        href: "/ai-solutions",
-        description: "Practical AI applied to marketing, search and operations.",
-      },
-      {
-        label: "Generative Engine Optimization",
-        href: "/ai-solutions/geo",
-        description: "Get cited by ChatGPT, Gemini and AI search assistants.",
-      },
-      {
-        label: "Conversational AI",
-        href: "/ai-solutions/conversational-ai",
-        description: "Intelligent chat and WhatsApp agents that qualify leads.",
-      },
-    ],
-  },
-  { label: "Case Studies", href: "/case-studies" },
   { label: "Portfolio", href: "/portfolio" },
   {
     label: "Industries",
@@ -102,7 +56,18 @@ export const mainNav: NavItem[] = [
       { label: "Technology & SaaS", href: "/industries/technology-saas" },
     ],
   },
-  { label: "Insights", href: "/blog" },
+  { label: "Case Studies", href: "/case-studies" },
+  {
+    label: "Blog",
+    href: "/blog",
+    children: [
+      { label: "All Articles", href: "/blog" },
+      { label: "SEO", href: "/blog?category=SEO" },
+      { label: "AI", href: "/blog?category=AI" },
+      { label: "Digital Marketing", href: "/blog?category=Digital%20Marketing" },
+    ],
+  },
+  { label: "Contact", href: "/contact" },
 ];
 
 export const ctaNav: NavLink = {
@@ -110,50 +75,39 @@ export const ctaNav: NavLink = {
   href: "/contact",
 };
 
-export const companyNav: NavLink[] = [
-  { label: "About Us", href: "/about" },
-  { label: "Careers", href: "/careers" },
-  { label: "Testimonials", href: "/testimonials" },
-  { label: "Case Studies", href: "/case-studies" },
-  { label: "Portfolio", href: "/portfolio" },
-  { label: "Insights", href: "/blog" },
-];
-
+/** Footer link columns */
 export const footerNav: { title: string; links: NavLink[] }[] = [
   {
     title: "Company",
-    links: companyNav,
-  },
-  {
-    title: "Core Services",
     links: [
-      { label: "SEO Services", href: "/seo" },
-      { label: "Performance Marketing", href: "/performance-marketing" },
-      { label: "Social Media Marketing", href: "/social-media-marketing" },
-      { label: "Web Development", href: "/web-development" },
-      { label: "Lead Generation", href: "/lead-generation" },
-      { label: "Video Marketing", href: "/video-marketing" },
+      { label: "About Us", href: "/about" },
+      { label: "Portfolio", href: "/portfolio" },
+      { label: "Case Studies", href: "/case-studies" },
+      { label: "Industries", href: "/industries" },
+      { label: "Blog", href: "/blog" },
+      { label: "Contact", href: "/contact" },
     ],
   },
   {
-    title: "Growth Services",
+    title: "SEO Services",
     links: [
-      { label: "Content Marketing", href: "/content-marketing" },
-      { label: "Conversion Optimization", href: "/conversion-rate-optimization" },
-      { label: "Marketing Automation", href: "/marketing-automation" },
-      { label: "AI Solutions", href: "/ai-solutions" },
-      { label: "Generative Engine Optimization", href: "/ai-solutions/geo" },
-      { label: "Conversational AI", href: "/ai-solutions/conversational-ai" },
+      { label: "Core SEO", href: "/services/seo/core-seo" },
+      { label: "Local SEO", href: "/services/seo/local-seo" },
+      { label: "E-commerce SEO", href: "/services/seo/ecommerce-seo" },
+      { label: "Content & Link Building", href: "/services/seo/content-link-building" },
+      { label: "AI SEO & Search", href: "/services/seo/ai-seo" },
+      { label: "SEO Analytics", href: "/services/seo/seo-analytics" },
     ],
   },
   {
-    title: "Industries",
+    title: "Web & Creative",
     links: [
-      { label: "Healthcare & Clinics", href: "/industries/healthcare" },
-      { label: "Ecommerce & Retail", href: "/industries/ecommerce-retail" },
-      { label: "Real Estate", href: "/industries/real-estate" },
-      { label: "Technology & SaaS", href: "/industries/technology-saas" },
-      { label: "View all industries", href: "/industries" },
+      { label: "Web Development", href: "/services/web-development" },
+      { label: "WordPress Development", href: "/services/web-development/wordpress-development" },
+      { label: "Shopify Development", href: "/services/web-development/shopify-development" },
+      { label: "Graphic Designing", href: "/services/graphic-designing" },
+      { label: "Logo Design", href: "/services/graphic-designing/logo-design" },
+      { label: "Video Editing", href: "/services/video-editing" },
     ],
   },
 ];

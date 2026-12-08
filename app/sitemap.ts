@@ -1,10 +1,9 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/data/site-config";
-import { services } from "@/data/services";
+import { serviceCategories, allServicePageParams } from "@/data/services";
 import { industries } from "@/data/industries";
 import { blogPosts } from "@/data/blog";
 import { caseStudies } from "@/data/projects";
-
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteConfig.url;
@@ -13,9 +12,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/`, changeFrequency: "weekly", priority: 1 },
     { url: `${base}/about`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/services`, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${base}/ai-solutions`, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${base}/ai-solutions/geo`, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${base}/ai-solutions/conversational-ai`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/case-studies`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/portfolio`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/industries`, changeFrequency: "monthly", priority: 0.7 },
@@ -27,8 +23,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/terms-and-conditions`, changeFrequency: "yearly", priority: 0.3 },
   ];
 
-  const servicePages: MetadataRoute.Sitemap = services.map((s) => ({
-    url: `${base}${s.path}`,
+  const serviceCategoryPages: MetadataRoute.Sitemap = serviceCategories.map((c) => ({
+    url: `${base}/services/${c.slug}`,
+    changeFrequency: "monthly",
+    priority: 0.9,
+  }));
+
+  const servicePages: MetadataRoute.Sitemap = allServicePageParams().map((p) => ({
+    url: `${base}/services/${p.category}/${p.slug}`,
     changeFrequency: "monthly",
     priority: 0.8,
   }));
@@ -51,5 +53,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticPages, ...servicePages, ...industryPages, ...blogPages, ...casePages];
+  return [
+    ...staticPages,
+    ...serviceCategoryPages,
+    ...servicePages,
+    ...industryPages,
+    ...blogPages,
+    ...casePages,
+  ];
 }

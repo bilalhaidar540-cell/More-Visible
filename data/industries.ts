@@ -62,7 +62,7 @@ export const industries: Industry[] = [
           "Search and social campaigns with careful claims, call tracking and booking optimization.",
       },
     ],
-    services: ["seo", "performance-marketing", "social-media-marketing", "lead-generation"],
+    services: ["local-seo-optimization", "business-websites", "content-seo", "google-business-profile-optimization"],
     stats: [
       { value: "78%", label: "Of patients search online before booking" },
       { value: "3x", label: "Higher trust with active review programs" },
@@ -107,7 +107,7 @@ export const industries: Industry[] = [
         description: "Email and SMS journeys that turn one-time buyers into loyal customers.",
       },
     ],
-    services: ["seo", "performance-marketing", "conversion-rate-optimization", "marketing-automation"],
+    services: ["ecommerce-seo", "shopify-development", "woocommerce-development", "conversion-rate-optimization"],
     stats: [
       { value: "2.5x", label: "ROI potential from retention programs" },
       { value: "70%", label: "Of carts abandoned without optimization" },
@@ -120,7 +120,7 @@ export const industries: Industry[] = [
     title: "Real Estate & Construction",
     shortTitle: "Real Estate",
     metaDescription:
-      "Digital marketing for real estate developers, agencies and construction firms: property SEO, lead generation and campaigns that drive qualified enquiries.",
+      "Digital marketing for real estate developers, agencies and construction firms: property SEO, demand capture and campaigns that drive qualified enquiries.",
     tagline: "Sell and build with a pipeline that never runs dry.",
     intro:
       "Real estate and construction buyers research extensively before making contact. We generate qualified enquiries, site visits and project sales through property-focused SEO, high-intent paid campaigns, showcase websites and nurture systems that keep your brand top of mind throughout long decision cycles.",
@@ -152,7 +152,7 @@ export const industries: Industry[] = [
         description: "Fast, visual project platforms with automated follow-up journeys.",
       },
     ],
-    services: ["seo", "web-development", "performance-marketing", "lead-generation"],
+    services: ["real-estate-websites", "local-seo", "content-seo", "on-page-seo"],
     stats: [
       { value: "92%", label: "Of buyers research online first" },
       { value: "6+", label: "Months average decision cycle" },
@@ -165,7 +165,7 @@ export const industries: Industry[] = [
     title: "Logistics & Shipping",
     shortTitle: "Logistics",
     metaDescription:
-      "B2B digital marketing for logistics, freight and shipping companies: logistics SEO, LinkedIn marketing and lead generation that reach decision-makers.",
+      "B2B digital marketing for logistics, freight and shipping companies: logistics SEO, LinkedIn marketing and demand generation that reach decision-makers.",
     tagline: "Reach decision-makers wherever they search.",
     intro:
       "Logistics buyers are researching routes, rates and reliability long before they contact a provider. We help freight, shipping and supply-chain companies generate qualified RFQs and B2B opportunities through logistics SEO, paid search, LinkedIn marketing and content that proves capability.",
@@ -197,7 +197,7 @@ export const industries: Industry[] = [
         description: "Quote-request journeys wired straight into your sales team's workflow.",
       },
     ],
-    services: ["seo", "performance-marketing", "lead-generation", "content-marketing"],
+    services: ["core-seo", "business-websites", "content-strategy", "technical-seo"],
     stats: [
       { value: "3x", label: "Longer B2B research cycles than B2C" },
       { value: "7+", label: "Stakeholders in typical logistics purchases" },
@@ -213,7 +213,7 @@ export const industries: Industry[] = [
       "Marketing for hotels, restaurants and hospitality brands: direct-booking SEO, social media, video and campaigns that reduce OTA dependence.",
     tagline: "Fill rooms and tables with direct demand.",
     intro:
-      "Hospitality is discovered visually and decided emotionally. We help hotels, restaurants and venues increase direct bookings, reservations and event enquiries through hospitality SEO, social media, video marketing and conversion-focused campaigns — reducing commission dependence along the way.",
+      "Hospitality is discovered visually and decided emotionally. We help hotels, restaurants and venues increase direct bookings, reservations and event enquiries through hospitality SEO, social media, video editing and conversion-focused campaigns — reducing commission dependence along the way.",
     challenges: [
       {
         title: "OTA commission dependence",
@@ -242,7 +242,7 @@ export const industries: Industry[] = [
         description: "Always-on paid media tuned to fill quiet periods and capitalize on peaks.",
       },
     ],
-    services: ["social-media-marketing", "video-marketing", "seo", "performance-marketing"],
+    services: ["local-seo-optimization", "restaurant-websites", "google-business-profile-optimization", "social-media-post-design"],
     stats: [
       { value: "60%+", label: "Of diners check social before visiting" },
       { value: "2x", label: "Engagement from video-first content" },
@@ -287,7 +287,7 @@ export const industries: Industry[] = [
         description: "Authentic stories and virtual tours that make outcomes tangible.",
       },
     ],
-    services: ["lead-generation", "marketing-automation", "video-marketing", "content-marketing"],
+    services: ["lms-online-course-websites", "content-seo", "blog-seo", "youtube-video-editing"],
     stats: [
       { value: "81%", label: "Of students research online first" },
       { value: "5+", label: "Touches needed before an application" },
@@ -332,7 +332,7 @@ export const industries: Industry[] = [
         description: "Product-led nurturing that turns sign-ups into sales conversations.",
       },
     ],
-    services: ["ai-solutions", "content-marketing", "performance-marketing", "marketing-automation"],
+    services: ["technical-seo", "corporate-websites", "content-strategy", "blog-seo"],
     stats: [
       { value: "70%+", label: "Of B2B research happens before sales contact" },
       { value: "6+", label: "Stakeholders in enterprise deals" },

@@ -38,7 +38,7 @@ export const jobOpenings: JobOpening[] = [
   },
   {
     id: "performance-marketing-analyst",
-    title: "Performance Marketing Analyst",
+    title: "SEO & Ads Analyst",
     department: "Paid Media",
     location: "Lahore, Pakistan · Hybrid",
     type: "Full-time",
@@ -66,7 +66,7 @@ export const jobOpenings: JobOpening[] = [
     summary:
       "Build fast, accessible, conversion-focused websites with Next.js and React as part of our web engineering team.",
     responsibilities: [
-      "Develop high-performance marketing sites and web apps",
+      "Develop high-performing marketing sites and web apps",
       "Implement animations and interactive experiences with care for performance",
       "Collaborate with designers on component systems",
       "Own technical SEO and Core Web Vitals in builds",

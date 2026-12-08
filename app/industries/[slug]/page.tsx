@@ -8,7 +8,7 @@ import { Reveal, StaggerGroup, StaggerItem } from "@/components/animations/revea
 import { CtaBand } from "@/components/layout/cta-band";
 import { ArrowIcon } from "@/components/ui/button";
 import { industries, getIndustryBySlug } from "@/data/industries";
-import { getServiceBySlug } from "@/data/services";
+import { findServicePageBySlug } from "@/data/services";
 
 export function generateStaticParams() {
   return industries.map((i) => ({ slug: i.slug }));
@@ -53,7 +53,7 @@ export default async function IndustryDetailPage({
           { label: "Industries", href: "/industries" },
           { label: industry.title },
         ]}
-        highlights={industry.services.map((s) => getServiceBySlug(s)?.shortTitle ?? s)}
+        highlights={industry.services.map((s) => findServicePageBySlug(s)?.title ?? s)}
       />
 
       {/* challenges */}
@@ -114,7 +114,7 @@ export default async function IndustryDetailPage({
           />
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {industry.services.map((slug, i) => {
-              const service = getServiceBySlug(slug);
+              const service = findServicePageBySlug(slug);
               if (!service) return null;
               return (
                 <Reveal key={slug} delay={i * 0.07}>
@@ -123,13 +123,13 @@ export default async function IndustryDetailPage({
                     className="group flex h-full flex-col rounded-[6px] border border-line bg-card p-6 transition-all duration-500 hover:-translate-y-2 hover:border-brand-red"
                   >
                     <span className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-red-dark">
-                      {service.category}
+                      {service.categoryTitle}
                     </span>
                     <h3 className="mt-2.5 font-display text-lg font-bold text-fg">
-                      {service.shortTitle}
+                      {service.title}
                     </h3>
                     <p className="mt-2.5 flex-1 text-sm leading-relaxed text-fg/55">
-                      {service.tagline}
+                      {service.desc}
                     </p>
                     <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-fg transition-colors group-hover:text-brand-red-dark">
                       Learn more

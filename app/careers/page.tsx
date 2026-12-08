@@ -11,7 +11,7 @@ import { jobOpenings, benefits } from "@/data/careers";
 export const metadata: Metadata = {
   title: "Careers — Join the More Visible Team",
   description:
-    "Explore open roles at More Visible: SEO, performance marketing, web development, content and design. Hybrid and remote-friendly opportunities based in Lahore, Pakistan.",
+    "Explore open roles at More Visible: SEO, web development, graphic design and video editing. Hybrid and remote-friendly opportunities based in Lahore, Pakistan.",
   alternates: { canonical: "/careers" },
 };
 

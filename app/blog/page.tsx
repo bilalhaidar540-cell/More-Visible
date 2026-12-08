@@ -1,144 +1,186 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import Image from "next/image";
-import { ArrowUpRight, Calendar, Clock, User } from "lucide-react";
-import { PageHeader } from "@/components/ui/page-header";
-import { SectionHeading } from "@/components/ui/section-heading";
-import { Reveal } from "@/components/animations/reveal";
-import { CtaBand } from "@/components/layout/cta-band";
-import { blogPosts } from "@/data/blog";
-import { formatDate } from "@/lib/utils";
+/**
+ * Blog index — category filters, featured articles and the full grid.
+ * Client-side filtering keeps it fast and URL-friendly (?category=SEO).
+ */
+"use client";
 
-export const metadata: Metadata = {
-  title: "Insights & Blog — Digital Marketing Articles | More Visible",
-  description:
-    "Practical articles on SEO, performance marketing, AI, CRO, social media and marketing automation — written by the specialists doing the work.",
-  alternates: { canonical: "/blog" },
-};
+import { useState, useEffect } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { motion } from "framer-motion";
+import { ArrowUpRight, Calendar, Clock } from "lucide-react";
+import { PageHeader } from "@/components/ui/page-header";
+import { blogPosts, blogCategories, type BlogPost } from "@/data/blog";
+
+function formatDate(date: string) {
+  return new Date(date + "T00:00:00Z").toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+function PostCard({ post, index }: { post: BlogPost; index: number }) {
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{ duration: 0.6, delay: (index % 3) * 0.09, ease: [0.16, 1, 0.3, 1] }}
+      className="group flex h-full flex-col overflow-hidden rounded-[16px] border border-line bg-card transition-all duration-500 hover:-translate-y-1.5 hover:border-brand-red/40 hover:shadow-[0_28px_70px_-20px_rgba(227,38,54,0.22)]"
+    >
+      <Link href={`/blog/${post.slug}`} className="flex h-full flex-col">
+        <div className="relative aspect-[16/9] overflow-hidden">
+          <Image
+            src={post.image}
+            alt={post.title}
+            fill
+            sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 30vw"
+            className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+          />
+          <span className="absolute left-3 top-3 rounded-full bg-brand-red px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
+            {post.category}
+          </span>
+        </div>
+        <div className="flex flex-1 flex-col p-6">
+          <div className="flex items-center gap-3 text-xs text-muted">
+            <span className="inline-flex items-center gap-1.5">
+              <Calendar className="h-3.5 w-3.5" />
+              {formatDate(post.date)}
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <Clock className="h-3.5 w-3.5" />
+              {post.readTime}
+            </span>
+          </div>
+          <h2 className="mt-3 font-display text-lg font-bold leading-snug tracking-tight text-fg transition-colors duration-300 group-hover:text-brand-red">
+            {post.title}
+          </h2>
+          <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{post.excerpt}</p>
+          <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-red">
+            Read article
+            <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </span>
+        </div>
+      </Link>
+    </motion.article>
+  );
+}
 
 export default function BlogPage() {
-  const [featured, ...rest] = blogPosts;
+  const [category, setCategory] = useState<string>("All");
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    const t = setTimeout(() => {
+      setReady(true);
+      const params = new URLSearchParams(window.location.search);
+      const c = params.get("category");
+      if (c && (blogCategories as readonly string[]).includes(c)) setCategory(c);
+    }, 0);
+    return () => clearTimeout(t);
+  }, []);
+
+  const featured = blogPosts.filter((p) => p.featured).slice(0, 2);
+  const filtered = category === "All" ? blogPosts : blogPosts.filter((p) => p.category === category);
 
   return (
     <>
       <PageHeader
-        eyebrow="Our Insights"
-        title="Ideas Worth Implementing"
-        highlight="Implementing"
-        description="Practical thinking on search, media, AI and growth — no fluff, no recycled listicles, just what our specialists are seeing work right now."
-        crumbs={[{ label: "Insights" }]}
-        highlights={["SEO", "Performance Marketing", "AI & GEO", "CRO", "Automation"]}
+        eyebrow="Blog"
+        title="The More Visible Blog"
+        highlight="Blog"
+        description="Practical, useful articles on SEO, AI and digital marketing — written by the team at More Visible and grounded in real client work."
+        crumbs={[{ label: "Blog" }]}
       />
 
-      {/* featured post */}
-      <section className="bg-card py-16 lg:py-20">
+      {/* category filters */}
+      <section className="border-b border-line bg-bg py-6">
         <div className="container-x">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-brand-red-dark">
-            Latest article
-          </p>
-          <Reveal>
-            <Link
-              href={`/blog/${featured.slug}`}
-              className="group mt-6 grid items-center gap-10 overflow-hidden rounded-[28px] border border-line bg-surface/50 p-6 transition-all duration-500 hover:border-brand-red hover:shadow-[0_32px_80px_rgba(23,23,23,0.12)] lg:grid-cols-2 lg:p-8"
-            >
-              <div className="relative aspect-[16/10] overflow-hidden rounded-2xl">
-                <Image
-                  src={featured.image}
-                  alt={featured.title}
-                  fill
-                  sizes="(max-width: 1024px) 90vw, 42vw"
-                  className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
-                  priority
-                />
-                <span className="absolute left-4 top-4 rounded-[6px] bg-brand-red px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-white">
-                  {featured.category}
-                </span>
-              </div>
-              <div>
-                <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-fg/50">
-                  <span className="flex items-center gap-1.5">
-                    <Calendar className="h-3.5 w-3.5" />
-                    {formatDate(featured.date)}
-                  </span>
-                  <span className="flex items-center gap-1.5">
-                    <Clock className="h-3.5 w-3.5" />
-                    {featured.readTime}
-                  </span>
-                  <span className="flex items-center gap-1.5">
-                    <User className="h-3.5 w-3.5" />
-                    {featured.author}
-                  </span>
-                </div>
-                <h2 className="mt-4 font-display text-[clamp(1.6rem,3vw,2.3rem)] font-bold leading-tight tracking-tight text-fg">
-                  {featured.title}
-                </h2>
-                <p className="mt-4 text-base leading-relaxed text-fg/60">{featured.excerpt}</p>
-                <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-fg">
-                  Read article
-                  <ArrowUpRight className="h-4 w-4 text-brand-red-dark transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
-                </span>
-              </div>
-            </Link>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* grid */}
-      <section className="bg-surface py-16 lg:py-24">
-        <div className="container-x">
-          <SectionHeading eyebrow="More Insights" title="Keep *Learning*" className="max-w-2xl" />
-          <div className="mt-12 grid gap-6 lg:grid-cols-3">
-            {rest.map((post, i) => (
-              <Reveal key={post.slug} delay={(i % 3) * 0.08}>
-                <Link
-                  href={`/blog/${post.slug}`}
-                  className="group flex h-full flex-col overflow-hidden rounded-[6px] border border-line bg-card transition-all duration-500 hover:-translate-y-2 hover:border-brand-red hover:shadow-[0_28px_70px_rgba(23,23,23,0.12)]"
-                >
-                  <div className="relative h-52 overflow-hidden">
-                    <Image
-                      src={post.image}
-                      alt={post.title}
-                      fill
-                      sizes="(max-width: 1024px) 90vw, 28vw"
-                      className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-107"
-                    />
-                    <span className="absolute left-4 top-4 rounded-[6px] bg-brand-red px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-white">
-                      {post.category}
-                    </span>
-                  </div>
-                  <div className="flex flex-1 flex-col p-6">
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-medium text-fg/45">
-                      <span className="flex items-center gap-1.5">
-                        <Calendar className="h-3 w-3" />
-                        {formatDate(post.date)}
-                      </span>
-                      <span className="flex items-center gap-1.5">
-                        <Clock className="h-3 w-3" />
-                        {post.readTime}
-                      </span>
-                    </div>
-                    <h3 className="mt-3 font-display text-lg font-bold leading-snug tracking-tight text-fg transition-colors group-hover:text-brand-red-dark">
-                      {post.title}
-                    </h3>
-                    <p className="mt-2.5 flex-1 text-sm leading-relaxed text-fg/55">{post.excerpt}</p>
-                    <div className="mt-5 flex items-center gap-2 text-sm font-semibold text-fg">
-                      Read article
-                      <ArrowUpRight className="h-4 w-4 text-brand-red-dark transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
-                    </div>
-                  </div>
-                </Link>
-              </Reveal>
+          <div className="flex flex-wrap gap-2.5" role="tablist" aria-label="Blog categories">
+            {["All", ...blogCategories].map((c) => (
+              <button
+                key={c}
+                type="button"
+                role="tab"
+                aria-selected={category === c}
+                onClick={() => setCategory(c)}
+                className={`rounded-full border px-5 py-2 text-sm font-semibold transition-colors duration-300 ${
+                  category === c
+                    ? "border-brand-red bg-brand-red text-white"
+                    : "border-line text-fg/70 hover:border-brand-red hover:text-brand-red"
+                }`}
+              >
+                {c}
+              </button>
             ))}
           </div>
         </div>
       </section>
 
-      <CtaBand
-        title="Prefer Action Over *Reading*?"
-        text="Book a free consultation and get tailored recommendations for your business — not generic advice."
-        secondaryLabel="Explore Services"
-        secondaryHref="/services"
-      />
+      {/* featured */}
+      {category === "All" && featured.length > 0 && (
+        <section className="bg-bg pb-4 pt-14">
+          <div className="container-x">
+            <h2 className="font-display text-2xl font-bold tracking-tight text-fg">Featured Articles</h2>
+            <div className="mt-8 grid gap-6 lg:grid-cols-2">
+              {featured.map((post, i) => (
+                <motion.div
+                  key={post.slug}
+                  initial={{ opacity: 0, y: 28 }}
+                  animate={ready ? { opacity: 1, y: 0 } : undefined}
+                  transition={{ duration: 0.6, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
+                  className="group relative overflow-hidden rounded-[20px] border border-line bg-card"
+                >
+                  <Link href={`/blog/${post.slug}`} className="block">
+                    <div className="relative aspect-[21/10] overflow-hidden">
+                      <Image
+                        src={post.image}
+                        alt={post.title}
+                        fill
+                        sizes="(max-width: 1024px) 90vw, 45vw"
+                        className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+                        priority={i === 0}
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-brand-ink/85 via-brand-ink/15 to-transparent" />
+                      <div className="absolute bottom-5 left-6 right-6">
+                        <span className="rounded-full bg-brand-red px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
+                          {post.category} · Featured
+                        </span>
+                        <h2 className="mt-3 font-display text-xl font-bold leading-snug tracking-tight text-white lg:text-2xl">
+                          {post.title}
+                        </h2>
+                        <p className="mt-2 text-sm text-white/75">
+                          {formatDate(post.date)} · {post.readTime} · {post.author}
+                        </p>
+                      </div>
+                    </div>
+                  </Link>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* grid */}
+      <section className="bg-bg py-14 lg:py-20">
+        <div className="container-x">
+          <h2 className="font-display text-2xl font-bold tracking-tight text-fg">
+            {category === "All" ? "Latest Articles" : `${category} Articles`}
+          </h2>
+          {filtered.length > 0 ? (
+            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {filtered.map((post, i) => (
+                <PostCard key={post.slug} post={post} index={i} />
+              ))}
+            </div>
+          ) : (
+            <p className="mt-8 text-muted">No articles in this category yet.</p>
+          )}
+        </div>
+      </section>
     </>
   );
 }

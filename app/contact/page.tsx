@@ -11,7 +11,7 @@ import { generalFaqs } from "@/data/faq";
 export const metadata: Metadata = {
   title: "Contact Us — Free Digital Marketing Consultation",
   description:
-    "Talk to More Visible's strategists about SEO, performance marketing, web development, AI solutions and more. Free consultation for brands worldwide.",
+    "Talk to More Visible's strategists about SEO services, web development, graphic designing and video editing. Free consultation for brands worldwide.",
   alternates: { canonical: "/contact" },
 };
 
@@ -161,7 +161,7 @@ export default function ContactPage() {
               <div className="overflow-hidden rounded-2xl border border-line bg-surface">
                 <iframe
                   title="More Visible office location"
-                  src="https://maps.google.com/maps?q=Gulberg%20III%20Lahore&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                  src="https://maps.google.com/maps?q=Revenue%20Housing%20Society%20Johar%20Town%20Lahore&t=&z=14&ie=UTF8&iwloc=&output=embed"
                   className="h-72 w-full border-0"
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"

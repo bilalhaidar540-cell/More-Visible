@@ -10,7 +10,7 @@
 import { useState, type FormEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle2, Loader2, Send, ShieldCheck, AlertCircle } from "lucide-react";
-import { services } from "@/data/services";
+import { serviceCategories } from "@/data/services";
 import { siteConfig } from "@/data/site-config";
 
 interface FormState {
@@ -178,10 +178,14 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
             aria-invalid={Boolean(errors.service)}
           >
             <option value="">Select a service…</option>
-            {services.map((s) => (
-              <option key={s.slug} value={s.shortTitle}>
-                {s.shortTitle}
-              </option>
+            {serviceCategories.map((cat) => (
+              <optgroup key={cat.slug} label={cat.title}>
+                {(cat.services ?? cat.subCategories?.flatMap((sc) => sc.services) ?? []).map((s) => (
+                  <option key={s.slug} value={s.title}>
+                    {s.title}
+                  </option>
+                ))}
+              </optgroup>
             ))}
             <option value="Not sure yet">Not sure yet</option>
           </select>

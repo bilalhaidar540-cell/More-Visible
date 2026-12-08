@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Calendar, Clock, User, Tag } from "lucide-react";
 import { PageHeader } from "@/components/ui/page-header";
+import { RichText } from "@/components/blog/rich-text";
 import { Reveal } from "@/components/animations/reveal";
 import { CtaBand } from "@/components/layout/cta-band";
 import { blogPosts, getBlogPostBySlug } from "@/data/blog";
@@ -73,7 +74,7 @@ export default async function BlogPostPage({
         title={post.title}
         description={post.excerpt}
         crumbs={[
-          { label: "Insights", href: "/blog" },
+          { label: "Blog", href: "/blog" },
           { label: post.title },
         ]}
         compact
@@ -131,7 +132,7 @@ export default async function BlogPostPage({
                   </h2>
                   {section.paragraphs.map((para, pi) => (
                     <p key={pi} className="mt-4 text-base leading-[1.85] text-fg/70">
-                      {para}
+                      <RichText text={para} />
                     </p>
                   ))}
                   {section.list && (
@@ -139,11 +140,23 @@ export default async function BlogPostPage({
                       {section.list.map((item) => (
                         <li key={item} className="flex items-start gap-3">
                           <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-[6px] bg-brand-red" />
-                          <span className="text-[15px] leading-relaxed text-fg/75">{item}</span>
+                          <span className="text-[15px] leading-relaxed text-fg/75"><RichText text={item} /></span>
                         </li>
                       ))}
                     </ul>
                   )}
+                  {section.subsections?.map((sub) => (
+                    <div key={sub.heading} className="mt-8">
+                      <h3 className="font-display text-[clamp(1.1rem,2vw,1.35rem)] font-bold leading-snug tracking-tight text-fg">
+                        {sub.heading}
+                      </h3>
+                      {sub.paragraphs.map((para, pi) => (
+                        <p key={pi} className="mt-3 text-base leading-[1.85] text-fg/70">
+                          <RichText text={para} />
+                        </p>
+                      ))}
+                    </div>
+                  ))}
                 </section>
               </Reveal>
             ))}

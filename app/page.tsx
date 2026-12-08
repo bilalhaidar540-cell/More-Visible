@@ -7,7 +7,6 @@ import { AboutIntro } from "@/components/home/about-intro";
 import { CaseStudiesSlider } from "@/components/home/case-studies-slider";
 import { WhyChoose } from "@/components/home/why-choose";
 import { IndustriesSection } from "@/components/home/industries-section";
-import { AiSection } from "@/components/home/ai-section";
 import { TestimonialsSection } from "@/components/home/testimonials-section";
 import { PortfolioPreview } from "@/components/home/portfolio-preview";
 import { InsightsSection } from "@/components/home/insights-section";
@@ -17,14 +16,14 @@ import { ContactCta } from "@/components/home/contact-cta";
 export const metadata: Metadata = {
   title: "MV",
   description:
-    "More Visible is an international digital marketing agency delivering SEO, performance marketing, social media, web development, AI marketing, lead generation and video marketing for brands worldwide.",
+    "More Visible is a digital agency with 2 years of experience delivering SEO services, web development, graphic designing and basic video editing for brands worldwide.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
     title: "More Visible — Digital Marketing Agency | Boost Your Online Presence",
     description:
-      "SEO, performance marketing, social media, web development, AI marketing and more — strategy-led digital growth for ambitious brands worldwide.",
+      "SEO services, web development, graphic designing and video editing — strategy-led digital growth for ambitious brands worldwide.",
     url: "/",
   },
 };
@@ -40,7 +39,6 @@ export default function HomePage() {
       <CaseStudiesSlider />
       <WhyChoose />
       <IndustriesSection />
-      <AiSection />
       <TestimonialsSection />
       <PortfolioPreview />
       <InsightsSection />

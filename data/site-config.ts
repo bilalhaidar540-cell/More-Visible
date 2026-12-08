@@ -13,25 +13,25 @@ export const siteConfig = {
   legalName: "More Visible Digital Marketing",
   tagline: "Boost Your Online Presence",
   description:
-    "More Visible is an international digital marketing agency from Pakistan, delivering SEO, performance marketing, social media, web development, AI-powered marketing, lead generation and video marketing for ambitious brands worldwide.",
+    "More Visible is a digital agency with 2 years of experience delivering SEO services, web development, graphic designing and basic video editing for ambitious brands worldwide.",
 
   /** URLs — set this to your production domain before launch */
   url: "https://www.morevisible.com",
 
   /** Contact — PLACEHOLDERS, edit freely */
-  email: "hello@morevisible.com",
-  phone: "+92 300 1234567",
-  phoneDisplay: "+92 300 123 4567",
-  whatsapp: "https://wa.me/923001234567",
+  email: "morevisible1@gmail.com",
+  phone: "+923084365714",
+  phoneDisplay: "0308 4365714",
+  whatsapp: "https://wa.me/923084365714",
   address: {
-    line1: "Office 12, Grand Square",
-    line2: "Main Boulevard, Gulberg III",
+    line1: "Revenue Housing Society",
+    line2: "Johar Town",
     city: "Lahore",
     region: "Punjab",
-    postalCode: "54660",
+    postalCode: "54600",
     country: "Pakistan",
     countryCode: "PK",
-    mapsUrl: "https://maps.google.com/?q=Gulberg+III+Lahore",
+    mapsUrl: "https://maps.google.com/?q=Revenue+Housing+Society+Johar+Town+Lahore",
   },
   hours: "Mon – Fri, 9:00 AM – 6:00 PM (PKT)",
 
@@ -46,23 +46,23 @@ export const siteConfig = {
 
   /** Global demonstration notice — shown wherever demo content appears */
   demoNotice:
-    "Client names, case studies, testimonials, team profiles and results shown on this website are demonstration content for design purposes. Replace them with real data in the /data configuration files.",
+    "Testimonials are approved placeholders pending verifiable client feedback. Case studies describe confirmed work qualitatively without invented performance figures.",
 
   /** Homepage animated counters (demonstration figures) */
   stats: [
-    { value: 10, suffix: "+", label: "Years of combined experience", detail: "Across SEO, paid media, creative and AI" },
-    { value: 250, suffix: "+", label: "Projects delivered", detail: "Websites, campaigns and growth programs" },
-    { value: 95, suffix: "%", label: "Client retention", detail: "Long-term partnerships over one-off projects" },
+    { value: 2, suffix: "", label: "Years of experience", detail: "Digital marketing, SEO, web development, graphic design & video editing" },
+    { value: 4, suffix: "", label: "Core service lines", detail: "SEO, web development, graphic designing and video editing" },
+    { value: 100, suffix: "+", label: "Specialist services", detail: "Across our four service categories" },
     { value: 24, suffix: "/7", label: "Reporting access", detail: "Live dashboards and transparent metrics" },
   ] as const,
 
   /** Default SEO */
-  defaultTitle: "More Visible — Digital Marketing Agency | Boost Your Online Presence",
+  defaultTitle: "More Visible — SEO, Web Development, Graphic Design & Video Editing",
   defaultDescription:
-    "More Visible is a full-service digital marketing agency helping brands worldwide grow with SEO, performance marketing, social media, web development, AI marketing, lead generation and video marketing.",
+    "More Visible is a digital agency with 2 years of experience in SEO services, web development, graphic designing and basic video editing — helping brands worldwide get more visible.",
 
   /** Founded year (demonstration) */
-  foundedYear: 2016,
+  foundedYear: 2024,
 
   /** Form demo mode — when false, the contact form clearly states
    *  that no message is transmitted until a backend is configured. */

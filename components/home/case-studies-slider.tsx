@@ -26,7 +26,7 @@ export function CaseStudiesSlider() {
   const [playing, setPlaying] = useState(true);
   const [dragging, setDragging] = useState(false);
   const x = useMotionValue(0);
-  const featured = caseStudies.slice(0, 6);
+  const featured = caseStudies;
 
   const go = useCallback(
     (dir: 1 | -1) => {
@@ -81,7 +81,7 @@ export function CaseStudiesSlider() {
           <SectionHeading
             eyebrow="The Proof — Demonstration Stories"
             title="Featured *Case Studies*"
-            description="Illustrative client stories showing how our full-funnel approach performs. Demonstration content — replace with your real results in /data/projects.ts."
+            description="Qualitative stories of confirmed work — strategy and approach, without invented numbers. Verified figures are added only when publicly available."
             className="max-w-2xl"
           />
           <div className="flex items-center gap-3">

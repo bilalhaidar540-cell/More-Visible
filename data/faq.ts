@@ -11,7 +11,7 @@ export const generalFaqs: Faq[] = [
   {
     question: "What services does More Visible offer?",
     answer:
-      "We are a full-service digital marketing agency offering SEO, performance marketing (Google Ads, Meta Ads, PPC), social media marketing, web design and development, lead generation, video marketing, content marketing, conversion rate optimization, marketing automation and practical AI solutions including Generative Engine Optimization.",
+      "We are a digital agency offering four focused service lines: SEO services (core, local, e-commerce, content and AI SEO), web development (CMS, e-commerce, business sites and landing pages), graphic designing (logos, brand identity and creative) and basic video editing (YouTube, Reels, TikTok and captions).",
   },
   {
     question: "Where is More Visible based, and who do you work with?",

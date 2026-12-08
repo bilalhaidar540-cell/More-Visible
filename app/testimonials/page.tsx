@@ -24,7 +24,7 @@ export default function TestimonialsPage() {
         highlight="Matter Most"
         description="Honest feedback from the businesses we partner with — the clearest measure of what it's like to work with More Visible."
         crumbs={[{ label: "Testimonials" }]}
-        highlights={["SEO & Content", "Performance Marketing", "Web Development", "AI Solutions"]}
+        highlights={["SEO Services", "Web Development", "Graphic Designing", "Video Editing"]}
       />
 
       <section className="bg-surface py-12">
@@ -48,11 +48,19 @@ export default function TestimonialsPage() {
               <StaggerItem key={t.id}>
                 <figure className="relative flex h-full flex-col overflow-hidden rounded-[6px] border border-line bg-surface/50 p-8 transition-all duration-500 hover:-translate-y-2 hover:border-brand-red hover:bg-card hover:shadow-[0_28px_70px_rgba(23,23,23,0.1)]">
                   <Quote className="absolute right-6 top-6 h-12 w-12 text-brand-red/20" aria-hidden />
-                  <div className="flex gap-1" aria-label={`${t.rating} out of 5 stars`}>
-                    {Array.from({ length: t.rating }).map((_, s) => (
-                      <Star key={s} className="h-4 w-4 fill-brand-red text-brand-red" />
-                    ))}
-                  </div>
+                  {typeof t.rating === "number" ? (
+                    <div className="flex gap-1" aria-label={`${t.rating} out of 5 stars`}>
+                      {Array.from({ length: t.rating }).map((_, s) => (
+                        <Star key={s} className="h-4 w-4 fill-brand-red text-brand-red" />
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="flex gap-1">
+                      <span className="rounded-full border border-line px-2.5 py-0.5 text-[11px] font-semibold text-muted">
+                        Awaiting verified client feedback
+                      </span>
+                    </div>
+                  )}
                   <blockquote className="mt-5 flex-1 font-display text-lg font-medium leading-relaxed tracking-tight text-fg">
                     &ldquo;{t.quote}&rdquo;
                   </blockquote>

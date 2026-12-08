@@ -12,7 +12,7 @@ import { siteConfig } from "@/data/site-config";
 export const metadata: Metadata = {
   title: "Case Studies — Digital Marketing Results | More Visible",
   description:
-    "Explore demonstration case studies showing how More Visible drives growth across SEO, performance marketing, social media, web development and AI — ready to be replaced with real client results.",
+    "Explore qualitative case studies of confirmed SEO and digital marketing work for Secure Glaze, AyeshTech, ProHandymanNow and Window Price Online — strategy and approach without invented numbers.",
   alternates: { canonical: "/case-studies" },
 };
 

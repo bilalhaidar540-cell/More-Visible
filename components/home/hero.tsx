@@ -24,15 +24,15 @@ import { Marquee } from "@/components/ui/marquee";
 const heroLines = ["Boost Your", "Online Presence."];
 
 const marqueeItems = [
-  "SEO",
-  "Performance Marketing",
-  "Social Media",
+  "SEO Services",
+  "Local SEO",
+  "E-commerce SEO",
   "Web Development",
-  "AI Solutions",
-  "Lead Generation",
-  "Video Marketing",
-  "Content Strategy",
-  "Conversion Optimization",
+  "Graphic Designing",
+  "Video Editing",
+  "Logo Design",
+  "WordPress Development",
+  "AI SEO",
 ];
 
 type HeroState = "done" | "wait" | "play";
@@ -125,9 +125,9 @@ export function Hero() {
               className="ha-anim ha-rise mt-7 max-w-xl text-base leading-relaxed text-white/60 sm:text-lg"
               style={{ "--d": "0.55s" } as React.CSSProperties}
             >
-              More Visible is a results-driven digital marketing agency helping ambitious
-              brands worldwide win attention, traffic and revenue — through SEO, performance
-              media, AI-powered marketing and creative that compounds.
+              More Visible is a results-driven digital agency with 2 years of experience
+              helping ambitious brands worldwide win attention, traffic and revenue — through
+              SEO services, web development, graphic designing and video editing.
             </p>
 
             {/* CTAs */}

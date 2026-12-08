@@ -58,10 +58,10 @@ export function AboutIntro() {
               className="absolute -bottom-7 -right-2 rounded-2xl bg-brand-red p-6 shadow-[0_24px_60px_rgba(227, 38, 54,0.35)] lg:right-8"
             >
               <p className="font-display text-4xl font-bold leading-none text-fg">
-                10<span className="text-2xl">+</span>
+                2
               </p>
               <p className="mt-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-fg/70">
-                Years of combined
+                Years of
                 <br />
                 experience
               </p>

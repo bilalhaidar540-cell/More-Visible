@@ -19,16 +19,16 @@ export function InsightsSection() {
       <div className="container-x">
         <div className="flex flex-wrap items-end justify-between gap-8">
           <SectionHeading
-            eyebrow="Our Insights"
+            eyebrow="Blog"
             title="Ideas Worth *Implementing*"
-            description="Practical thinking on SEO, performance media, AI and growth — written by the specialists who do the work."
+            description="Practical thinking on SEO, AI and digital marketing — written by the specialists who do the work."
             className="max-w-2xl"
           />
           <Link
             href="/blog"
             className="mv-fill group inline-flex items-center gap-2.5 rounded-[6px] border-2 border-fg px-7 py-3.5 text-sm font-bold text-fg transition-colors duration-300 hover:bg-fg hover:text-bg"
           >
-            All Insights
+            All Articles
             <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
           </Link>
         </div>

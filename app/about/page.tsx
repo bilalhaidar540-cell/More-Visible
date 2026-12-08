@@ -55,7 +55,7 @@ const approach = [
   {
     step: "03",
     title: "Execute with Craft",
-    text: "Specialist teams deliver — SEO, media, creative, web and AI working as one, with quality standards on every asset.",
+    text: "Specialist teams deliver — SEO, web development, graphic design and video editing working as one, with quality standards on every asset.",
   },
   {
     step: "04",
@@ -88,7 +88,7 @@ export default function AboutPage() {
               <Reveal delay={0.1}>
                 <p className="mt-6 text-base leading-relaxed text-fg/65">
                   Our mission is simple: help outstanding businesses get the visibility they
-                  deserve. We combine proven digital expertise with practical AI to turn
+                  deserve. We combine proven digital expertise with focused execution to turn
                   marketing investment into measurable growth — qualified leads, stronger
                   brands and durable competitive advantage.
                 </p>
@@ -107,7 +107,7 @@ export default function AboutPage() {
                 <p className="mt-6 text-base leading-relaxed text-fg/65">
                   We envision a market where businesses of any size can access enterprise-grade
                   digital strategy — where every campaign is traceable to revenue, every agency
-                  relationship is built on trust, and AI makes marketing smarter without making
+                  relationship is built on trust, and modern tools make marketing smarter without making
                   it impersonal.
                 </p>
               </Reveal>

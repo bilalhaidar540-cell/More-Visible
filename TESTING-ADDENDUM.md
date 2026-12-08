@@ -160,3 +160,28 @@ in progress then complete with red highlights, pill fade 0.98→0.00, red band +
 seamless marquee + no horizontal overflow, hero content + ticker + FAB + toggle intact, hero entrance
 fires on scroll-into-view, nav works, inner pages unaffected, reduced-motion states, mobile layout.
 Screenshots qa7/00a-07.
+
+---
+
+## Homepage refinement: marquee band + scroll indicator removed
+
+Per request, two elements removed from the homepage (nothing else touched):
+
+1. **Red moving marquee band** — deleted `components/home/marquee-band.tsx` (full-width red section,
+   outlined mega-type, diamond separators, moving text) and its `mv-outline` CSS. The shared
+   `Marquee` component and `animate-marquee` CSS remain — the hero services ticker still uses them
+   and was verified still animating.
+2. **Mouse scroll indicator** — removed the pill (white ring + travelling dot, "Scroll down to
+   explore") from the cinematic stage, its fade logic in the scroll timeline, `pillRef`, and the
+   `mv-scroll-dot` keyframes.
+
+Cleanup: intro stage now connects directly to the hero with **zero gap** (verified numerically);
+header, nav, theme toggle, hamburger, hero content, preloader, cinematic tunnel/logo/tagline,
+WhatsApp button, cookie banner and all pages untouched.
+
+**QA `qa/cinematic-full-check.mjs` (updated) — 37/37 PASS, 0 console errors**: full previous suite
+re-run (preloader construction, tunnel flight, logo assembly, tagline reveal, RM, mobile) with new
+assertions — band absent, indicator absent, zero hero gap, hero ticker marquee still running, hero
+content + nav + FAB + toggle intact, routes /about /services /contact /blog /case-studies /portfolio
+/industries /ai-solutions all 200, dark theme spot-checked (`qa7/06-hero-after-intro.png`,
+`qa7/08-dark-home-top.png`).

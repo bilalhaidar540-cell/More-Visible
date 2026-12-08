@@ -16,9 +16,9 @@
  *              scale-up. (Artwork used unchanged.)
  *  Stage 5   · "BOOST YOUR ONLINE PRESENCE" (existing tagline)
  *              reveals letter by letter, key words in brand red.
- *  Stage 6+  · The red marquee band and existing homepage
- *              content follow naturally — free scrolling only,
- *              the sequence is scroll-scrubbed (never hijacked).
+ *  Stage 6+  · Existing homepage content follows naturally —
+ *              free scrolling only, the sequence is scroll-scrubbed
+ *              (never hijacked).
  *
  *  Reduced motion / no-JS: the track collapses and the final
  *  logo + tagline render statically on the starfield.
@@ -37,7 +37,6 @@ const TAGLINE: { word: string; accent?: boolean }[] = [
 export function CinematicIntro() {
   const trackRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef(0);
-  const pillRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const track = trackRef.current;
@@ -74,11 +73,6 @@ export function CinematicIntro() {
               scrub: 0.6,
               onUpdate: (self) => {
                 progressRef.current = self.progress;
-                if (pillRef.current) {
-                  pillRef.current.style.opacity = String(
-                    Math.max(0, 1 - self.progress * 8),
-                  );
-                }
               },
             },
           });
@@ -178,28 +172,6 @@ export function CinematicIntro() {
               </span>
             ))}
           </p>
-        </div>
-
-        {/* scroll indicator — fades away as the journey starts */}
-        <div
-          ref={pillRef}
-          className="absolute bottom-8 left-1/2 z-20 -translate-x-1/2 transition-opacity duration-300"
-        >
-          <button
-            type="button"
-            aria-label="Scroll down to explore"
-            onClick={() =>
-              window.scrollBy({
-                top: window.innerHeight * 0.85,
-                behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-              })
-            }
-            className="group flex flex-col items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
-          >
-            <span className="flex h-[42px] w-[26px] items-start justify-center rounded-full border-2 border-white/40 p-1.5 transition-colors duration-300 group-hover:border-brand-red-accent">
-              <span className="scroll-dot h-1.5 w-1.5 rounded-full bg-white/90" />
-            </span>
-          </button>
         </div>
       </div>
     </div>

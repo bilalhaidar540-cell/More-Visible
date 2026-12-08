@@ -7,7 +7,8 @@
  *
  *  Only the exact approved MV monogram animates: a smooth minimal
  *  reveal, then a gentle breathing loop that repeats until the
- *  page is ready — no text, particles or decorative layers.
+ *  page is ready — the logo alone, no text, particles or
+ *  decorative layers.
  *
  *  Coverage:
  *  · direct URL visits — shown from first paint until window load
@@ -183,7 +184,7 @@ export function IntroProvider({ children }: { children: ReactNode }) {
             transition={{ duration: EXIT_MS / 1000, ease: "easeInOut" }}
             aria-hidden
           >
-            {/* the exact approved MV logo — animation unchanged */}
+            {/* the exact approved MV logo alone — animation unchanged */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/logos/mv-monogram.png"
@@ -193,13 +194,6 @@ export function IntroProvider({ children }: { children: ReactNode }) {
               draggable={false}
               className="mv-pre-logo h-[clamp(88px,15vw,140px)] w-auto rounded-[14px] object-contain"
             />
-            {/* brand name + tagline — centred below the logo */}
-            <p className="mv-pre-name font-display text-[clamp(15px,2.4vw,19px)] font-semibold leading-none tracking-[0.08em] text-white">
-              More Visible
-            </p>
-            <p className="mv-pre-tagline font-display text-[clamp(16px,2.6vw,21px)] font-medium uppercase leading-none tracking-[0.26em] text-white/85">
-              Boost Your Online Presence
-            </p>
           </motion.div>
         )}
       </AnimatePresence>

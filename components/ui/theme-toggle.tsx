@@ -2,7 +2,8 @@
 
 /**
  * Light / Dark theme toggle for the navbar.
- * Sun = Light Mode, Moon = Dark Mode (icon reflects the active theme).
+ * Sun = Day Mode, Moon = Night Mode — the icons crossfade and rotate
+ * smoothly when the theme switches (class-driven, hydration-safe).
  * The theme is applied via the `dark` class on <html>, persisted to
  * localStorage ("mv-theme") and pre-applied by the inline script in
  * app/layout.tsx so the correct theme paints first (no flash).
@@ -26,8 +27,7 @@ function applyTheme(next: "light" | "dark") {
 const variantClasses: Record<"default" | "on-dark", string> = {
   default:
     "border-line bg-card text-fg hover:border-brand-red hover:text-brand-red",
-  "on-dark":
-    "border-white/25 bg-white/10 text-white hover:border-brand-red hover:text-white",
+  "on-dark": "border-white/25 bg-white/10 text-white hover:border-brand-red hover:text-white",
 };
 
 export function ThemeToggle({
@@ -48,14 +48,23 @@ export function ThemeToggle({
       onClick={toggle}
       aria-label="Switch between light and dark theme"
       className={cn(
-        "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[6px] border transition-colors duration-300",
+        "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-all duration-300 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2",
         variantClasses[variant],
         className,
       )}
     >
-      {/* Sun in Light Mode, Moon in Dark Mode — CSS-driven, hydration-safe */}
-      <Sun className="h-[18px] w-[18px] dark:hidden" aria-hidden />
-      <Moon className="hidden h-[18px] w-[18px] dark:block" aria-hidden />
+      {/* Sun in Light Mode, Moon in Dark Mode — stacked with a smooth
+          rotate + crossfade on switch (CSS-driven, hydration-safe) */}
+      <span className="relative block h-[18px] w-[18px]">
+        <Sun
+          className="absolute inset-0 h-[18px] w-[18px] transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] rotate-0 opacity-100 dark:-rotate-90 dark:opacity-0"
+          aria-hidden
+        />
+        <Moon
+          className="absolute inset-0 h-[18px] w-[18px] transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] rotate-90 opacity-0 dark:rotate-0 dark:opacity-100"
+          aria-hidden
+        />
+      </span>
     </button>
   );
 }

@@ -390,6 +390,30 @@ html:not(.js) .line-mask > * {
   }
 }
 
+/* ── Floating WhatsApp button ─────────────────────────────── */
+.mv-wa-pulse {
+  animation: mv-wa-pulse 2.6s ease-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes mv-wa-pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  to {
+    transform: scale(1.95);
+    opacity: 0;
+  }
+}
+
+/* Never cover the cookie notice, the intro stage or mobile navigation */
+body:has([data-cookie-banner]) [data-wa-fab],
+html[data-intro-stage="overlay"] [data-wa-fab] {
+  opacity: 0;
+  pointer-events: none;
+}
+
 /* Keep the cinematic opening clean: the consent banner waits
    until the intro stage has handed over to the homepage. */
 html[data-intro-stage="overlay"] [data-cookie-banner] {

@@ -6,6 +6,7 @@ import { IntroProvider } from "@/components/layout/preloader";
 import { CustomCursor } from "@/components/effects/custom-cursor";
 import { SmoothScroll } from "@/components/layout/smooth-scroll";
 import { CookieBanner } from "@/components/layout/cookie-banner";
+import { WhatsAppButton } from "@/components/layout/whatsapp-button";
 import "@/styles/globals.css";
 
 export const metadata: Metadata = {
@@ -139,6 +140,7 @@ export default function RootLayout({
             <main>{children}</main>
             <Footer />
             <CookieBanner />
+            <WhatsAppButton />
           </SmoothScroll>
           <CustomCursor />
         </IntroProvider>

@@ -7,7 +7,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ChevronDown, Menu, X, ArrowUpRight } from "lucide-react";
+import { ChevronDown, ArrowUpRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/ui/logo";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
@@ -227,17 +227,39 @@ export function Header() {
 
             <ThemeToggle variant={transparent ? "on-dark" : "default"} />
 
-            {/* Mobile burger */}
+            {/* Mobile burger — circular, three lines morph to X */}
             <button
               type="button"
               className={cn(
-                "flex h-11 w-11 items-center justify-center rounded-[6px] transition-colors duration-300 lg:hidden",
-                transparent ? "bg-white/10 text-white" : "bg-surface text-fg",
+                "flex h-11 w-11 items-center justify-center rounded-full border transition-all duration-300 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red lg:hidden",
+                transparent
+                  ? "border-brand-red/50 bg-brand-red/15 text-white hover:border-brand-red"
+                  : "border-brand-red/40 bg-brand-red/10 text-fg hover:border-brand-red hover:text-brand-red",
               )}
-              onClick={() => setMobileOpen(true)}
-              aria-label="Open navigation menu"
+              onClick={() => setMobileOpen((v) => !v)}
+              aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={mobileOpen}
             >
-              <Menu className="h-5 w-5" />
+              <span aria-hidden className="relative flex h-[14px] w-[18px] flex-col justify-between">
+                <span
+                  className={cn(
+                    "h-[2px] w-full rounded-full bg-current transition-transform duration-300",
+                    mobileOpen && "translate-y-[6px] rotate-45",
+                  )}
+                />
+                <span
+                  className={cn(
+                    "h-[2px] w-full rounded-full bg-current transition-all duration-300",
+                    mobileOpen && "scale-x-0 opacity-0",
+                  )}
+                />
+                <span
+                  className={cn(
+                    "h-[2px] w-full rounded-full bg-current transition-transform duration-300",
+                    mobileOpen && "-translate-y-[6px] -rotate-45",
+                  )}
+                />
+              </span>
             </button>
           </div>
         </div>
@@ -262,9 +284,13 @@ export function Header() {
                     type="button"
                     onClick={() => setMobileOpen(false)}
                     aria-label="Close navigation menu"
-                    className="flex h-11 w-11 items-center justify-center rounded-[6px] bg-white/10 text-white"
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-brand-red/45 bg-brand-red/15 text-white transition-all duration-300 hover:scale-105 hover:border-brand-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
                   >
-                    <X className="h-5 w-5" />
+                    <span aria-hidden className="relative flex h-[14px] w-[18px] flex-col justify-between">
+                      <span className="h-[2px] w-full translate-y-[6px] rotate-45 rounded-full bg-current transition-transform duration-300" />
+                      <span className="h-[2px] w-full scale-x-0 rounded-full bg-current opacity-0 transition-all duration-300" />
+                      <span className="h-[2px] w-full -translate-y-[6px] -rotate-45 rounded-full bg-current transition-transform duration-300" />
+                    </span>
                   </button>
                 </div>
               </div>

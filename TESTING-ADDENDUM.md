@@ -251,3 +251,32 @@ square of the raster logo otherwise shows as a dark card over the smoke).
 
 QA7 preloader section was genericized (structure assertions were tied to the replaced construction
 loader). Fix "flakes" note: QA7's preloader wait can occasionally race hydration in headless — re-run once.
+
+## 026-12-08 — QA9/7/8 re-verified: minimal looping logo preloader, cursor dot, navbar logo-only (QA9 32/32, QA7 31/31, QA8 28/28)
+
+Task: simplify the loading animation, make the preloader global + looping, one dot under the
+native cursor, and strip "More Visible" from the navbar.
+
+1. **Preloader (rewritten `components/layout/preloader.tsx` + CSS):** now shows ONLY the exact
+   `/logos/mv-monogram.png` — smooth reveal (0.55s) then a gentle breathing loop (`mv-pre-breathe`,
+   infinite) that repeats until the page is ready. No text, particles, glows or decorative layers.
+   Global: direct URL visits (until `window load`, 5s hard cap) AND internal navigation (shown at
+   link click / back-forward, hidden when the route commits) with a 550ms minimum show so fast
+   transitions never flash; same-URL clicks never trigger it; hash-only popstates re-hide at 450ms;
+   3s nav safety cap. `useIntro` contract kept. Reduced-motion: skipped (CSS `display:none` from
+   first paint + JS unmount).
+2. **Cursor effect (`components/effects/custom-cursor.tsx`):** the native arrow cursor is restored
+   (removed `cursor: none`), one small gold dot (8px, gold gradient + thin dark ring = the site's
+   yellow/black/white accent treatment) tracks the pointer 1:1 beneath the arrow (offset +5,+24px,
+   rAF-coalesced — no delay). The trailing ring is gone. **Click ripple (`spawnRipple` + `.mv-ripple`)
+   kept byte-identical**; the click punch now flashes the dot. [data-magnetic] lean preserved.
+   Touch/RM branches unchanged.
+3. **Navbar:** `HeaderBrand` = LogoMark only (top bar + mobile drawer) — "More Visible" text removed,
+   logo keeps its h-10 size and placement. QA8 verifies logo-only + drawer + all glass/nav checks.
+
+QA updates: QA9 preloader section re-targeted (logo-only structure, loop iteration, nav coverage,
+no-flash on same-URL), new cursor section (dot position/tracking, native cursor, gold tint, ripple),
+header regression = navLogoOnly. QA7 preloader asserts re-targeted (space-stage luma threshold
+30→33 for the intended warm gold accents). QA8 brand asserts inverted + drawer selector fixed
+(`nav[aria-label="Mobile navigation"]`'s `div.fixed` root — the first `div.fixed` in the document
+is the cookie banner).

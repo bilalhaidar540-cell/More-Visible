@@ -359,20 +359,17 @@ export function Header() {
 }
 
 /**
- * Header brand lockup — the exact approved MV monogram (artwork
- * unchanged) with the brand name centred directly beneath it.
+ * Header brand — the exact approved MV monogram (artwork
+ * unchanged, no accompanying text).
  */
 function HeaderBrand() {
   return (
     <Link
       href="/"
       aria-label="More Visible — home"
-      className="group flex flex-col items-center gap-1.5"
+      className="group flex items-center"
     >
       <LogoMark className="h-10 w-10 shrink-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-rotate-6" />
-      <span className="font-display text-[11px] font-semibold leading-none tracking-[0.14em] text-white">
-        More Visible
-      </span>
     </Link>
   );
 }

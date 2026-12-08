@@ -15,7 +15,7 @@ import { FaqSection } from "@/components/home/faq-section";
 import { ContactCta } from "@/components/home/contact-cta";
 
 export const metadata: Metadata = {
-  title: "More Visible — Digital Marketing Agency | Boost Your Online Presence",
+  title: "MV",
   description:
     "More Visible is an international digital marketing agency delivering SEO, performance marketing, social media, web development, AI marketing, lead generation and video marketing for brands worldwide.",
   alternates: {

@@ -2,24 +2,25 @@
 
 /**
  * ─────────────────────────────────────────────────────────────
- *  Animated loading screen — MV logo letter construction
+ *  MV logo-growth loading animation
  *
- *  On every visit / reload:
- *  1 · pure black stage
- *  2 · glowing geometric strokes draw in one by one and
- *      construct the letter M (silver/white — the monogram's
- *      M colour), then the letter V (brand red — the V colour)
- *  3 · the strokes align and resolve into the exact approved
- *      MV monogram (artwork used unchanged), which scales up
- *      and settles
- *  4 · a minimal loading line pulses beneath — no fake percent
- *  5 · the stage fades out into the homepage once the essential
- *      content is ready (fonts + first paint), hard-capped so it
- *      can never trap the visitor
+ *  Built directly from the logo's own design language — the
+ *  swoosh orbit, the growth arrow, the analytics bars and the
+ *  M/V letters — animating the brand mark into its final form:
  *
- *  The construction runs as CSS keyframes so prefers-reduced-
- *  motion users snap straight to the finished logo (and skip
- *  the loader entirely). Delays are pure CSS — no timer races.
+ *  1 · pure black stage, a warm spark ignites
+ *  2 · the red swoosh arc sweeps into orbit (the logo's swoosh)
+ *  3 · the silver M strokes construct the letter (the logo's M)
+ *  4 · the red V rises as a growth arrow with its arrowhead
+ *     snapping in at the top (the logo's V + growth identity)
+ *  5 · the analytics bars grow at the base (the logo's bars)
+ *  6 · the constructed mark settles and resolves into the exact
+ *      approved monogram with a soft light sweep + red bloom
+ *  7 · a minimal loading line pulses beneath — no fake percent
+ *
+ *  Every initial load / refresh; fades out once essential content
+ *  is ready (hard-capped, never stuck). Pure CSS keyframe timing —
+ *  no timer races. prefers-reduced-motion → loader skipped.
  * ─────────────────────────────────────────────────────────────
  */
 import {
@@ -47,20 +48,22 @@ const IntroContext = createContext<{ phase: IntroPhase; skip: boolean }>({
 
 export const useIntro = () => useContext(IntroContext);
 
-const MIN_MS = 2350;
-const MAX_MS = 2700;
+const MIN_MS = 2650;
+const MAX_MS = 3050;
 
-/* Draw sequence: pathLength=1 trick → uniform stroke draw via CSS */
+/* Stroke with pathLength=1 draw-in, delay + duration as CSS vars */
 function DrawPath({
   d,
   className,
   delay,
   len,
+  width = 7,
 }: {
   d: string;
   className: string;
   delay: number;
   len: number;
+  width?: number;
 }) {
   return (
     <path
@@ -69,7 +72,7 @@ function DrawPath({
       className={`mv-draw ${className}`}
       style={{ ["--dd" as string]: `${delay}s`, ["--dl" as string]: `${len}s` }}
       fill="none"
-      strokeWidth={7}
+      strokeWidth={width}
       strokeLinecap="round"
       strokeLinejoin="round"
     />
@@ -140,10 +143,10 @@ export function IntroProvider({ children }: { children: ReactNode }) {
             transition={{ duration: 0.6, ease: "easeInOut" }}
             aria-hidden
           >
-            {/* subtle vignette + red ambience */}
+            {/* deep-space ambience — soft cosmic lighting */}
             <div className="pointer-events-none absolute inset-0">
-              <div className="absolute left-1/2 top-1/2 h-[70vmin] w-[70vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-red/10 blur-[140px]" />
-              <div className="absolute inset-0 bg-[radial-gradient(ellipse_75%_70%_at_50%_50%,transparent_40%,rgba(0,0,0,0.65)_100%)]" />
+              <div className="mv-cosmic absolute left-1/2 top-1/2 h-[78vmin] w-[78vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(227,38,54,0.12)_0%,rgba(245,192,101,0.05)_38%,transparent_70%)] blur-[120px]" />
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_75%_70%_at_50%_50%,transparent_40%,rgba(0,0,0,0.68)_100%)]" />
               <div className="noise absolute inset-0" />
             </div>
 
@@ -152,25 +155,71 @@ export function IntroProvider({ children }: { children: ReactNode }) {
               animate={exit ? { scale: 1.035, opacity: 0 } : { scale: 1, opacity: 1 }}
               transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             >
-              {/* ── construction stage ───────────────────────── */}
+              {/* ── logo-growth construction stage ───────────── */}
               <div className="relative h-[clamp(120px,26vw,220px)] w-[clamp(190px,42vw,360px)]">
-                {/* stroke drawing — M (silver) then V (red) */}
+                {/* drawn brand elements — swoosh, M, V arrow, bars */}
                 <svg
                   viewBox="0 0 360 220"
-                  className="mv-strokes absolute inset-0 h-full w-full"
+                  className="mv-construct absolute inset-0 h-full w-full"
                   aria-hidden
                 >
-                  {/* M — four strokes */}
-                  <DrawPath d="M70 170 L70 50" className="mv-stroke-silver" delay={0.2} len={0.34} />
-                  <DrawPath d="M70 50 L128 128" className="mv-stroke-silver" delay={0.52} len={0.3} />
-                  <DrawPath d="M128 128 L186 50" className="mv-stroke-silver" delay={0.8} len={0.3} />
-                  <DrawPath d="M186 50 L186 170" className="mv-stroke-silver" delay={1.08} len={0.34} />
-                  {/* V — two strokes */}
-                  <DrawPath d="M212 50 L252 170" className="mv-stroke-red" delay={1.42} len={0.32} />
-                  <DrawPath d="M252 170 L292 50" className="mv-stroke-red" delay={1.72} len={0.32} />
+                  <defs>
+                    <linearGradient id="mvSilver" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stopColor="#f2f4f8" />
+                      <stop offset="1" stopColor="#9ba2b4" />
+                    </linearGradient>
+                    <linearGradient id="mvRed" x1="0" y1="1" x2="1" y2="0">
+                      <stop offset="0" stopColor="#e32636" />
+                      <stop offset="1" stopColor="#ff3548" />
+                    </linearGradient>
+                  </defs>
+
+                  {/* the logo's swoosh — red orbit arc sweeping in */}
+                  <DrawPath
+                    d="M44 122 C 104 192 258 198 332 96"
+                    className="mv-stroke-red mv-swoosh"
+                    delay={0.3}
+                    len={0.72}
+                    width={8}
+                  />
+
+                  {/* the logo's M — four silver strokes */}
+                  <DrawPath d="M70 170 L70 50" className="mv-stroke-silver" delay={0.85} len={0.26} />
+                  <DrawPath d="M70 50 L128 128" className="mv-stroke-silver" delay={1.05} len={0.24} />
+                  <DrawPath d="M128 128 L186 50" className="mv-stroke-silver" delay={1.22} len={0.24} />
+                  <DrawPath d="M186 50 L186 170" className="mv-stroke-silver" delay={1.38} len={0.26} />
+
+                  {/* the logo's V as a growth arrow */}
+                  <DrawPath d="M236 48 L272 168" className="mv-stroke-red" delay={1.15} len={0.26} />
+                  <DrawPath d="M272 168 L306 48" className="mv-stroke-red" delay={1.32} len={0.26} />
+                  <polygon
+                    points="292,22 322,52 288,58"
+                    className="mv-arrowhead"
+                    fill="url(#mvRed)"
+                    style={{ ["--dd" as string]: "1.52s" }}
+                  />
+
+                  {/* the logo's analytics bars */}
+                  {[
+                    { x: 130, y: 108, h: 42, d: 1.3 },
+                    { x: 146, y: 92, h: 58, d: 1.42 },
+                    { x: 162, y: 120, h: 30, d: 1.54 },
+                  ].map((b) => (
+                    <rect
+                      key={b.x}
+                      x={b.x}
+                      y={b.y}
+                      width={10}
+                      height={b.h}
+                      rx={5}
+                      className="mv-bar"
+                      fill="url(#mvRed)"
+                      style={{ ["--dd" as string]: `${b.d}s`, ["--by" as string]: `${b.y + b.h}px` }}
+                    />
+                  ))}
                 </svg>
 
-                {/* the exact approved monogram — resolves in as the letters lock */}
+                {/* the exact approved monogram — resolves in as the mark locks */}
                 <div className="mv-assemble absolute inset-0 flex items-center justify-center">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -181,10 +230,21 @@ export function IntroProvider({ children }: { children: ReactNode }) {
                   />
                 </div>
 
-                {/* construction bloom */}
+                {/* soft premium light sweep at the resolve moment */}
+                <div aria-hidden className="mv-sweep pointer-events-none absolute inset-0 overflow-hidden">
+                  <div className="mv-sweep-bar h-[220%] w-[34%] bg-[linear-gradient(90deg,transparent,rgba(245,214,160,0.32),rgba(255,255,255,0.5),transparent)] blur-[6px]" />
+                </div>
+
+                {/* construction bloom — red with a warm gold core */}
                 <div
                   aria-hidden
-                  className="mv-bloom absolute left-1/2 top-1/2 h-[36vmin] w-[36vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(227,38,54,0.42)_0%,transparent_65%)]"
+                  className="mv-bloom absolute left-1/2 top-1/2 h-[36vmin] w-[36vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(245,192,101,0.28)_0%,rgba(227,38,54,0.34)_32%,transparent_65%)]"
+                />
+
+                {/* opening spark */}
+                <div
+                  aria-hidden
+                  className="mv-spark absolute left-1/2 top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,232,190,0.95)_0%,rgba(245,192,101,0.45)_45%,transparent_75%)] blur-[1px]"
                 />
               </div>
 

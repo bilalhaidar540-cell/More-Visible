@@ -216,3 +216,38 @@ balance 1440/768/390, no overflow, burger + drawer with stacked brand, cinematic
 + footer intact, tunnel canvas alive. Screenshots qa8/00-05. (Note: headless-shell occasionally
 starves hydration ~20-40s under software GL — QA waits are hydration-safe with fallbacks; preloader
 unmount verified at ~2.5-3s on cold, warm and client-nav-then-reload sequences.)
+
+## 2026-12-08 — QA9: logo-growth animation, browser branding, cosmic backgrounds (27/27)
+
+New suite `qa/brand-cosmos-check.mjs` (headless Chromium @sparticuz, :3200 prod build; artifacts in `qa9/`):
+`00a-swoosh-drawing.png` (frozen 0.62s), `00b-m-v-bars.png` (1.55s), `00c-resolved-logo.png` (2.45s),
+`01-space-cosmos.png` (space mode), `02-hero-nebula.png` (hero smoke mode).
+
+1. **Logo-growth preloader (replaces the old stroke-construction loader):** animation built from the
+   logo's own parts (swoosh orbit, silver M, red V + arrowhead = growth indicator, 3 analytics bars,
+   spark) — frozen-stage checks prove stage order (swoosh first at 0.62s; M/V/bars mid-build at 1.55s),
+   no fake percentage, exact MV artwork resolve at 2.45s + minimal loader line, auto-finish < 3.05s,
+   replay on reload. Runtime 2.65–3.05s, every load, reduced-motion skips.
+2. **Browser branding = MV only:** `document.title === "MV"` on /, /about, /services, /contact
+   (Next quirk: `title.template` only applies BETWEEN segments, so the homepage shares the root
+   segment's resolution — its title is set explicitly); favicon.ico (16/32/48 from the exact monogram)
+   serves 200; `applicationName` + `appleWebApp.title` = "MV". Social/OG titles intentionally kept
+   (share cards ≠ browser tab).
+3. **Cosmic backgrounds (additive — smoke + tunnel + scroll preserved):** galaxy sprite clusters,
+   nebula wisps, warm-gold + red light pools and gold star glints with per-layer scroll parallax in
+   both the intro's "space" mode and the hero's "nebula" smoke mode. Verified: frame delta > 0.5
+   (alive), mean luma 30/17 (dark, non-distracting), corner atmosphere luma > 16 (galaxies at edges),
+   warm-gold pixels present natively in both modes (subtle — gold is light-only, UI stays red/black/white),
+   parallax scene shift 8.5px when scrubbing scroll.
+4. **Regressions green (QA7 31/31 re-run):** preloader contract, cinematic track (halves flight, exact
+   artwork, letter reveal, tagline), band/pill removals, hero + ticker + FAB + header nav, inner pages,
+   reduced motion, mobile.
+
+Sweep-bar gotcha (fixed here): an 18deg-rotated bar parked with `-translate-x-full` still leaks into the
+clip box (rotation widens the bounding box ~120px past its own width) — the bar must be parked at
+`translate(-230%, -12%) rotate(18deg)` and exit to `120vw`. Group `mix-blend-mode: screen` on `.cl-wrap`
+was required because GSAP's parent transform isolates the artwork pieces' own blending (the baked dark
+square of the raster logo otherwise shows as a dark card over the smoke).
+
+QA7 preloader section was genericized (structure assertions were tied to the replaced construction
+loader). Fix "flakes" note: QA7's preloader wait can occasionally race hydration in headless — re-run once.

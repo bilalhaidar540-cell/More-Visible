@@ -12,8 +12,12 @@ import "@/styles/globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: siteConfig.defaultTitle,
-    template: `%s | ${siteConfig.name}`,
+    default: "MV",
+    template: "MV",
+  },
+  applicationName: "MV",
+  appleWebApp: {
+    title: "MV",
   },
   description: siteConfig.defaultDescription,
   keywords: [

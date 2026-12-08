@@ -248,8 +248,13 @@ html.js [data-intro-track]:not([data-cinematic-ready]) .tl-letter {
 .cl-piece-b {
   mix-blend-mode: screen;
 }
+/* GSAP transforms on .cl-wrap isolate the pieces' own blending; blend the group
+   itself so the artwork's dark square melts into the smoke backdrop (screen). */
+.cl-wrap {
+  mix-blend-mode: screen;
+}
 
-/* ── Preloader — MV letter construction ─────────────────── */
+/* ── Preloader — MV logo-growth animation ───────────────── */
 .mv-draw {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
@@ -272,27 +277,58 @@ html.js [data-intro-track]:not([data-cinematic-ready]) .tl-letter {
   filter: drop-shadow(0 0 9px rgba(227, 38, 54, 0.8));
 }
 
-/* strokes dissolve as the real monogram resolves in */
-.mv-strokes {
-  animation: mv-strokes-out 0.45s ease 1.95s forwards;
+/* growth arrowhead snaps in at the top of the V */
+.mv-arrowhead {
+  opacity: 0;
+  transform: scale(0.4);
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: mv-pop 0.34s cubic-bezier(0.34, 1.56, 0.64, 1) var(--dd, 1.52s) forwards;
 }
 
-@keyframes mv-strokes-out {
+@keyframes mv-pop {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* analytics bars grow from the base */
+.mv-bar {
+  transform: scaleY(0);
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: mv-bar-grow 0.36s cubic-bezier(0.16, 1, 0.3, 1) var(--dd, 1.3s) forwards;
+}
+
+@keyframes mv-bar-grow {
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* the constructed mark settles as the exact monogram resolves in */
+.mv-construct {
+  animation: mv-construct-out 0.5s ease 1.98s forwards;
+}
+
+@keyframes mv-construct-out {
   to {
     opacity: 0;
+    transform: scale(0.965);
   }
 }
 
 .mv-assemble {
   opacity: 0;
-  transform: scale(0.86);
-  animation: mv-assemble 0.78s cubic-bezier(0.16, 1, 0.3, 1) 1.8s forwards;
+  transform: scale(0.88);
+  animation: mv-assemble 0.72s cubic-bezier(0.16, 1, 0.3, 1) 1.78s forwards;
 }
 
 @keyframes mv-assemble {
   0% {
     opacity: 0;
-    transform: scale(0.86);
+    transform: scale(0.88);
   }
   55% {
     opacity: 1;
@@ -301,6 +337,28 @@ html.js [data-intro-track]:not([data-cinematic-ready]) .tl-letter {
   100% {
     opacity: 1;
     transform: scale(1);
+  }
+}
+
+/* soft premium light sweep across the resolved logo */
+/* Sweep bar: parked OFF-STAGE at rest (an 18deg rotation widens the bounding
+   box, so a plain -translate-x-full would leak a grey band into the stage). */
+.mv-sweep-bar {
+  transform: translate(-230%, -12%) rotate(18deg);
+  animation: mv-sweep 0.75s ease-in-out 1.95s forwards;
+}
+
+@keyframes mv-sweep {
+  from {
+    transform: translate(-230%, -12%) rotate(18deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  to {
+    transform: translate(120vw, -12%) rotate(18deg);
+    opacity: 0;
   }
 }
 
@@ -320,6 +378,45 @@ html.js [data-intro-track]:not([data-cinematic-ready]) .tl-letter {
   100% {
     opacity: 0.5;
     transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* opening spark */
+.mv-spark {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.2);
+  animation: mv-spark 1.05s ease-out 0.05s forwards;
+}
+
+@keyframes mv-spark {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+  30% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.6);
+  }
+}
+
+/* slow cosmic ambience breathing */
+.mv-cosmic {
+  animation: mv-cosmic 6s ease-in-out infinite;
+}
+
+@keyframes mv-cosmic {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.06);
   }
 }
 

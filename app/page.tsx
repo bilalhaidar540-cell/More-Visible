@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { CinematicIntro } from "@/components/home/cinematic-intro";
+import { MarqueeBand } from "@/components/home/marquee-band";
 import { Hero } from "@/components/home/hero";
 import { ServicesOverview } from "@/components/home/services-overview";
 import { StatsBand } from "@/components/home/stats-band";
@@ -31,6 +33,8 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
+      <CinematicIntro />
+      <MarqueeBand />
       <Hero />
       <ServicesOverview />
       <StatsBand />

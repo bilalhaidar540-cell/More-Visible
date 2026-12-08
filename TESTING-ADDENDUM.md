@@ -115,3 +115,48 @@ Behaviour reference: canvasdigital.net hero (behaviour only — original code, v
   scene depth, intro veils content, mid-reveal zoom + glow, hand-off crossfade complete, no replay
   on scroll-back, pill geometry/animation/click, dark hero in light+dark themes, reduced motion
   static + instant hero, mobile layout.
+
+---
+
+## Cinematic Homepage Experience (v2) + MV Formation Preloader
+
+Rebuild of the homepage top-of-page experience to the full creative brief (galaxy tunnel scroll
+journey + logo assembly + letter-reveal tagline + red marquee band), plus the MV letter-formation
+loading screen. All previous sections, header, footer, controls and pages unchanged.
+
+**Preloader (task 0 — every load/refresh):** pure black stage → glowing geometric strokes draw the
+**M** stroke-by-stroke (silver) → **V** (brand red) → construction lines dissolve into the exact
+approved `mv-monogram.png` artwork with scale-up + red bloom settle → minimal 2px loader line
+underneath (**no fake percentage anywhere**) → fade out when ready. Plays on every initial load and
+refresh (session skip removed per brief); ~2.4s choreography, auto-finishes even if `fonts.ready`
+never settles (MAX_MS 2700 + exit), never stuck; skipped entirely under reduced motion.
+
+**Cinematic scroll (stages 1–7, `components/home/cinematic-intro.tsx`):** 4-viewport scroll track,
+free scrolling, no pinning. GSAP ScrollTrigger `scrub: 0.6` timeline (padded to 1.0 for exact
+position mapping) drives:
+1. full-screen grayscale smoky galaxy **tunnel** (cloud-ring layers + 3D stars, subtle continuous
+   rotation — canvas `"space"` mode of `hero-canvas.tsx`);
+2. scroll-driven **3D flight** — camera travel + starfield parallax bound to actual scroll progress;
+3. tunnel dissolves into a wide dark **starfield** (tunnelFade smoothstep 0.3→0.58);
+4. **logo assembly** — two clipped halves of the exact approved artwork fly in with rotation and
+   settle into the real MV monogram (exact artwork, `mix-blend-mode: screen` melts its dark square
+   into the stage), then a slight scale-up + glow settle;
+5. tagline **"BOOST YOUR ONLINE PRESENCE"** reveals letter-by-letter (uppercase, "Online Presence"
+   highlighted in brand red per palette rules);
+6. full-width **brand-red marquee band** with oversized outlined transparent typography (DIGITAL ·
+   CREATIVE · STRATEGY · GROWTH · ABOUT · RESULTS · MARKETING · VISIBLE), seamless right-to-left;
+7. normal flow into the existing hero + all existing homepage content (unchanged).
+
+**Preserved:** header/nav, hero content (headline, CTAs, chips, cards, ticker), WhatsApp FAB, theme
+toggle, cursor, cookie banner, all sections/pages/URLs. No scroll-jacking. Reduced motion: preloader
+skipped, track collapsed, logo + tagline static and visible. The brief's "yellow" accents were
+implemented in brand red (see palette decision) — swap is trivial if requested.
+
+**QA `qa/cinematic-full-check.mjs` (qa7/) — 37/37 PASS, 0 console errors** (prod build): preloader
+6-stroke M+V construction (frozen-frame CSS determinism at 0.75s/1.6s/2.3s), red V strokes, exact
+monogram artwork, no %, minimal loader, auto-unmount + replay on reload; tunnel alive + deep black,
+scroll drives the zoom flight, halves mid-flight then locked, exact artwork sources, letter-by-letter
+in progress then complete with red highlights, pill fade 0.98→0.00, red band + outlined mega-type +
+seamless marquee + no horizontal overflow, hero content + ticker + FAB + toggle intact, hero entrance
+fires on scroll-into-view, nav works, inner pages unaffected, reduced-motion states, mobile layout.
+Screenshots qa7/00a-07.

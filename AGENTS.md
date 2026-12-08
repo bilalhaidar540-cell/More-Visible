@@ -17,7 +17,7 @@ Tailwind CSS v4 (tokens in styles/globals.css), Framer Motion, GSAP + ScrollTrig
 - Buttons/inputs/interactive cards use `rounded-[6px]` (rectangular standard) — no pill buttons.
 - Light/Dark theming: components must use the semantic tokens above so both themes stay professional; the toggle lives in the navbar (`components/ui/theme-toggle.tsx`).
 - Motion: use `components/animations/reveal.tsx` primitives; always respect `prefers-reduced-motion`.
-- Exception — the homepage hero (`components/home/hero.tsx` + `components/effects/hero-canvas.tsx`) is an intentional dark cinematic stage in BOTH themes (animated nebula canvas, scroll-scrubbed logo reveal, pill scroll indicator); use white-based colours there, not the semantic tokens.
+- Exception — the homepage cinematic experience (`components/home/cinematic-intro.tsx`, `components/home/marquee-band.tsx`, `components/home/hero.tsx` + `components/effects/hero-canvas.tsx`) is an intentional dark stage in BOTH themes (scroll-scrubbed galaxy tunnel → logo assembly → tagline → red marquee band → dark hero with nebula canvas); use white-based colours there, not the semantic tokens. The preloader (`components/layout/preloader.tsx`) builds the MV monogram from stroke-by-stroke M/V line construction on every load.
 - `cacheComponents` is enabled: no `new Date()`, `Math.random()` or route segment `dynamic` config in prerendered output. Resolve unstable values client-side (see `useCurrentYear` in footer).
 - Demonstration content (case studies, testimonials, team, stats) must stay labelled via `DemoPill` until replaced with real data.
 

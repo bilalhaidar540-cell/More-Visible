@@ -2,26 +2,24 @@
 
 /**
  * ─────────────────────────────────────────────────────────────
- *  More Visible — premium animated logo preloader
+ *  Animated loading screen — MV logo letter construction
  *
- *  Full-screen dark opening built around the exact approved
- *  brand lockup (public/logos/mv-logo-lockup):
+ *  On every visit / reload:
+ *  1 · pure black stage
+ *  2 · glowing geometric strokes draw in one by one and
+ *      construct the letter M (silver/white — the monogram's
+ *      M colour), then the letter V (brand red — the V colour)
+ *  3 · the strokes align and resolve into the exact approved
+ *      MV monogram (artwork used unchanged), which scales up
+ *      and settles
+ *  4 · a minimal loading line pulses beneath — no fake percent
+ *  5 · the stage fades out into the homepage once the essential
+ *      content is ready (fonts + first paint), hard-capped so it
+ *      can never trap the visitor
  *
- *  1 · dark cinematic stage with subtle red glows
- *  2 · the MV mark emerges (opacity + scale + subtle rise)
- *  3 · the MORE VISIBLE name wipes in beside the mark
- *  4 · the tagline settles beneath with tracked-out lettering
- *  5 · a red progress line + counter track readiness
- *  6 · the whole stage fades out into the homepage
- *
- *  Behaviour:
- *  • Shown once per browsing session (sessionStorage), so repeat
- *    navigation stays instant.
- *  • Finishes when fonts + first paint are ready, capped at ~2.6s
- *    so a slow asset can never trap the visitor.
- *  • Skipped entirely for prefers-reduced-motion users.
- *  • The approved artwork is revealed in stages through
- *    blend-screen layers — no re-drawn or altered logo.
+ *  The construction runs as CSS keyframes so prefers-reduced-
+ *  motion users snap straight to the finished logo (and skip
+ *  the loader entirely). Delays are pure CSS — no timer races.
  * ─────────────────────────────────────────────────────────────
  */
 import {
@@ -34,13 +32,11 @@ import {
   useState,
   type ReactNode,
 } from "react";
-
-// Layout effect on the client (no SSR warning): skip/repeat-visit
-// resolution must happen BEFORE the first paint so the intro track
-// never flashes or shifts the page. Falls back to useEffect on the
-// server where layout effects do not run.
-const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+
+// Layout effect on the client (no SSR warning). Falls back to
+// useEffect on the server where layout effects do not run.
+const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 type IntroPhase = "loading" | "revealing" | "done";
 
@@ -51,22 +47,31 @@ const IntroContext = createContext<{ phase: IntroPhase; skip: boolean }>({
 
 export const useIntro = () => useContext(IntroContext);
 
-const SESSION_KEY = "mv-intro-seen";
-const MAX_MS = 2600;
+const MIN_MS = 2350;
+const MAX_MS = 2700;
 
-const lockupBg: React.CSSProperties = {
-  backgroundImage: "url(/logos/mv-logo-lockup.webp)",
-  backgroundSize: "100% 100%",
-  backgroundRepeat: "no-repeat",
-};
-
-/** Blend-screen slab of the exact lockup artwork. */
-function LockupSlab({ className = "", style }: { className?: string; style?: React.CSSProperties }) {
+/* Draw sequence: pathLength=1 trick → uniform stroke draw via CSS */
+function DrawPath({
+  d,
+  className,
+  delay,
+  len,
+}: {
+  d: string;
+  className: string;
+  delay: number;
+  len: number;
+}) {
   return (
-    <div
-      aria-hidden
-      className={`h-full w-full mix-blend-screen ${className}`}
-      style={{ ...lockupBg, ...style }}
+    <path
+      d={d}
+      pathLength={1}
+      className={`mv-draw ${className}`}
+      style={{ ["--dd" as string]: `${delay}s`, ["--dl" as string]: `${len}s` }}
+      fill="none"
+      strokeWidth={7}
+      strokeLinecap="round"
+      strokeLinejoin="round"
     />
   );
 }
@@ -74,24 +79,18 @@ function LockupSlab({ className = "", style }: { className?: string; style?: Rea
 export function IntroProvider({ children }: { children: ReactNode }) {
   const reduced = useReducedMotion();
   const [phase, setPhase] = useState<IntroPhase>("loading");
-  // skip=false holds the hero sequence until the loader fades;
-  // it flips to true immediately for reduced-motion or repeat visits.
   const [skip, setSkip] = useState(false);
   const [showLoader, setShowLoader] = useState(false);
-  const [progress, setProgress] = useState(0);
   const [exit, setExit] = useState(false);
-  const rafRef = useRef<number>(0);
   const startRef = useRef<number>(0);
 
   const finish = useCallback(() => {
-    setProgress(100);
-    // Let the counter land, fade the stage out, then hand over
-    window.setTimeout(() => setPhase("revealing"), 320);
-    window.setTimeout(() => setExit(true), 520);
+    window.setTimeout(() => setPhase("revealing"), 260);
+    window.setTimeout(() => setExit(true), 320);
     window.setTimeout(() => {
       setShowLoader(false);
       setPhase("done");
-    }, 1320);
+    }, 980);
   }, []);
 
   useIsoLayoutEffect(() => {
@@ -100,60 +99,29 @@ export function IntroProvider({ children }: { children: ReactNode }) {
       setSkip(true);
       return;
     }
-    let seen = false;
-    try {
-      seen = sessionStorage.getItem(SESSION_KEY) === "1";
-      sessionStorage.setItem(SESSION_KEY, "1");
-    } catch {
-      seen = false;
-    }
-    if (seen) {
-      // Already played this session — resolve before first paint so
-      // the intro track never flashes or shifts the page.
-      setPhase("done");
-      setSkip(true);
-      return;
-    }
-    // First visit this session → play the full intro
+    // The loading animation plays on every initial load / reload.
     const showRaf = requestAnimationFrame(() => setShowLoader(true));
     const startAt = performance.now();
+    startRef.current = startAt;
 
-    // Simulated-but-responsive progress: eases toward 90% while
-    // waiting for readiness, then finishes on ready or timeout.
-    const tick = (t: number) => {
-      if (!startRef.current) startRef.current = t;
-      const elapsed = t - startRef.current;
-      const eased = Math.min(90, 90 * (1 - Math.exp(-elapsed / 900)));
-      setProgress(eased);
-      if (elapsed < MAX_MS) {
-        rafRef.current = requestAnimationFrame(tick);
-      }
-    };
-    rafRef.current = requestAnimationFrame(tick);
-
-    // The choreography must never be cut short: even when assets are
-    // ready early, the sequence plays out to MIN_MS; the hard cap in
-    // MAX_MS guarantees the loader can never trap the visitor.
-    const MIN_MS = 2350;
+    // Finish when essential content is ready, never before the
+    // choreography ends (MIN_MS) and never stuck (MAX_MS).
     let finished = false;
     const finishAt = (when: number) => {
       if (finished) return;
       finished = true;
-      cancelAnimationFrame(rafRef.current);
       window.setTimeout(finish, Math.max(0, when - performance.now()));
     };
     const ready = () => finishAt(startAt + MIN_MS);
     const timeout = window.setTimeout(() => finishAt(startAt + MAX_MS), MAX_MS);
-    const onFonts = () => {
-      // Small beat so the count visibly completes
-      window.setTimeout(ready, 350);
-    };
+    const onFonts = () => window.setTimeout(ready, 250);
     if (document.fonts?.ready) {
       document.fonts.ready.then(onFonts).catch(onFonts);
+    } else {
+      onFonts();
     }
     return () => {
       cancelAnimationFrame(showRaf);
-      cancelAnimationFrame(rafRef.current);
       window.clearTimeout(timeout);
     };
   }, [reduced, finish]);
@@ -166,105 +134,65 @@ export function IntroProvider({ children }: { children: ReactNode }) {
           <motion.div
             key="preloader"
             data-preloader
-            className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-[#0a0a0c]"
+            className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-black"
             initial={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.55, ease: "easeInOut" }}
+            transition={{ duration: 0.6, ease: "easeInOut" }}
             aria-hidden
           >
-            {/* ── 1 · dark cinematic stage, red glows + vignette ── */}
+            {/* subtle vignette + red ambience */}
             <div className="pointer-events-none absolute inset-0">
-              <div className="absolute left-1/2 top-1/2 h-[80vmin] w-[80vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-red/12 blur-[130px] animate-pulse-soft" />
-              <div className="absolute -left-40 -top-32 h-[420px] w-[420px] rounded-full bg-brand-red-dark/14 blur-[120px]" />
-              <div className="absolute -bottom-32 -right-32 h-[420px] w-[420px] rounded-full bg-brand-red/10 blur-[120px]" />
-              <div className="absolute inset-0 bg-[radial-gradient(ellipse_75%_70%_at_50%_50%,transparent_35%,rgba(0,0,0,0.6)_100%)]" />
+              <div className="absolute left-1/2 top-1/2 h-[70vmin] w-[70vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-red/10 blur-[140px]" />
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_75%_70%_at_50%_50%,transparent_40%,rgba(0,0,0,0.65)_100%)]" />
               <div className="noise absolute inset-0" />
             </div>
 
-            {/* ── 2–4 · approved lockup, revealed in stages ──────── */}
             <motion.div
-              className="relative z-10 w-[min(90vw,880px)]"
+              className="relative z-10 flex flex-col items-center gap-10"
               animate={exit ? { scale: 1.035, opacity: 0 } : { scale: 1, opacity: 1 }}
-              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             >
-              <div className="relative aspect-[1672/941] w-full isolate">
-                {/* ambient: the artwork's corner light streaks, soft */}
-                <motion.div
-                  className="absolute inset-0"
-                  initial={{ opacity: 0, scale: 1.06 }}
-                  animate={{ opacity: 0.45, scale: 1 }}
-                  transition={{ duration: 1.1, ease: "easeOut" }}
+              {/* ── construction stage ───────────────────────── */}
+              <div className="relative h-[clamp(120px,26vw,220px)] w-[clamp(190px,42vw,360px)]">
+                {/* stroke drawing — M (silver) then V (red) */}
+                <svg
+                  viewBox="0 0 360 220"
+                  className="mv-strokes absolute inset-0 h-full w-full"
+                  aria-hidden
                 >
-                  <LockupSlab
-                    className="opacity-80 blur-[3px]"
-                    style={{
-                      maskImage: "radial-gradient(ellipse 78% 78% at 50% 50%, black 55%, transparent 100%)",
-                      WebkitMaskImage: "radial-gradient(ellipse 78% 78% at 50% 50%, black 55%, transparent 100%)",
-                    }}
-                  />
-                </motion.div>
+                  {/* M — four strokes */}
+                  <DrawPath d="M70 170 L70 50" className="mv-stroke-silver" delay={0.2} len={0.34} />
+                  <DrawPath d="M70 50 L128 128" className="mv-stroke-silver" delay={0.52} len={0.3} />
+                  <DrawPath d="M128 128 L186 50" className="mv-stroke-silver" delay={0.8} len={0.3} />
+                  <DrawPath d="M186 50 L186 170" className="mv-stroke-silver" delay={1.08} len={0.34} />
+                  {/* V — two strokes */}
+                  <DrawPath d="M212 50 L252 170" className="mv-stroke-red" delay={1.42} len={0.32} />
+                  <DrawPath d="M252 170 L292 50" className="mv-stroke-red" delay={1.72} len={0.32} />
+                </svg>
 
-                {/* MV mark — emerges with scale + subtle rise */}
-                <div className="absolute inset-0" style={{ clipPath: "inset(24% 55% 38% 8%)" }}>
-                  <motion.div
-                    className="h-full w-full"
-                    initial={{ opacity: 0, scale: 0.86, y: 28, filter: "blur(10px)" }}
-                    animate={{ opacity: 1, scale: 1, y: 0, filter: "blur(0px)" }}
-                    transition={{ duration: 1, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-                  >
-                    <LockupSlab />
-                  </motion.div>
+                {/* the exact approved monogram — resolves in as the letters lock */}
+                <div className="mv-assemble absolute inset-0 flex items-center justify-center">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/logos/mv-monogram.png"
+                    alt=""
+                    className="h-[86%] w-auto object-contain drop-shadow-[0_16px_50px_rgba(227,38,54,0.4)]"
+                    draggable={false}
+                  />
                 </div>
 
-                {/* name — smooth wipe reveal */}
-                <motion.div
-                  className="absolute inset-0"
-                  initial={{ clipPath: "inset(27% 100% 44% 42%)" }}
-                  animate={{ clipPath: "inset(27% 14% 44% 42%)" }}
-                  transition={{ duration: 0.75, delay: 1, ease: [0.65, 0, 0.35, 1] }}
-                >
-                  <LockupSlab />
-                </motion.div>
+                {/* construction bloom */}
+                <div
+                  aria-hidden
+                  className="mv-bloom absolute left-1/2 top-1/2 h-[36vmin] w-[36vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(227,38,54,0.42)_0%,transparent_65%)]"
+                />
               </div>
 
-              {/* ── 4 · tagline — tracked-out text settles beneath ── */}
-              <motion.p
-                initial={{ opacity: 0, y: 14, letterSpacing: "0.6em" }}
-                animate={{ opacity: 1, y: 0, letterSpacing: "0.34em" }}
-                transition={{ duration: 0.8, delay: 1.55, ease: [0.16, 1, 0.3, 1] }}
-                className="-mt-2 text-center text-[10px] font-semibold uppercase text-white/75 sm:-mt-1 sm:text-[11px]"
-              >
-                Boost Your Online Presence
-              </motion.p>
-
-              {/* ── 5 · red progress line beneath the logo ────────── */}
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 1.15, duration: 0.5 }}
-                className="mx-auto mt-6 h-[2px] w-[min(64vw,420px)] overflow-hidden rounded-full bg-white/12"
-              >
-                <div
-                  className="h-full rounded-full bg-gradient-to-r from-brand-red-dark via-brand-red to-brand-red-accent transition-[width] duration-200 ease-linear"
-                  style={{ width: `${progress}%` }}
-                />
-              </motion.div>
+              {/* ── minimal loading indicator (no percentage) ── */}
+              <div className="mv-loader relative h-[2px] w-[min(52vw,320px)] overflow-hidden rounded-full bg-white/12">
+                <div className="mv-loader-seg h-full w-1/3 rounded-full bg-gradient-to-r from-transparent via-brand-red to-transparent" />
+              </div>
             </motion.div>
-
-            {/* percentage counter */}
-            <div className="absolute bottom-8 right-8 z-10 flex items-end gap-2 sm:bottom-10 sm:right-12">
-              <span className="font-display text-[clamp(3rem,8vw,5.5rem)] font-bold leading-none tabular-nums text-white">
-                {Math.round(progress)}
-              </span>
-              <span className="mb-1.5 font-display text-xl font-bold text-brand-red">%</span>
-            </div>
-
-            {/* loading caption */}
-            <div className="absolute bottom-10 left-8 z-10 sm:left-12">
-              <span className="text-[10px] font-semibold uppercase tracking-[0.32em] text-white/45">
-                Loading the experience
-              </span>
-            </div>
           </motion.div>
         )}
       </AnimatePresence>

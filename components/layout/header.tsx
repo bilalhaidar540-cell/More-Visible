@@ -9,7 +9,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronDown, ArrowUpRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { Logo } from "@/components/ui/logo";
+import { LogoMark } from "@/components/ui/logo";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { mainNav, ctaNav } from "@/data/navigation";
 import { siteConfig } from "@/data/site-config";
@@ -71,10 +71,9 @@ export function Header() {
 
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
-          transparent
-            ? "bg-transparent py-4"
-            : "border-b border-line bg-card/92 py-2.5 backdrop-blur-xl shadow-[0_8px_30px_rgba(23,23,23,0.06)]",
+          /* premium dark glass — constant while scrolling */
+          "fixed inset-x-0 top-0 z-50 bg-[#111111]/60 shadow-[0_8px_30px_rgba(0,0,0,0.22)] ring-1 ring-inset ring-white/10 backdrop-blur-xl transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
+          transparent ? "py-4" : "py-2.5",
         )}
       >
         <div className="container-x flex items-center justify-between gap-6">
@@ -84,7 +83,7 @@ export function Header() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7, delay: reduced ? 0 : 0.15, ease: EASE }}
           >
-            <Logo variant={transparent ? "light" : "dark"} />
+            <HeaderBrand />
           </motion.div>
 
           {/* Desktop nav */}
@@ -110,11 +109,7 @@ export function Header() {
                       href={item.href}
                       className={cn(
                         "relative flex items-center gap-1 whitespace-nowrap rounded-[6px] px-3 py-2 text-[13px] font-semibold tracking-tight transition-colors duration-300",
-                        transparent
-                          ? "text-white/90 hover:text-white"
-                          : active
-                            ? "text-fg"
-                            : "text-fg/70 hover:text-fg",
+                        active ? "text-white" : "text-white/85 hover:text-white",
                       )}
                       aria-expanded={hasChildren ? openMenu === item.label : undefined}
                       onFocus={() => hasChildren && openWithDelay(item.label)}
@@ -128,7 +123,7 @@ export function Header() {
                           )}
                         />
                       )}
-                      {(active || (transparent && item.label === "Home")) && (
+                      {active && (
                         <span className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-brand-red" />
                       )}
                     </Link>
@@ -178,28 +173,8 @@ export function Header() {
             })}
           </nav>
 
-          {/* CTA + location chip */}
+          {/* CTA + theme toggle */}
           <div className="flex items-center gap-3">
-            <motion.div
-              initial={reduced || !isHome ? false : { opacity: 0, y: -12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: reduced ? 0 : 0.55, ease: EASE }}
-              className="hidden 2xl:block"
-            >
-              <span
-                className={cn(
-                  "inline-flex items-center gap-2 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors duration-300",
-                  transparent ? "bg-white/10 text-white/85" : "bg-surface text-fg/60",
-                )}
-              >
-                <span className="relative flex h-1.5 w-1.5">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-red opacity-70" />
-                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-brand-red" />
-                </span>
-                Pakistan · Serving Worldwide
-              </span>
-            </motion.div>
-
             <motion.div
               initial={reduced || !isHome ? false : { opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -225,7 +200,7 @@ export function Header() {
               </Link>
             </motion.div>
 
-            <ThemeToggle variant={transparent ? "on-dark" : "default"} />
+            <ThemeToggle variant="on-dark" />
 
             {/* Mobile burger — circular, three lines morph to X */}
             <button
@@ -275,7 +250,7 @@ export function Header() {
           >
             <div className="flex min-h-full flex-col">
               <div className="flex items-center justify-between px-5 py-5">
-                <Logo variant="light" />
+                <HeaderBrand />
                 <div className="flex items-center gap-2">
                   <ThemeToggle variant="on-dark" />
                   <button
@@ -380,6 +355,25 @@ export function Header() {
         )}
       </AnimatePresence>
     </>
+  );
+}
+
+/**
+ * Header brand lockup — the exact approved MV monogram (artwork
+ * unchanged) with the brand name centred directly beneath it.
+ */
+function HeaderBrand() {
+  return (
+    <Link
+      href="/"
+      aria-label="More Visible — home"
+      className="group flex flex-col items-center gap-1.5"
+    >
+      <LogoMark className="h-10 w-10 shrink-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-rotate-6" />
+      <span className="font-display text-[11px] font-semibold leading-none tracking-[0.14em] text-white">
+        More Visible
+      </span>
+    </Link>
   );
 }
 

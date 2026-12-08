@@ -185,3 +185,34 @@ assertions — band absent, indicator absent, zero hero gap, hero ticker marquee
 content + nav + FAB + toggle intact, routes /about /services /contact /blog /case-studies /portfolio
 /industries /ai-solutions all 200, dark theme spot-checked (`qa7/06-hero-after-intro.png`,
 `qa7/08-dark-home-top.png`).
+
+---
+
+## Header update: stacked brand, glassmorphism, location chip removed
+
+Header-only changes (homepage, sections, footer and all other functionality untouched):
+
+1. **Brand block** — only the exact MV monogram remains (artwork unchanged, `LogoMark`, 1:1 box);
+   the "More Visible" name moved from beside the logo to a small (11px) line centred directly
+   beneath it. The "BOOST YOUR ONLINE PRESENCE" tagline was removed from the header (it remains in
+   the footer lockup and hero, untouched). Mobile drawer brand matches.
+2. **Location chip removed** — "Pakistan · Serving Worldwide" text and its red pinging dot deleted
+   from the nav bar entirely (not replaced).
+3. **Dark glassmorphism** — constant `bg-[#111111]/60` + `backdrop-blur-xl` (24px) + subtle
+   `ring-1 ring-inset ring-white/10`, identical while scrolling and identical in both themes;
+   content behind stays slightly visible through the glass. Nav links white (red active underline),
+   CTA stays `bg-brand-red`, theme toggle uses the `on-dark` variant. Red/black/white branding
+   maintained.
+4. **Preserved** — all 7 nav items + dropdowns + focus behaviour, Get a Free Consultation →
+   /contact, dark/light toggle (functionality + persistence), hamburger + drawer (all links, CTA,
+   contact info, close morph), scroll progress line, entrance animations, spacing/alignment
+   (logo far left, CTA + toggle right, nav horizontally aligned).
+
+**QA `qa/header-glass-check.mjs` (qa8/) — 28/28 PASS, 0 console errors**: exact artwork + no
+distortion, name under logo + centred + 11px, tagline gone from header but kept in footer, location
+chip + dot gone, glass alpha 0.6 + blur 24px + subtle border, identical while scrolled and across
+themes, all 7 nav items + CTA + toggle, nav click → /services, theme toggle switches, layout
+balance 1440/768/390, no overflow, burger + drawer with stacked brand, cinematic intro + hero + FAB
++ footer intact, tunnel canvas alive. Screenshots qa8/00-05. (Note: headless-shell occasionally
+starves hydration ~20-40s under software GL — QA waits are hydration-safe with fallbacks; preloader
+unmount verified at ~2.5-3s on cold, warm and client-nav-then-reload sequences.)

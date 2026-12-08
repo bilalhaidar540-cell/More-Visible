@@ -407,8 +407,10 @@ html:not(.js) .line-mask > * {
   }
 }
 
-/* Never cover the cookie notice, the intro stage or mobile navigation */
-body:has([data-cookie-banner]) [data-wa-fab],
+/* Keep the cinematic opening clean: the button waits until the
+   intro stage has handed over (the preloader covers this anyway).
+   While the cookie notice is on screen the button *lifts* above
+   it (see whatsapp-button.tsx) instead of hiding. */
 html[data-intro-stage="overlay"] [data-wa-fab] {
   opacity: 0;
   pointer-events: none;

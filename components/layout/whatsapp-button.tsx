@@ -11,12 +11,13 @@
  *  • Click opens WhatsApp click-to-chat in a new tab, using the
  *    number configured in data/site-config.ts (`whatsapp`) — the
  *    editable placeholder lives there; no invented numbers.
- *  • Hidden while the cookie notice is visible and while the
- *    cinematic intro stage is up, so it never covers notices,
- *    forms or mobile navigation (drawer sits above it).
+ *  • Always visible on desktop and mobile; when the cookie notice
+ *    is on screen the button gently lifts above it, so it never
+ *    covers the notice (or forms / mobile navigation).
  *  • Pulse and motion respect prefers-reduced-motion.
  * ─────────────────────────────────────────────────────────────
  */
+import { useEffect, useState } from "react";
 import { siteConfig } from "@/data/site-config";
 
 /** Official WhatsApp glyph (24×24 viewBox). */
@@ -29,15 +30,60 @@ function WhatsAppGlyph({ className = "" }: { className?: string }) {
 }
 
 export function WhatsAppButton() {
+  // Distance (px) to lift the button above the cookie notice while it shows.
+  const [lift, setLift] = useState(0);
+
+  useEffect(() => {
+    const GAP = 20;
+    let banner: Element | null = null;
+    let ro: ResizeObserver | null = null;
+
+    const measure = () => {
+      banner = document.querySelector("[data-cookie-banner]");
+      if (!banner) {
+        setLift(0);
+        return;
+      }
+      const top = banner.getBoundingClientRect().top;
+      setLift(Math.max(0, window.innerHeight - top + GAP));
+    };
+
+    measure();
+    ro = new ResizeObserver(measure);
+    if (banner) ro.observe(banner);
+    const mo = new MutationObserver(() => {
+      const current = document.querySelector("[data-cookie-banner]");
+      if (current !== banner) {
+        ro?.disconnect();
+        banner = current;
+        if (banner) ro?.observe(banner);
+        measure();
+      }
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
+    window.addEventListener("resize", measure);
+    // The notice slides in via transform (no resize/mutation), so keep
+    // measuring cheaply until it settles.
+    const iv = window.setInterval(measure, 200);
+
+    return () => {
+      mo.disconnect();
+      ro?.disconnect();
+      window.clearInterval(iv);
+      window.removeEventListener("resize", measure);
+    };
+  }, []);
+
   return (
     <div
       data-wa-fab
-      className="group fixed bottom-5 right-5 z-[58] transition-opacity duration-300 sm:bottom-7 sm:right-7"
+      className="group fixed right-5 bottom-5 z-[58] transition-[bottom,opacity] duration-300 sm:right-7 sm:bottom-7"
+      style={lift > 0 ? { bottom: `${lift}px` } : undefined}
     >
       {/* tooltip */}
       <span
         aria-hidden
-        className="pointer-events-none absolute bottom-full right-0 mb-3 whitespace-nowrap rounded-[6px] bg-fg px-3 py-1.5 text-xs font-semibold text-bg opacity-0 shadow-lg transition-all duration-300 group-hover:opacity-100 group-focus-within:opacity-100"
+        className="pointer-events-none absolute right-0 bottom-full mb-3 whitespace-nowrap rounded-[6px] bg-fg px-3 py-1.5 text-xs font-semibold text-bg opacity-0 shadow-lg transition-all duration-300 group-hover:opacity-100 group-focus-within:opacity-100"
       >
         Chat with Us
       </span>

@@ -231,32 +231,30 @@ export function Header() {
             <button
               type="button"
               className={cn(
-                "flex h-11 w-11 items-center justify-center rounded-full border transition-all duration-300 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red lg:hidden",
-                transparent
-                  ? "border-brand-red/50 bg-brand-red/15 text-white hover:border-brand-red"
-                  : "border-brand-red/40 bg-brand-red/10 text-fg hover:border-brand-red hover:text-brand-red",
+                "flex h-11 w-11 items-center justify-center rounded-full border transition-all duration-300 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-brand-red lg:hidden",
+                "border-brand-red bg-brand-red text-white hover:bg-brand-dark hover:shadow-[0_8px_20px_rgba(227,38,54,0.35)]",
               )}
               onClick={() => setMobileOpen((v) => !v)}
               aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={mobileOpen}
             >
-              <span aria-hidden className="relative flex h-[14px] w-[18px] flex-col justify-between">
+              <span aria-hidden className="relative flex h-4 w-[18px] flex-col items-center justify-center gap-[5px]">
                 <span
                   className={cn(
-                    "h-[2px] w-full rounded-full bg-current transition-transform duration-300",
-                    mobileOpen && "translate-y-[6px] rotate-45",
+                    "h-[2px] w-[18px] rounded-full bg-current transition-transform duration-300",
+                    mobileOpen && "translate-y-[7px] rotate-45",
                   )}
                 />
                 <span
                   className={cn(
-                    "h-[2px] w-full rounded-full bg-current transition-all duration-300",
+                    "h-[2px] w-[18px] rounded-full bg-current transition-all duration-300",
                     mobileOpen && "scale-x-0 opacity-0",
                   )}
                 />
                 <span
                   className={cn(
-                    "h-[2px] w-full rounded-full bg-current transition-transform duration-300",
-                    mobileOpen && "-translate-y-[6px] -rotate-45",
+                    "h-[2px] w-[18px] rounded-full bg-current transition-transform duration-300",
+                    mobileOpen && "-translate-y-[7px] -rotate-45",
                   )}
                 />
               </span>
@@ -284,12 +282,12 @@ export function Header() {
                     type="button"
                     onClick={() => setMobileOpen(false)}
                     aria-label="Close navigation menu"
-                    className="flex h-11 w-11 items-center justify-center rounded-full border border-brand-red/45 bg-brand-red/15 text-white transition-all duration-300 hover:scale-105 hover:border-brand-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-brand-red bg-brand-red text-white transition-all duration-300 hover:scale-105 hover:bg-brand-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-brand-red"
                   >
-                    <span aria-hidden className="relative flex h-[14px] w-[18px] flex-col justify-between">
-                      <span className="h-[2px] w-full translate-y-[6px] rotate-45 rounded-full bg-current transition-transform duration-300" />
-                      <span className="h-[2px] w-full scale-x-0 rounded-full bg-current opacity-0 transition-all duration-300" />
-                      <span className="h-[2px] w-full -translate-y-[6px] -rotate-45 rounded-full bg-current transition-transform duration-300" />
+                    <span aria-hidden className="relative flex h-4 w-[18px] flex-col items-center justify-center gap-[5px]">
+                      <span className="h-[2px] w-[18px] translate-y-[7px] rotate-45 rounded-full bg-current transition-transform duration-300" />
+                      <span className="h-[2px] w-[18px] scale-x-0 rounded-full bg-current opacity-0 transition-all duration-300" />
+                      <span className="h-[2px] w-[18px] -translate-y-[7px] -rotate-45 rounded-full bg-current transition-transform duration-300" />
                     </span>
                   </button>
                 </div>

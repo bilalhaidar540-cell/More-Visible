@@ -5,10 +5,10 @@
  *  More Visible — custom cursor effect
  *
  *  The normal, simple arrow cursor stays exactly as it is. One
- *  small, elegant circular dot sits directly beneath it and
- *  follows it smoothly at all times (rAF-coalesced, no delay).
- *  The dot uses the site's yellow/black/white accent treatment
- *  and stays minimal and professional.
+ *  small, elegant circular dot sits directly underneath the
+ *  arrow's tip (head point) and follows it precisely and
+ *  smoothly at all times (rAF-coalesced, no delay). The dot uses
+ *  the site's red accent colour and stays minimal and professional.
  *
  *  Preserved exactly from the previous cursor system:
  *  · the click ripple (spawnRipple + .mv-ripple) is unchanged
@@ -72,11 +72,11 @@ export function CustomCursor() {
     let visible = false;
     let magnetEl: HTMLElement | null = null;
 
-    // The dot sits directly beneath the arrow glyph (which extends
-    // down-right from the pointer hotspot) and tracks the pointer
-    // 1:1 — smooth via rAF, without any noticeable delay.
-    const DOT_DX = 5;
-    const DOT_DY = 24;
+    // The dot sits directly underneath the arrow's tip (the pointer
+    // hotspot) — not under the glyph centre — and tracks the pointer
+    // 1:1: smooth via rAF, precisely, without any noticeable delay.
+    const DOT_DX = 0;
+    const DOT_DY = 22;
 
     const loop = () => {
       dot.style.transform = `translate3d(${mx + DOT_DX}px, ${my + DOT_DY}px, 0) translate(-50%, -50%)`;

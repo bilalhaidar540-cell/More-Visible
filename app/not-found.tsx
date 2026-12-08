@@ -33,14 +33,14 @@ export default function NotFound() {
         <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
           <Link
             href="/"
-            className="group inline-flex items-center gap-2.5 rounded-[6px] bg-brand-red px-8 py-4 text-[15px] font-bold text-white transition-transform duration-300 hover:-translate-y-1"
+            className="mv-fill mv-fill-deep group inline-flex items-center gap-2.5 rounded-[6px] bg-brand-red px-8 py-4 text-[15px] font-bold text-white transition-transform duration-300 hover:-translate-y-1"
           >
             <Home className="h-4.5 w-4.5" />
             Back to Home
           </Link>
           <Link
             href="/services"
-            className="group inline-flex items-center gap-2.5 rounded-[6px] border-2 border-line px-8 py-4 text-[15px] font-bold text-fg transition-all duration-300 hover:border-brand-red hover:text-brand-red"
+            className="mv-fill group inline-flex items-center gap-2.5 rounded-[6px] border-2 border-line px-8 py-4 text-[15px] font-bold text-fg transition-all duration-300 hover:border-brand-red hover:text-brand-red"
           >
             <Search className="h-4.5 w-4.5" />
             Explore Services

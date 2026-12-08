@@ -114,7 +114,7 @@ export function AboutIntro() {
               <div className="mt-9 flex flex-wrap items-center gap-4">
                 <Link
                   href="/about"
-                  className="group inline-flex items-center gap-2.5 rounded-[6px] bg-fg px-7 py-3.5 text-sm font-bold text-bg transition-all duration-300 hover:-translate-y-1 hover:bg-brand-red hover:text-white"
+                  className="mv-fill group inline-flex items-center gap-2.5 rounded-[6px] bg-fg px-7 py-3.5 text-sm font-bold text-bg transition-all duration-300 hover:-translate-y-1 hover:bg-brand-red hover:text-white"
                 >
                   More About Us
                   <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />

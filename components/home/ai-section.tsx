@@ -1,31 +1,32 @@
 "use client";
 
 /**
- * AI solutions section — "Make AI useful for your business" grid.
+ * AI solutions section — premium dark service cards with the
+ * shared card design and animation style.
  */
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { StaggerGroup, StaggerItem } from "@/components/animations/reveal";
+import { ServiceCard } from "@/components/ui/service-card";
 import { aiCapabilities } from "@/data/ai-solutions";
 
-export function AiSection() {
+const aiHighlights: Record<string, string> = {
+  "AI-Powered Marketing": "AI-Powered",
+  "Generative Engine Optimization": "Generative Engine",
+  "Intelligent Automation": "Automation",
+  "Conversational AI": "AI",
+  "Campaign Intelligence": "Intelligence",
+  "AI-Ready Websites": "AI-Ready",
+  "Content Operations at Scale": "Content Operations",
+  "Analytics & Insight Copilots": "Copilots",
+};
 
+export function AiSection() {
   return (
-    <section className="relative overflow-hidden bg-surface py-24 lg:py-32">
+    <section className="dark relative overflow-hidden bg-[#0a0a0b] py-24 lg:py-32">
       {/* decorative */}
       <div aria-hidden className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[820px] -translate-x-1/2 rounded-[6px] bg-brand-red/8 blur-[150px]" />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-[0.05]"
-        style={{
-          backgroundImage:
-            "radial-gradient(rgba(227, 38, 54,0.9) 1px, transparent 1px)",
-          backgroundSize: "34px 34px",
-          maskImage: "radial-gradient(ellipse 70% 60% at 50% 40%, black 20%, transparent 70%)",
-        }}
-      />
 
       <div className="container-x relative">
         <div className="flex flex-wrap items-end justify-between gap-8">
@@ -34,6 +35,7 @@ export function AiSection() {
             title="Make *AI Useful* for Your Business"
             description="AI works best when it solves a clear business problem. We apply it across marketing, search, automation and customer journeys — improving efficiency and supporting better decisions, with people in control."
             className="max-w-3xl"
+            theme="dark"
           />
           <motion.div
             initial={{ opacity: 0, y: 18 }}
@@ -43,7 +45,7 @@ export function AiSection() {
           >
             <Link
               href="/ai-solutions"
-              className="group inline-flex items-center gap-2.5 rounded-[6px] bg-brand-red px-7 py-3.5 text-sm font-bold text-white transition-transform duration-300 hover:-translate-y-1"
+              className="mv-fill mv-fill-deep group inline-flex items-center gap-2.5 rounded-[6px] bg-brand-red px-7 py-3.5 text-sm font-bold text-white transition-transform duration-300 hover:-translate-y-1"
             >
               Explore Our AI Hub
               <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
@@ -51,41 +53,23 @@ export function AiSection() {
           </motion.div>
         </div>
 
-        <StaggerGroup className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {aiCapabilities.map((cap) => (
-            <StaggerItem key={cap.num}>
-              <Link
-                href={cap.href}
-                className="group flex h-full flex-col rounded-[6px] border border-line bg-fg/[0.04] p-6 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-2 hover:border-brand-red/45 hover:bg-fg/[0.08]"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="font-display text-sm font-bold tabular-nums text-brand-red">
-                    {cap.num}
-                  </span>
-                  <span className="flex h-9 w-9 items-center justify-center rounded-[6px] bg-brand-red/10 text-brand-red transition-colors duration-500 group-hover:bg-brand-red group-hover:text-white">
-                    <Sparkles className="h-4 w-4" />
-                  </span>
-                </div>
-                <h3 className="mt-5 font-display text-lg font-bold leading-snug tracking-tight text-fg">
-                  {cap.title}
-                </h3>
-                <p className="mt-2.5 flex-1 text-sm leading-relaxed text-muted">{cap.description}</p>
-                <div className="mt-5 flex flex-wrap gap-1.5">
-                  {cap.useCases.map((uc) => (
-                    <span
-                      key={uc}
-                      className="rounded-full bg-fg/10 px-2.5 py-1 text-[10px] font-medium text-muted"
-                    >
-                      {uc}
-                    </span>
-                  ))}
-                </div>
-              </Link>
-            </StaggerItem>
+        <div className="mt-14 grid gap-6 lg:grid-cols-2">
+          {aiCapabilities.map((cap, i) => (
+            <ServiceCard
+              key={cap.num}
+              index={i}
+              layout="grid"
+              category={`Applied AI · ${cap.num}`}
+              title={cap.title}
+              highlight={aiHighlights[cap.title]}
+              description={cap.description}
+              features={cap.useCases}
+              href={cap.href}
+            />
           ))}
-        </StaggerGroup>
+        </div>
 
-        <p className="mt-10 text-center text-xs uppercase tracking-[0.22em] text-muted">
+        <p className="mt-10 text-center text-xs uppercase tracking-[0.22em] text-white/45">
           8 practical places AI helps — with humans in control
         </p>
       </div>

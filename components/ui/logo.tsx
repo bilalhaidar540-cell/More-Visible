@@ -20,7 +20,7 @@ export function LogoMark({ className = "h-10 w-10" }: LogoMarkProps) {
       width={1024}
       height={1024}
       draggable={false}
-      className={`object-contain ${className}`}
+      className={`rounded-[4px] object-contain ${className}`}
     />
   );
 }

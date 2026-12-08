@@ -81,12 +81,13 @@ export default function ServicesPage() {
       </section>
 
       {/* All services grid */}
-      <section className="bg-surface py-20 lg:py-28">
+      <section className="dark bg-[#0a0a0b] py-20 lg:py-28">
         <div className="container-x">
           <SectionHeading
             eyebrow="All Services"
             title="Ten Ways We Make You *More Visible*"
             className="max-w-2xl"
+            theme="dark"
           />
           <div className="mt-14">
             <AllServicesGrid />

@@ -1,18 +1,28 @@
 "use client";
 
 /**
- * Industries section — numbered rows with hover image reveal.
+ * Industries section — premium dark service cards (shared card
+ * design and animation style).
  */
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { ServiceCard } from "@/components/ui/service-card";
 import { industries } from "@/data/industries";
 
-export function IndustriesSection() {
+const industryHighlights: Record<string, string> = {
+  healthcare: "Healthcare",
+  "ecommerce-retail": "Ecommerce",
+  "real-estate": "Real Estate",
+  logistics: "Logistics",
+  hospitality: "Hospitality",
+  education: "Education",
+  "technology-saas": "Technology",
+};
 
+export function IndustriesSection() {
   return (
-    <section className="relative overflow-hidden bg-surface py-24 lg:py-32">
+    <section className="dark relative overflow-hidden bg-[#0a0a0b] py-24 lg:py-32">
       <div className="container-x">
         <div className="flex flex-wrap items-end justify-between gap-8">
           <SectionHeading
@@ -20,45 +30,30 @@ export function IndustriesSection() {
             title="Digital Marketing Built Around *Your Business*"
             description="Sector experience means faster strategy, sharper messaging and fewer lessons learned on your budget."
             className="max-w-2xl"
+            theme="dark"
           />
           <Link
             href="/industries"
-            className="group inline-flex items-center gap-2.5 rounded-[6px] border-2 border-fg px-7 py-3.5 text-sm font-bold text-fg transition-colors duration-300 hover:bg-fg hover:text-bg"
+            className="mv-fill group inline-flex items-center gap-2.5 rounded-[6px] border-2 border-white/85 px-7 py-3.5 text-sm font-bold text-white transition-colors duration-300 hover:border-brand-red hover:bg-brand-red hover:text-white"
           >
             All Industries
             <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
           </Link>
         </div>
 
-        <div className="mt-14 flex flex-col">
-          {industries.slice(0, 5).map((industry, i) => (
-            <motion.div
+        <div className="mt-14 grid gap-6 lg:grid-cols-2">
+          {industries.slice(0, 6).map((industry, i) => (
+            <ServiceCard
               key={industry.slug}
-              initial={{ opacity: 0, y: 26 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.6, delay: i * 0.07, ease: [0.16, 1, 0.3, 1] }}
-            >
-              <Link
-                href={`/industries/${industry.slug}`}
-                className="group relative flex items-center gap-6 border-t border-line py-7 last:border-b sm:gap-10"
-              >
-                <span className="font-display text-sm font-bold tabular-nums text-fg/30 transition-colors duration-300 group-hover:text-brand-red-dark">
-                  {industry.num}
-                </span>
-                <div className="flex-1">
-                  <h3 className="font-display text-2xl font-bold tracking-tight text-fg transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-3 sm:text-3xl lg:text-4xl">
-                    {industry.title}
-                  </h3>
-                  <p className="mt-2 max-w-2xl text-sm leading-relaxed text-fg/55 opacity-0 transition-all duration-500 group-hover:opacity-100 sm:text-base">
-                    {industry.tagline}
-                  </p>
-                </div>
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-line text-fg transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:border-brand-red group-hover:bg-brand-red group-hover:rotate-45">
-                  <ArrowUpRight className="h-4.5 w-4.5" />
-                </span>
-              </Link>
-            </motion.div>
+              index={i}
+              layout="grid"
+              category={`Industry · ${industry.num}`}
+              title={industry.title}
+              highlight={industryHighlights[industry.slug]}
+              description={industry.tagline}
+              features={industry.solutions.slice(0, 6).map((s) => s.title)}
+              href={`/industries/${industry.slug}`}
+            />
           ))}
         </div>
       </div>

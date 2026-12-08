@@ -125,7 +125,7 @@ export default async function CaseStudyDetailPage({
             </div>
             <Link
               href="/contact"
-              className="group mt-8 inline-flex items-center gap-2.5 rounded-[6px] bg-fg px-7 py-3.5 text-sm font-bold text-bg transition-all duration-300 hover:-translate-y-1 hover:bg-brand-red hover:text-white"
+              className="mv-fill group mt-8 inline-flex items-center gap-2.5 rounded-[6px] bg-fg px-7 py-3.5 text-sm font-bold text-bg transition-all duration-300 hover:-translate-y-1 hover:bg-brand-red hover:text-white"
             >
               Start Your Story
               <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />

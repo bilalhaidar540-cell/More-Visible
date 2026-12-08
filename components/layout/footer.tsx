@@ -82,7 +82,7 @@ export function Footer() {
           </p>
           <Link
             href={ctaNav.href}
-            data-magnetic className="group/cta mt-8 inline-flex items-center gap-2.5 rounded-[6px] bg-brand-red px-8 py-4 text-base font-bold text-white transition-transform duration-300 hover:-translate-y-1"
+            data-magnetic className="mv-fill mv-fill-deep group/cta mt-8 inline-flex items-center gap-2.5 rounded-[6px] bg-brand-red px-8 py-4 text-base font-bold text-white transition-transform duration-300 hover:-translate-y-1"
           >
             {ctaNav.label}
             <ArrowUpRight className="h-5 w-5 transition-transform duration-300 group-hover/cta:translate-x-1 group-hover/cta:-translate-y-1" />

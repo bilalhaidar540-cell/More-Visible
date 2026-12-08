@@ -201,7 +201,7 @@ export function CaseStudiesSlider() {
       <div className="container-x mt-12 text-center">
         <Link
           href="/case-studies"
-          className="group inline-flex items-center gap-2.5 rounded-[6px] border-2 border-line px-8 py-4 text-sm font-bold text-fg transition-all duration-300 hover:border-brand-red hover:text-brand-red"
+          className="mv-fill group inline-flex items-center gap-2.5 rounded-[6px] border-2 border-line px-8 py-4 text-sm font-bold text-fg transition-all duration-300 hover:border-brand-red hover:text-brand-red"
         >
           View All Case Studies
           <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />

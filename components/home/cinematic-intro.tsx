@@ -130,7 +130,7 @@ export function CinematicIntro() {
             {/* two clipped halves of the exact approved artwork */}
             <div
               className="cl-piece-a absolute inset-0 drop-shadow-[0_18px_60px_rgba(227,38,54,0.4)]"
-              style={{ clipPath: "inset(0 50% 0 0)" }}
+              style={{ clipPath: "inset(0 50% 0 0 round 14px 0 0 14px)" }}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -142,7 +142,7 @@ export function CinematicIntro() {
             </div>
             <div
               className="cl-piece-b absolute inset-0 drop-shadow-[0_18px_60px_rgba(227,38,54,0.4)]"
-              style={{ clipPath: "inset(0 0 0 50%)" }}
+              style={{ clipPath: "inset(0 0 0 50% round 0 14px 14px 0)" }}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img

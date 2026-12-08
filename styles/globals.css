@@ -282,6 +282,28 @@ html.js [data-intro-track]:not([data-cinematic-ready]) .tl-letter {
   }
 }
 
+/* Brand name + tagline — subtle staggered fade-up below the logo */
+.mv-pre-name {
+  margin-top: clamp(18px, 3.4vh, 28px);
+  animation: mv-pre-text-in 0.7s ease-out 0.75s both;
+}
+
+.mv-pre-tagline {
+  margin-top: clamp(10px, 1.8vh, 15px);
+  animation: mv-pre-text-in 0.7s ease-out 0.95s both;
+}
+
+@keyframes mv-pre-text-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   [data-preloader] {
     display: none !important;
@@ -448,9 +470,9 @@ html:not(.js) .line-mask > * {
    it (see whatsapp-button.tsx) instead of hiding. */
 
 /* ── Custom cursor (fine pointers only) ───────────────────── */
-/* The native arrow cursor stays exactly as it is — one small
-   gold dot (yellow/black/white theme) sits beneath it. The
-   click ripple below is unchanged. */
+/* The native arrow cursor stays exactly as it is — one small red
+   dot sits directly underneath its tip. The click ripple below is
+   unchanged. */
 .mv-cursor-dot {
   position: fixed;
   top: 0;
@@ -458,14 +480,54 @@ html:not(.js) .line-mask > * {
   z-index: 211;
   width: 8px;
   height: 8px;
-  border: 1.5px solid rgba(17, 17, 17, 0.35);
+  border: 1.5px solid rgba(17, 17, 17, 0.32);
   border-radius: 9999px;
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.25s ease;
   will-change: transform;
-  background: radial-gradient(circle at 32% 30%, #ffe7b3, #f5c065 72%);
-  box-shadow: 0 0 10px rgba(245, 192, 101, 0.45);
+  background: #e32636;
+  box-shadow: 0 0 10px rgba(227, 38, 54, 0.5);
+}
+
+/* ── Premium left-to-right red fill on interactive buttons ──── */
+.mv-fill {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.4s ease,
+    transform 0.3s ease;
+}
+
+.mv-fill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: #e32636;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mv-fill-deep::before {
+  background: #b51224;
+}
+
+.mv-fill:hover::before,
+.mv-fill:focus-visible::before {
+  transform: scaleX(1);
+}
+
+.mv-fill:hover,
+.mv-fill:focus-visible {
+  color: #fff;
+  border-color: #e32636;
+  box-shadow: 0 16px 40px -12px rgba(227, 38, 54, 0.45);
 }
 
 .mv-cursor-dot.mv-punch {

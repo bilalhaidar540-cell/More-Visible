@@ -51,7 +51,7 @@ export function CtaBand({
               <Link
                 href={primaryHref}
                 data-magnetic
-                className="group/cta inline-flex items-center gap-2.5 rounded-[6px] bg-brand-red px-8 py-4 text-[15px] font-bold text-white transition-transform duration-300 hover:-translate-y-1"
+                className="mv-fill mv-fill-deep group/cta inline-flex items-center gap-2.5 rounded-[6px] bg-brand-red px-8 py-4 text-[15px] font-bold text-white transition-transform duration-300 hover:-translate-y-1"
               >
                 {primaryLabel}
                 <ArrowUpRight className="h-5 w-5 transition-transform duration-300 group-hover/cta:translate-x-1 group-hover/cta:-translate-y-1" />
@@ -59,7 +59,7 @@ export function CtaBand({
               <Link
                 href={secondaryHref}
                 data-magnetic
-                className="group/cta2 inline-flex items-center gap-2.5 rounded-[6px] border-2 border-line px-8 py-4 text-[15px] font-bold text-fg transition-all duration-300 hover:border-brand-red hover:text-brand-red"
+                className="mv-fill group/cta2 inline-flex items-center gap-2.5 rounded-[6px] border-2 border-line px-8 py-4 text-[15px] font-bold text-fg transition-all duration-300 hover:border-brand-red hover:text-brand-red"
               >
                 {secondaryLabel}
               </Link>

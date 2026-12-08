@@ -168,7 +168,7 @@ export default function AboutPage() {
             <Reveal delay={0.15}>
               <Link
                 href="/careers"
-                className="group mt-8 inline-flex items-center gap-2.5 rounded-[6px] bg-brand-red px-7 py-3.5 text-sm font-bold text-white transition-transform duration-300 hover:-translate-y-1"
+                className="mv-fill mv-fill-deep group mt-8 inline-flex items-center gap-2.5 rounded-[6px] bg-brand-red px-7 py-3.5 text-sm font-bold text-white transition-transform duration-300 hover:-translate-y-1"
               >
                 Join Our Team
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />

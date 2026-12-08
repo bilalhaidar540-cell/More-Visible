@@ -26,6 +26,7 @@ import { Counter } from "@/components/animations/counter";
 import { Accordion } from "@/components/ui/accordion";
 import { CtaBand } from "@/components/layout/cta-band";
 import { Button, ArrowIcon } from "@/components/ui/button";
+import { ServiceCard, serviceTitleHighlights } from "@/components/ui/service-card";
 import { getServiceBySlug, services, type Service } from "@/data/services";
 
 const iconMap: Record<string, React.ElementType> = {
@@ -265,40 +266,19 @@ export function ServiceSections({ slug }: { slug: string }) {
 /** For the services overview page */
 export function AllServicesGrid() {
   return (
-    <StaggerGroup className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {services.map((service) => {
-        const Icon = iconMap[service.slug] ?? Sparkles;
-        return (
-          <StaggerItem key={service.slug}>
-            <Link
-              href={service.path}
-              className="group flex h-full flex-col rounded-[6px] border border-line bg-card p-7 transition-all duration-500 hover:-translate-y-2 hover:border-transparent hover:bg-brand-ink hover:shadow-[0_30px_70px_rgba(23,23,23,0.16)]"
-            >
-              <div className="flex items-start justify-between">
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-red text-white transition-transform duration-500 group-hover:rotate-6">
-                  <Icon className="h-5.5 w-5.5" />
-                </span>
-                <span className="font-display text-sm font-bold tabular-nums text-fg/25 transition-colors group-hover:text-brand-red">
-                  {service.num}
-                </span>
-              </div>
-              <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-red-dark">
-                {service.category}
-              </p>
-              <h3 className="mt-2 font-display text-xl font-bold tracking-tight text-fg transition-colors group-hover:text-white">
-                {service.shortTitle}
-              </h3>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-fg/60 transition-colors group-hover:text-white/65">
-                {service.tagline}
-              </p>
-              <div className="mt-6 flex items-center gap-2 text-sm font-semibold text-fg transition-colors group-hover:text-brand-red">
-                Know More
-                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
-              </div>
-            </Link>
-          </StaggerItem>
-        );
-      })}
-    </StaggerGroup>
+    <div className="flex flex-col gap-6">
+      {services.map((service, i) => (
+        <ServiceCard
+          key={service.slug}
+          index={i}
+          category={service.category}
+          title={service.title}
+          highlight={serviceTitleHighlights[service.slug]}
+          description={service.metaDescription}
+          features={service.deliverables}
+          href={service.path}
+        />
+      ))}
+    </div>
   );
 }

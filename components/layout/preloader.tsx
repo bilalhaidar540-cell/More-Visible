@@ -176,14 +176,14 @@ export function IntroProvider({ children }: { children: ReactNode }) {
           <motion.div
             key="preloader"
             data-preloader
-            className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-black"
+            className="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-0 overflow-hidden bg-black"
             initial={{ opacity: 1 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: EXIT_MS / 1000, ease: "easeInOut" }}
             aria-hidden
           >
-            {/* the exact approved MV logo — the only element on stage */}
+            {/* the exact approved MV logo — animation unchanged */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/logos/mv-monogram.png"
@@ -191,8 +191,15 @@ export function IntroProvider({ children }: { children: ReactNode }) {
               width={140}
               height={140}
               draggable={false}
-              className="mv-pre-logo h-[clamp(88px,15vw,140px)] w-auto object-contain"
+              className="mv-pre-logo h-[clamp(88px,15vw,140px)] w-auto rounded-[14px] object-contain"
             />
+            {/* brand name + tagline — centred below the logo */}
+            <p className="mv-pre-name font-display text-[clamp(15px,2.4vw,19px)] font-semibold leading-none tracking-[0.08em] text-white">
+              More Visible
+            </p>
+            <p className="mv-pre-tagline font-display text-[clamp(16px,2.6vw,21px)] font-medium uppercase leading-none tracking-[0.26em] text-white/85">
+              Boost Your Online Presence
+            </p>
           </motion.div>
         )}
       </AnimatePresence>

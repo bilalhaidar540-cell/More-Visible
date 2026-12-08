@@ -150,7 +150,7 @@ export function Hero() {
               <Link
                 href="/services"
                 data-magnetic
-                className="group/cta2 inline-flex items-center gap-2.5 rounded-[6px] border-2 border-white/20 px-8 py-4 text-[15px] font-bold text-white transition-all duration-300 hover:border-brand-red hover:text-brand-red-accent"
+                className="mv-fill group/cta2 inline-flex items-center gap-2.5 rounded-[6px] border-2 border-white/20 px-8 py-4 text-[15px] font-bold text-white transition-all duration-300 hover:border-brand-red hover:text-brand-red-accent"
               >
                 Explore Our Services
                 <ArrowRight className="h-4.5 w-4.5 transition-transform duration-300 group-hover/cta2:translate-x-1.5" />

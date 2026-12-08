@@ -123,9 +123,14 @@ export function Header() {
                           )}
                         />
                       )}
-                      {active && (
-                        <span className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-brand-red" />
-                      )}
+                      {/* active-page indicator — small red dot to the RIGHT of the item */}
+                      <span
+                        aria-hidden
+                        className={cn(
+                          "absolute right-1 top-1/2 h-1.5 w-1.5 rounded-full bg-brand-red transition-[opacity,translate] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
+                          active ? "translate-x-0 -translate-y-1/2 opacity-100" : "-translate-x-1 -translate-y-1/2 opacity-0",
+                        )}
+                      />
                     </Link>
                   </motion.div>
 
@@ -145,8 +150,14 @@ export function Header() {
                               <Link
                                 key={child.href}
                                 href={child.href}
-                                className="group/child flex items-start gap-3 rounded-[6px] p-3.5 transition-colors duration-300 hover:bg-surface"
+                                className="group/child relative flex items-start gap-3 rounded-[6px] p-3.5 transition-colors duration-300 hover:bg-surface"
                               >
+                                {pathname === child.href && (
+                                  <span
+                                    aria-hidden
+                                    className="absolute right-3 top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-brand-red"
+                                  />
+                                )}
                                 <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-red/15 font-display text-[11px] font-bold text-brand-red-dark transition-colors duration-300 group-hover/child:bg-brand-red group-hover/child:text-white">
                                   {String(ci + 1).padStart(2, "0")}
                                 </span>
@@ -184,17 +195,10 @@ export function Header() {
               <Link
                 href={ctaNav.href}
                 className={cn(
-                  "group/cta relative inline-flex items-center gap-2 overflow-hidden whitespace-nowrap rounded-[6px] px-6 py-3 text-[13px] font-bold tracking-tight transition-colors duration-300",
+                  "group/cta mv-fill mv-fill-deep relative inline-flex items-center gap-2 whitespace-nowrap rounded-[6px] px-6 py-3 text-[13px] font-bold tracking-tight",
                   "bg-brand-red text-white",
                 )}
               >
-                <span
-                  aria-hidden
-                  className={cn(
-                    "absolute inset-0 translate-y-full rounded-[6px] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/cta:translate-y-0",
-                    "bg-brand-red-dark",
-                  )}
-                />
                 <span className="relative z-10">{ctaNav.label}</span>
                 <ArrowUpRight className="relative z-10 h-4 w-4 transition-transform duration-300 group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5" />
               </Link>
@@ -272,6 +276,9 @@ export function Header() {
                 {mainNav.map((item, idx) => {
                   const hasChildren = Boolean(item.children?.length);
                   const expanded = mobileSection === item.label;
+                  const active =
+                    pathname === item.href ||
+                    (item.href !== "/" && pathname.startsWith(item.href));
                   return (
                     <motion.div
                       key={item.label}
@@ -283,9 +290,17 @@ export function Header() {
                       <div className="flex items-center justify-between">
                         <Link
                           href={item.href}
-                          className="flex-1 py-4 font-display text-2xl font-bold tracking-tight text-white"
+                          className="flex flex-1 items-center gap-2.5 py-4 font-display text-2xl font-bold tracking-tight text-white"
                         >
                           {item.label}
+                          {/* active-page indicator — to the RIGHT of the item name */}
+                          <span
+                            aria-hidden
+                            className={cn(
+                              "h-2 w-2 rounded-full bg-brand-red transition-[opacity,translate] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
+                              active ? "translate-x-0 opacity-100" : "-translate-x-1 opacity-0",
+                            )}
+                          />
                         </Link>
                         {hasChildren && (
                           <button
@@ -335,7 +350,7 @@ export function Header() {
                 >
                   <Link
                     href={ctaNav.href}
-                    className="flex items-center justify-center gap-2 rounded-[6px] bg-brand-red px-7 py-4 text-base font-bold text-white"
+                    className="mv-fill mv-fill-deep flex items-center justify-center gap-2 rounded-[6px] bg-brand-red px-7 py-4 text-base font-bold text-white"
                   >
                     {ctaNav.label}
                     <ArrowUpRight className="h-4 w-4" />

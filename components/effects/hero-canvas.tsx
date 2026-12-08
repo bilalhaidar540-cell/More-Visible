@@ -14,8 +14,10 @@
  *    the viewer with parallax speed differences while the scene
  *    resolves into a wide dark starfield.
  *
- *  • "nebula" — the drifting smoke/starfield ambience behind
- *    the homepage hero content.
+ *  • "nebula" — the clean dark-charcoal ambience behind the
+ *    homepage hero content: gradient depth, subtle grey ambient
+ *    lighting, soft neutral smoke and minimal curved edge lines.
+ *    No stars, particles or space effects.
  *
  *  • Paints its first frame immediately; DPR-aware; pauses when
  *    off-screen or the tab is hidden; prefers-reduced-motion →
@@ -63,17 +65,13 @@ const smoothstep = (a: number, b: number, x: number) => {
 };
 
 interface Smoke {
-  x: number; y: number; r: number; a: number; tint: number; phase: number;
+  x: number; y: number; r: number; a: number; phase: number;
 }
-interface Star {
-  x: number; y: number; r: number; a: number; phase: number; speed: number; red: boolean; gold?: boolean;
-}
-interface Flare { x: number; y: number; born: number; life: number; size: number }
 interface RingLayer { z: number; spin: number; blobs: number; r0: number; seed: number }
-interface DeepStar { x: number; y: number; z: number; a: number; gold?: boolean }
+interface DeepStar { x: number; y: number; z: number; a: number }
 interface Galaxy { x: number; y: number; size: number; rot: number; a: number; depth: number; phase: number }
 interface Wisp { x: number; y: number; r: number; a: number; kind: 0 | 1 | 2; depth: number; phase: number }
-interface LightPool { x: number; y: number; r: number; a: number; gold: boolean; depth: number; phase: number }
+interface LightPool { x: number; y: number; r: number; a: number; red: boolean; depth: number; phase: number }
 
 export interface HeroCanvasProps {
   className?: string;
@@ -101,9 +99,6 @@ export function HeroCanvas({ className = "", mode = "nebula", progressRef }: Her
     let bg: HTMLCanvasElement | null = null;
 
     let smoke: Smoke[] = [];
-    let stars: Star[] = [];
-    let flares: Flare[] = [];
-    let nextFlare = 2.2;
 
     // space-mode scene
     let layers: RingLayer[] = [];
@@ -128,7 +123,6 @@ export function HeroCanvas({ className = "", mode = "nebula", progressRef }: Her
     const spriteSilver = makeSprite("rgba(196,200,214,0.55)", "rgba(196,200,214,0)");
     const spriteRed = makeSprite("rgba(227,38,54,0.5)", "rgba(227,38,54,0)");
     const spriteCloud = makeSprite("rgba(178,182,196,0.62)", "rgba(178,182,196,0)");
-    const spriteGold = makeSprite("rgba(245,192,101,0.62)", "rgba(245,192,101,0)");
     const spriteCool = makeSprite("rgba(110,132,182,0.42)", "rgba(110,132,182,0)");
 
     /* distant galaxy sprite — soft core + tilted lenticular arms */
@@ -186,9 +180,10 @@ export function HeroCanvas({ className = "", mode = "nebula", progressRef }: Her
           g.addColorStop(0.5, "#050507");
           g.addColorStop(1, "#000000");
         } else {
-          g.addColorStop(0, "#101016");
-          g.addColorStop(0.55, "#0a0a0e");
-          g.addColorStop(1, "#060608");
+          // clean black -> deep charcoal, natural depth
+          g.addColorStop(0, "#17181d");
+          g.addColorStop(0.55, "#0c0c10");
+          g.addColorStop(1, "#070709");
         }
         bc.fillStyle = g;
         bc.fillRect(0, 0, bg.width, bg.height);
@@ -216,7 +211,6 @@ export function HeroCanvas({ className = "", mode = "nebula", progressRef }: Her
             y: (rand() * 2 - 1) * 1100,
             z: 0.08 + rand() * 2.1,
             a: 0.25 + rand() * 0.7,
-            gold: rand() < 0.14,
           });
         }
         // deep-space atmosphere: distant galaxies, nebula wisps, cosmic lighting
@@ -226,59 +220,37 @@ export function HeroCanvas({ className = "", mode = "nebula", progressRef }: Her
           { x: w * 0.72, y: h * 0.82, size: (w < 700 ? 100 : 170) * 1.6, rot: -1.1, a: 0.08, depth: 0.8, phase: 4.2 },
         ];
         wisps = [
-          { x: w * 0.18, y: h * 0.68, r: (w < 700 ? 420 : 640), a: 0.085, kind: 1, depth: 0.4, phase: 0.4 },
+          { x: w * 0.18, y: h * 0.68, r: (w < 700 ? 420 : 640), a: 0.085, kind: 2, depth: 0.4, phase: 0.4 },
           { x: w * 0.84, y: h * 0.6, r: (w < 700 ? 380 : 560), a: 0.055, kind: 0, depth: 0.6, phase: 2.6 },
           { x: w * 0.5, y: h * 0.12, r: (w < 700 ? 460 : 700), a: 0.05, kind: 2, depth: 0.3, phase: 5.0 },
-          { x: w * 0.28, y: h * 0.28, r: (w < 700 ? 340 : 520), a: 0.075, kind: 1, depth: 0.75, phase: 1.4 },
+          { x: w * 0.28, y: h * 0.28, r: (w < 700 ? 340 : 520), a: 0.075, kind: 2, depth: 0.75, phase: 1.4 },
         ];
         pools = [
-          { x: w * 0.16, y: h * 0.78, r: (w < 700 ? 520 : 760), a: 0.13, gold: true, depth: 0.3, phase: 0.9 },
-          { x: w * 0.88, y: h * 0.18, r: (w < 700 ? 480 : 700), a: 0.075, gold: false, depth: 0.5, phase: 3.1 },
+          { x: w * 0.16, y: h * 0.78, r: (w < 700 ? 520 : 760), a: 0.13, red: false, depth: 0.3, phase: 0.9 },
+          { x: w * 0.88, y: h * 0.18, r: (w < 700 ? 480 : 700), a: 0.075, red: true, depth: 0.5, phase: 3.1 },
         ];
-        smoke = []; stars = []; flares = [];
+        smoke = [];
         return;
       }
 
-      // nebula mode scene (hero background)
-      const n = w < 700 ? 22 : 34;
+      // nebula mode scene (hero background): clean charcoal gradient
+      // + subtle grey ambient lighting + soft neutral smoke. No stars,
+      // particles or space effects.
+      const n = w < 700 ? 14 : 22;
       smoke = [];
       for (let i = 0; i < n; i++) {
         smoke.push({
           x: rand() * w,
           y: rand() * h,
-          r: (w < 700 ? 90 : 130) + rand() * (w < 700 ? 150 : 240),
-          a: 0.042 + rand() * 0.062,
-          tint: rand() < 0.2 ? 1 : rand() < 0.32 ? 2 : 0,
+          r: (w < 700 ? 110 : 160) + rand() * (w < 700 ? 170 : 260),
+          a: 0.05 + rand() * 0.055,
           phase: rand() * Math.PI * 2,
         });
       }
-      const ns = w < 700 ? 70 : 130;
-      stars = [];
-      for (let i = 0; i < ns; i++) {
-        stars.push({
-          x: rand() * w,
-          y: rand() * h,
-          r: 0.4 + rand() * 1.4,
-          a: 0.25 + rand() * 0.65,
-          phase: rand() * Math.PI * 2,
-          speed: 0.4 + rand() * 1.4,
-          red: rand() < 0.14,
-          gold: rand() < 0.16,
-        });
-      }
-      // deep-space atmosphere behind the hero content
-      galaxies = [
-        { x: w * 0.82, y: h * 0.22, size: (w < 700 ? 140 : 230) * 1.5, rot: 0.6, a: 0.1, depth: 0.5, phase: 1.2 },
-        { x: w * 0.12, y: h * 0.72, size: (w < 700 ? 110 : 180) * 1.5, rot: -0.8, a: 0.08, depth: 0.8, phase: 3.6 },
-      ];
-      wisps = [
-        { x: w * 0.2, y: h * 0.3, r: (w < 700 ? 400 : 600), a: 0.08, kind: 1, depth: 0.35, phase: 0.6 },
-        { x: w * 0.86, y: h * 0.72, r: (w < 700 ? 380 : 560), a: 0.05, kind: 2, depth: 0.6, phase: 2.9 },
-        { x: w * 0.55, y: h * 0.1, r: (w < 700 ? 420 : 620), a: 0.05, kind: 0, depth: 0.25, phase: 5.2 },
-      ];
+      // subtle grey ambient lighting (breathing light pools)
       pools = [
-        { x: w * 0.12, y: h * 0.2, r: (w < 700 ? 480 : 700), a: 0.12, gold: true, depth: 0.3, phase: 1.7 },
-        { x: w * 0.9, y: h * 0.85, r: (w < 700 ? 500 : 740), a: 0.075, gold: false, depth: 0.55, phase: 4.4 },
+        { x: w * 0.2, y: h * 0.24, r: (w < 700 ? 520 : 780), a: 0.08, red: false, depth: 0.3, phase: 1.7 },
+        { x: w * 0.82, y: h * 0.78, r: (w < 700 ? 500 : 760), a: 0.065, red: false, depth: 0.55, phase: 4.4 },
       ];
       layers = []; deepStars = [];
     };
@@ -292,14 +264,14 @@ export function HeroCanvas({ className = "", mode = "nebula", progressRef }: Her
         const px = gl.x + Math.sin(t * 0.07 + gl.phase) * 16 - par * gl.depth * 22;
         const py = gl.y + Math.cos(t * 0.06 + gl.phase) * 12 + par * gl.depth * 14;
         ctx.globalAlpha = gl.a * (0.85 + 0.15 * Math.sin(t * 0.18 + gl.phase));
-        const spr = gl.gold ? spriteGold : spriteRed;
+        const spr = gl.red ? spriteRed : spriteSilver;
         ctx.drawImage(spr, px - gl.r / 2, py - gl.r / 2, gl.r, gl.r);
       }
       for (const wp of wisps) {
         const px = wp.x + Math.sin(t * 0.05 + wp.phase) * 22 - par * wp.depth * 26;
         const py = wp.y + Math.cos(t * 0.045 + wp.phase) * 16 + par * wp.depth * 18;
         ctx.globalAlpha = wp.a * (0.8 + 0.2 * Math.sin(t * 0.12 + wp.phase));
-        const spr = wp.kind === 1 ? spriteGold : wp.kind === 2 ? spriteCool : spriteSilver;
+        const spr = wp.kind === 2 ? spriteCool : spriteSilver;
         ctx.drawImage(spr, px - wp.r / 2, py - wp.r / 2, wp.r, wp.r);
       }
       for (const gx of galaxies) {
@@ -373,7 +345,7 @@ export function HeroCanvas({ className = "", mode = "nebula", progressRef }: Her
         const near = smoothstep(0.9, 0.12, s.z); // brighter as it approaches
         ctx.globalAlpha = Math.min(1, s.a * tw * (0.35 + near * 0.8));
         const r = 0.5 + near * 1.7;
-        ctx.fillStyle = s.gold ? "rgba(255,214,150,1)" : "rgba(236,238,248,1)";
+        ctx.fillStyle = "rgba(236,238,248,1)";
         ctx.beginPath();
         ctx.arc(sx, sy, r, 0, Math.PI * 2);
         ctx.fill();
@@ -387,11 +359,18 @@ export function HeroCanvas({ className = "", mode = "nebula", progressRef }: Her
       if (!ctx || !bg) return;
       const cx = w * 0.5;
       const cy = h * 0.44;
+      const par = Math.min(1, (window.scrollY || 0) / (window.innerHeight || 1));
 
-      // deep-space atmosphere drifts behind the smoke
-      drawCosmos(Math.min(1, (window.scrollY || 0) / (window.innerHeight || 1)));
-
+      // subtle grey ambient lighting — breathing pools with gentle parallax
       ctx.globalCompositeOperation = "screen";
+      for (const gl of pools) {
+        const px = gl.x + Math.sin(t * 0.07 + gl.phase) * 16 - par * gl.depth * 22;
+        const py = gl.y + Math.cos(t * 0.06 + gl.phase) * 12 + par * gl.depth * 14;
+        ctx.globalAlpha = gl.a * (0.85 + 0.15 * Math.sin(t * 0.18 + gl.phase));
+        ctx.drawImage(gl.red ? spriteRed : spriteSilver, px - gl.r / 2, py - gl.r / 2, gl.r, gl.r);
+      }
+
+      // soft neutral smoke — slow ambient drift (the existing smoke feel)
       for (const p of smoke) {
         const dx = p.x - cx;
         const dy = p.y - cy;
@@ -408,55 +387,29 @@ export function HeroCanvas({ className = "", mode = "nebula", progressRef }: Her
         if (p.x > w + m) p.x = -m;
         if (p.y < -m) p.y = h + m;
         if (p.y > h + m) p.y = -m;
-        const sprite = p.tint === 2 ? spriteGold : p.tint ? spriteRed : spriteSilver;
         ctx.globalAlpha = Math.max(0, p.a * (0.75 + 0.25 * Math.sin(t * 0.22 + p.phase)));
-        ctx.drawImage(sprite, p.x - rr / 2, p.y - rr / 2, rr, rr);
-      }
-
-      for (const s of stars) {
-        const tw = 0.55 + 0.45 * Math.sin(t * s.speed + s.phase);
-        ctx.globalAlpha = s.a * tw;
-        ctx.fillStyle = s.gold ? "rgba(255,214,150,1)" : s.red ? "rgba(255,120,128,1)" : "rgba(232,236,246,1)";
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      if (t > nextFlare) {
-        nextFlare = t + 2.6 + rand() * 3.4;
-        flares.push({
-          x: w * (0.12 + rand() * 0.76),
-          y: h * (0.14 + rand() * 0.62),
-          born: t,
-          life: 1.7 + rand() * 1.1,
-          size: 26 + rand() * 34,
-        });
-      }
-      flares = flares.filter((f) => t - f.born < f.life);
-      for (const f of flares) {
-        const k = (t - f.born) / f.life;
-        const env = Math.sin(Math.PI * k);
-        const r = f.size * (0.35 + env * 0.65);
-        ctx.globalAlpha = env * 0.85;
-        const g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, r * 2.2);
-        g.addColorStop(0, "rgba(255,255,255,0.95)");
-        g.addColorStop(0.25, "rgba(227,38,54,0.28)");
-        g.addColorStop(1, "rgba(227,38,54,0)");
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.arc(f.x, f.y, r * 2.2, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = "rgba(255,255,255,0.8)";
-        ctx.lineWidth = 1.1;
-        ctx.beginPath();
-        ctx.moveTo(f.x - r, f.y);
-        ctx.lineTo(f.x + r, f.y);
-        ctx.moveTo(f.x, f.y - r);
-        ctx.lineTo(f.x, f.y + r);
-        ctx.stroke();
+        ctx.drawImage(spriteSilver, p.x - rr / 2, p.y - rr / 2, rr, rr);
       }
       ctx.globalAlpha = 1;
       ctx.globalCompositeOperation = "source-over";
+
+      // soft dark shadows at the edges (subtle vignette)
+      const vg = ctx.createRadialGradient(cx, cy, Math.min(w, h) * 0.28, cx, cy, Math.max(w, h) * 0.78);
+      vg.addColorStop(0, "rgba(0,0,0,0)");
+      vg.addColorStop(1, "rgba(0,0,0,0.38)");
+      ctx.fillStyle = vg;
+      ctx.fillRect(0, 0, w, h);
+
+      // elegant minimal curved shapes around the outer edges
+      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = "rgba(255,255,255,0.05)";
+      ctx.beginPath();
+      ctx.ellipse(w * 0.5, h * 1.16, w * 0.62, h * 0.5, 0, Math.PI * 1.14, Math.PI * 1.86);
+      ctx.stroke();
+      ctx.strokeStyle = "rgba(255,255,255,0.032)";
+      ctx.beginPath();
+      ctx.ellipse(w * 0.5, -h * 0.18, w * 0.7, h * 0.48, 0, Math.PI * 0.16, Math.PI * 0.84);
+      ctx.stroke();
     };
 
     const draw = (dt: number) => {

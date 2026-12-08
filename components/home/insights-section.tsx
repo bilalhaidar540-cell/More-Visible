@@ -26,7 +26,7 @@ export function InsightsSection() {
           />
           <Link
             href="/blog"
-            className="group inline-flex items-center gap-2.5 rounded-[6px] border-2 border-fg px-7 py-3.5 text-sm font-bold text-fg transition-colors duration-300 hover:bg-fg hover:text-bg"
+            className="mv-fill group inline-flex items-center gap-2.5 rounded-[6px] border-2 border-fg px-7 py-3.5 text-sm font-bold text-fg transition-colors duration-300 hover:bg-fg hover:text-bg"
           >
             All Insights
             <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />

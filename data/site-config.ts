@@ -48,6 +48,9 @@ export const siteConfig = {
   demoNotice:
     "Testimonials are clearly labeled sample copy pending verifiable client feedback. Case studies describe confirmed work qualitatively without invented performance figures.",
 
+  /** Homepage agency illustration */
+  aboutIllustration: "/images/digital-marketing-agency.png",
+
   /** Homepage animated counters (demonstration figures) */
   stats: [
     { value: 2, suffix: "", label: "Years of experience", detail: "Digital marketing, SEO, web development, graphic design & video editing" },
@@ -64,9 +67,6 @@ export const siteConfig = {
   /** Founded year (demonstration) */
   foundedYear: 2024,
 
-  /** Form demo mode — when false, the contact form clearly states
-   *  that no message is transmitted until a backend is configured. */
-  formDemoMode: true,
 } as const;
 
 export type SiteConfig = typeof siteConfig;

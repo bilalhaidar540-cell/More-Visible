@@ -10,6 +10,7 @@ import { useRef } from "react";
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/animations/reveal";
+import { siteConfig } from "@/data/site-config";
 
 const points = [
   "Strategy-first: every channel works from one growth plan",
@@ -39,8 +40,8 @@ export function AboutIntro() {
             >
               <motion.div style={{ y }} className="absolute inset-[-8%]">
                 <Image
-                  src="/images/about-team-2.jpg"
-                  alt="More Visible strategists collaborating on a campaign"
+                  src={siteConfig.aboutIllustration}
+                  alt="Illustration of a digital marketing agency workspace with analytics, design and web tools"
                   fill
                   sizes="(max-width: 1024px) 90vw, 42vw"
                   className="object-cover"

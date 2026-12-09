@@ -5,6 +5,7 @@ import { PageHeader } from "@/components/ui/page-header";
 import { Reveal } from "@/components/animations/reveal";
 import { CtaBand } from "@/components/layout/cta-band";
 import { buildSiteTree, countTreePages, type SiteNode } from "@/lib/site-tree";
+import { siteConfig } from "@/data/site-config";
 
 export const metadata: Metadata = {
   title: "Sitemap — Every Page on the Site | More Visible",
@@ -13,50 +14,20 @@ export const metadata: Metadata = {
   alternates: { canonical: "/sitemap" },
 };
 
-/* ── one row of the aligned tree (box-drawing connectors) ──── */
-
-function TreeRow({ node, prefix, isLast, depth }: { node: SiteNode; prefix: string; isLast: boolean; depth: number }) {
-  const connector = prefix + (isLast ? "└── " : "├── ");
-  const childPrefix = prefix + (isLast ? "    " : "│   ");
+/* Nested lists keep the hierarchy aligned even when labels wrap on mobile. */
+function TreeRow({ node, depth }: { node: SiteNode; depth: number }) {
   return (
     <li>
-      <div
-        className={`group flex items-baseline gap-2 rounded-[6px] px-2 py-[3px] transition-colors duration-200 hover:bg-brand-red/6 ${
-          depth === 0 ? "mt-1" : ""
-        }`}
-      >
-        <span
-          aria-hidden
-          className="shrink-0 select-none whitespace-pre font-mono text-[10px] leading-6 text-muted/55 sm:text-xs"
-        >
-          {connector}
-        </span>
-        <Link
-          href={node.href}
-          className={`leading-6 transition-colors duration-200 group-hover:text-brand-red ${
-            depth === 0
-              ? "font-display text-[15px] font-bold text-fg sm:text-base"
-              : depth === 1
-                ? "text-[13.5px] font-semibold text-fg/85 sm:text-[15px]"
-                : "text-[13px] text-fg/70 sm:text-sm"
-          }`}
-        >
+      <div className="group grid grid-cols-1 items-baseline gap-x-4 rounded-[6px] px-3 py-2 hover:bg-brand-red/6 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]">
+        <Link href={node.href} className={`min-w-0 break-words leading-6 transition-colors hover:text-brand-red focus-visible:outline-2 focus-visible:outline-brand-red ${depth === 0 ? "font-display text-base font-bold text-fg" : "text-sm font-medium text-fg/85"}`}>
           {node.label}
         </Link>
-        <span aria-hidden className="hidden truncate font-mono text-[11px] text-muted/70 md:inline">
-          {node.href}
-        </span>
-        {node.note && (
-          <span className="ml-auto hidden shrink-0 rounded-full border border-line px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-muted sm:inline">
-            {node.note}
-          </span>
-        )}
+        <span className="hidden min-w-0 truncate font-mono text-xs text-muted md:block">{node.href}</span>
+        {node.note && <span className="text-xs text-muted">{node.note}</span>}
       </div>
-      {node.children && node.children.length > 0 && (
-        <ul>
-          {node.children.map((child, i) => (
-            <TreeRow key={child.href + i} node={child} prefix={childPrefix} isLast={i === node.children!.length - 1} depth={depth + 1} />
-          ))}
+      {!!node.children?.length && (
+        <ul className="ml-3 border-l border-line pl-3 sm:ml-5 sm:pl-4">
+          {node.children.map((child) => <TreeRow key={child.href} node={child} depth={depth + 1} />)}
         </ul>
       )}
     </li>
@@ -73,7 +44,7 @@ export default function SitemapPage() {
         eyebrow="Sitemap"
         title="The Complete Site Map"
         highlight="Site Map"
-        description="Every page on the site in one aligned tree — services, case studies, articles and more. Generated straight from the site itself, so it updates automatically whenever a page is added."
+        description="Every page on the site in one aligned tree — services, case studies, articles and more. Generated from the site structure and content whenever the site is built."
         crumbs={[{ label: "Sitemap" }]}
         highlights={["Auto-updating", "Every page", "One tree"]}
       />
@@ -86,21 +57,21 @@ export default function SitemapPage() {
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-line pb-5">
                 <span className="flex items-center gap-2.5 font-display text-sm font-bold text-fg">
                   <FolderTree className="h-4 w-4 text-brand-red" />
-                  www.morevisible.com
+                  {new URL(siteConfig.url).host}
                 </span>
                 <span className="rounded-full border border-brand-red/30 bg-brand-red/8 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-brand-red">
                   {total} pages
                 </span>
                 <span className="flex items-center gap-1.5 text-[11px] text-muted">
                   <RefreshCw className="h-3 w-3" />
-                  Auto-generated — updates whenever pages change
+                  Generated at build time
                 </span>
               </div>
 
               {/* the aligned tree */}
-              <ul className="mt-5 overflow-x-auto">
-                {tree.map((node, i) => (
-                  <TreeRow key={node.href} node={node} prefix="" isLast={i === tree.length - 1} depth={0} />
+              <ul className="mt-5 space-y-1">
+                {tree.map((node) => (
+                  <TreeRow key={node.href} node={node} depth={0} />
                 ))}
               </ul>
             </div>
@@ -108,7 +79,7 @@ export default function SitemapPage() {
 
           <p className="mt-6 text-xs leading-relaxed text-muted">
             This map is built automatically at build time: static pages are discovered from the site structure and
-            dynamic pages (services, industries, case studies, articles) expand from the live content data. A machine-readable{" "}
+            dynamic pages in the existing services, industries, case studies and blog sections expand from their content data. A machine-readable{" "}
             <a href="/sitemap.xml" className="text-brand-red underline-offset-4 hover:underline">
               sitemap.xml
             </a>{" "}

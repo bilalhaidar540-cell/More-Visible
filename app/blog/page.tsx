@@ -8,9 +8,10 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Calendar, Clock } from "lucide-react";
+import { ArrowUpRight, Calendar, Clock, Search } from "lucide-react";
 import { PageHeader } from "@/components/ui/page-header";
 import { blogPosts, blogCategories, type BlogPost } from "@/data/blog";
+import { filterBlogPosts } from "@/lib/blog-search";
 
 function formatDate(date: string) {
   return new Date(date + "T00:00:00Z").toLocaleDateString("en-US", {
@@ -21,7 +22,7 @@ function formatDate(date: string) {
   });
 }
 
-function PostCard({ post, index }: { post: BlogPost; index: number }) {
+function PostCard({ post, index, isLatest }: { post: BlogPost; index: number; isLatest: boolean }) {
   return (
     <motion.article
       initial={{ opacity: 0, y: 28 }}
@@ -39,7 +40,10 @@ function PostCard({ post, index }: { post: BlogPost; index: number }) {
             sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 30vw"
             className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
           />
-          <span className="absolute left-3 top-3 rounded-full bg-brand-red px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
+          {isLatest && (
+            <span className="absolute left-3 top-3 rounded-[6px] bg-brand-red px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">New</span>
+          )}
+          <span className={`absolute top-3 rounded-[6px] bg-brand-ink/90 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white ${isLatest ? "right-3" : "left-3"}`}>
             {post.category}
           </span>
         </div>
@@ -58,6 +62,7 @@ function PostCard({ post, index }: { post: BlogPost; index: number }) {
             {post.title}
           </h2>
           <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{post.excerpt}</p>
+          <p className="mt-4 text-xs text-muted">By {post.author} · {post.authorRole}</p>
           <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-red">
             Read article
             <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -70,6 +75,7 @@ function PostCard({ post, index }: { post: BlogPost; index: number }) {
 
 export default function BlogPage() {
   const [category, setCategory] = useState<string>("All");
+  const [query, setQuery] = useState("");
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -83,7 +89,10 @@ export default function BlogPage() {
   }, []);
 
   const featured = blogPosts.filter((p) => p.featured).slice(0, 2);
-  const filtered = category === "All" ? blogPosts : blogPosts.filter((p) => p.category === category);
+  const hasQuery = query.trim().length > 0;
+  const filtered = filterBlogPosts(blogPosts, query, category).sort((a, b) => b.date.localeCompare(a.date));
+  const latestDate = blogPosts.reduce((latest, post) => post.date > latest ? post.date : latest, "");
+  const latestSlug = blogPosts.find((post) => post.date === latestDate)?.slug;
 
   return (
     <>
@@ -91,13 +100,20 @@ export default function BlogPage() {
         eyebrow="Blog"
         title="The More Visible Blog"
         highlight="Blog"
-        description="Practical, useful articles on SEO, AI and digital marketing — written by the team at More Visible and grounded in real client work."
+        description="Explore practical guides, insights and tips on SEO, AI and digital marketing to help your business grow online."
         crumbs={[{ label: "Blog" }]}
       />
 
       {/* category filters */}
       <section className="border-b border-line bg-bg py-6">
         <div className="container-x">
+          <div className="mb-5 max-w-xl">
+            <label htmlFor="blog-search" className="mb-2 block text-sm font-semibold text-fg">Search articles</label>
+            <div className="relative">
+              <Search aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted" />
+              <input id="blog-search" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search by title or keyword…" className="w-full rounded-[6px] border border-brand-red/35 bg-card py-3 pl-12 pr-4 text-fg shadow-[0_0_18px_rgba(227,38,54,0.16)] transition-shadow placeholder:text-muted focus:border-brand-red focus:outline-none focus:shadow-[0_0_24px_rgba(227,38,54,0.35)]" />
+            </div>
+          </div>
           <div className="flex flex-wrap gap-2.5" role="tablist" aria-label="Blog categories">
             {["All", ...blogCategories].map((c) => (
               <button
@@ -120,7 +136,7 @@ export default function BlogPage() {
       </section>
 
       {/* featured */}
-      {category === "All" && featured.length > 0 && (
+      {category === "All" && !hasQuery && featured.length > 0 && (
         <section className="bg-bg pb-4 pt-14">
           <div className="container-x">
             <h2 className="font-display text-2xl font-bold tracking-tight text-fg">Featured Articles</h2>
@@ -131,10 +147,10 @@ export default function BlogPage() {
                   initial={{ opacity: 0, y: 28 }}
                   animate={ready ? { opacity: 1, y: 0 } : undefined}
                   transition={{ duration: 0.6, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
-                  className="group relative overflow-hidden rounded-[20px] border border-line bg-card"
+                  className="group h-full overflow-hidden rounded-[16px] border border-line bg-card transition-colors hover:border-brand-red/40"
                 >
-                  <Link href={`/blog/${post.slug}`} className="block">
-                    <div className="relative aspect-[21/10] overflow-hidden">
+                  <Link href={`/blog/${post.slug}`} className="flex h-full flex-col focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-red">
+                    <div className="relative aspect-[16/9] overflow-hidden">
                       <Image
                         src={post.image}
                         alt={post.title}
@@ -143,18 +159,14 @@ export default function BlogPage() {
                         className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
                         priority={i === 0}
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-brand-ink/85 via-brand-ink/15 to-transparent" />
-                      <div className="absolute bottom-5 left-6 right-6">
-                        <span className="rounded-full bg-brand-red px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
-                          {post.category} · Featured
-                        </span>
-                        <h2 className="mt-3 font-display text-xl font-bold leading-snug tracking-tight text-white lg:text-2xl">
-                          {post.title}
-                        </h2>
-                        <p className="mt-2 text-sm text-white/75">
-                          {formatDate(post.date)} · {post.readTime} · {post.author}
-                        </p>
-                      </div>
+                      <span className="absolute left-4 top-4 rounded-[6px] bg-brand-red px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">Featured</span>
+                    </div>
+                    <div className="flex flex-1 flex-col p-6 sm:p-7">
+                      <p className="text-xs font-bold uppercase tracking-wider text-brand-red">{post.category}</p>
+                      <h3 className="mt-2 font-display text-xl font-bold leading-snug tracking-tight text-fg transition-colors group-hover:text-brand-red lg:text-2xl">{post.title}</h3>
+                      <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">{post.excerpt}</p>
+                      <p className="mt-5 text-xs text-muted">{formatDate(post.date)} · {post.readTime} · {post.author}</p>
+                      <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-red">Read article <ArrowUpRight className="h-3.5 w-3.5" /></span>
                     </div>
                   </Link>
                 </motion.div>
@@ -168,16 +180,20 @@ export default function BlogPage() {
       <section className="bg-bg py-14 lg:py-20">
         <div className="container-x">
           <h2 className="font-display text-2xl font-bold tracking-tight text-fg">
-            {category === "All" ? "Latest Articles" : `${category} Articles`}
+            {hasQuery ? "Search Results" : category === "All" ? "Latest Articles" : `${category} Articles`}
           </h2>
+          <p className="mt-2 text-sm text-muted" role="status">{filtered.length} {filtered.length === 1 ? "article" : "articles"} found</p>
           {filtered.length > 0 ? (
             <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {filtered.map((post, i) => (
-                <PostCard key={post.slug} post={post} index={i} />
+                <PostCard key={post.slug} post={post} index={i} isLatest={post.slug === latestSlug} />
               ))}
             </div>
           ) : (
-            <p className="mt-8 text-muted">No articles in this category yet.</p>
+            <div className="mt-8 text-muted">
+              <p>No articles found. Try a different search or category.</p>
+              <button type="button" onClick={() => { setQuery(""); setCategory("All"); }} className="mt-3 font-semibold text-brand-red underline underline-offset-4">Clear search and filters</button>
+            </div>
           )}
         </div>
       </section>

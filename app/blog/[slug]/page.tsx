@@ -123,11 +123,31 @@ export default async function BlogPostPage({
       {/* article body */}
       <article className="bg-card py-12 lg:py-16">
         <div className="container-x">
-          <div className="mx-auto max-w-3xl">
+          <div className="mx-auto grid max-w-6xl items-start gap-10 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-16">
+          <aside className="lg:sticky lg:top-28 lg:order-2">
+            <nav aria-label="Table of contents" className="rounded-[6px] border border-line bg-surface p-5 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto">
+              <h2 className="font-display text-sm font-bold uppercase tracking-[0.12em] text-fg">Table of contents</h2>
+              <ol className="mt-4 space-y-3 text-sm leading-relaxed">
+                {post.content.map((section, i) => (
+                  <li key={i}>
+                    <a href={`#section-${i + 1}`} className="text-fg/75 transition-colors hover:text-brand-red focus-visible:outline-2 focus-visible:outline-brand-red">{section.heading}</a>
+                    {!!section.subsections?.length && (
+                      <ol className="mt-2 space-y-2 border-l border-line pl-3">
+                        {section.subsections.map((sub, j) => (
+                          <li key={j}><a href={`#section-${i + 1}-${j + 1}`} className="text-muted transition-colors hover:text-brand-red focus-visible:outline-2 focus-visible:outline-brand-red">{sub.heading}</a></li>
+                        ))}
+                      </ol>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          </aside>
+          <div className="min-w-0 max-w-3xl lg:order-1">
             {post.content.map((section, i) => (
               <Reveal key={section.heading} delay={0.02 * i}>
                 <section className="mb-10">
-                  <h2 className="font-display text-[clamp(1.4rem,2.6vw,1.9rem)] font-bold leading-snug tracking-tight text-fg">
+                  <h2 id={`section-${i + 1}`} className="scroll-mt-28 font-display text-[clamp(1.4rem,2.6vw,1.9rem)] font-bold leading-snug tracking-tight text-fg">
                     {section.heading}
                   </h2>
                   {section.paragraphs.map((para, pi) => (
@@ -145,9 +165,9 @@ export default async function BlogPostPage({
                       ))}
                     </ul>
                   )}
-                  {section.subsections?.map((sub) => (
+                  {section.subsections?.map((sub, j) => (
                     <div key={sub.heading} className="mt-8">
-                      <h3 className="font-display text-[clamp(1.1rem,2vw,1.35rem)] font-bold leading-snug tracking-tight text-fg">
+                      <h3 id={`section-${i + 1}-${j + 1}`} className="scroll-mt-28 font-display text-[clamp(1.1rem,2vw,1.35rem)] font-bold leading-snug tracking-tight text-fg">
                         {sub.heading}
                       </h3>
                       {sub.paragraphs.map((para, pi) => (
@@ -174,6 +194,7 @@ export default async function BlogPostPage({
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
               </Link>
             </div>
+          </div>
           </div>
         </div>
       </article>

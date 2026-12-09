@@ -68,6 +68,7 @@ export const mainNav: NavItem[] = [
     ],
   },
   { label: "Contact", href: "/contact" },
+  { label: "Sitemap", href: "/sitemap" },
 ];
 
 export const ctaNav: NavLink = {

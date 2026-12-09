@@ -60,7 +60,6 @@ export function WhyChoose() {
               <span className="mv-growth-ring absolute inset-0 rounded-full" />
               <div className="relative isolate m-[4px] flex h-[calc(100%-8px)] w-[calc(100%-8px)] items-center justify-center overflow-hidden rounded-full bg-brand-ink">
                 <LogoMark className="h-36 w-36 shrink-0 mix-blend-screen transition-transform duration-300 ease-out group-hover:scale-105 motion-reduce:transform-none" />
-                <span className="absolute bottom-4 font-display text-[9px] font-bold uppercase tracking-[0.16em] text-white">More Visible</span>
               </div>
             </div>
           </div>

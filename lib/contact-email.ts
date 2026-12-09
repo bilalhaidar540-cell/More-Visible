@@ -45,10 +45,41 @@ export async function sendContactEmail({ apiKey, from, to, replyTo, text, html }
       body: JSON.stringify({ from, to: [to], reply_to: replyTo, subject: "New enquiry from More Visible", text, html }),
       signal: AbortSignal.timeout(10000),
     });
-    if (!response.ok) return false;
+    if (!response.ok) {
+      // Resend error responses normally include a name and message. Do not log
+      // submitted content, addresses, or credentials from an untrusted response.
+      let code = "unknown";
+      let message = "No provider error details available.";
+      try {
+        const error: unknown = await response.json();
+        if (typeof error === "object" && error !== null) {
+          if ("name" in error && typeof error.name === "string" && /^[a-z0-9_]{1,80}$/i.test(error.name)) code = error.name;
+          if ("message" in error && typeof error.message === "string") {
+            message = error.message
+              .split(apiKey).join("[redacted]")
+              .split(from).join("[redacted]")
+              .split(text).join("[redacted]")
+              .split(html).join("[redacted]")
+              .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, "[email]")
+              .replace(/re_[A-Za-z0-9_-]+/g, "[redacted]")
+              .replace(/[\r\n\t\x00-\x1f]/g, " ")
+              .slice(0, 300);
+          }
+        }
+      } catch {
+        // A non-JSON rejection still carries a useful HTTP status.
+      }
+      console.error("[contact] Resend rejected enquiry", { status: response.status, code, message });
+      return false;
+    }
     const result: unknown = await response.json();
-    return typeof result === "object" && result !== null && "id" in result && typeof result.id === "string" && result.id.length > 0;
-  } catch {
+    const accepted = typeof result === "object" && result !== null && "id" in result && typeof result.id === "string" && result.id.length > 0;
+    if (!accepted) console.error("[contact] Resend returned success without an acceptance ID", { status: response.status });
+    return accepted;
+  } catch (error) {
+    // Keep network/timeout diagnostics, but do not log request data or tokens.
+    const kind = error instanceof Error && (error.name === "TimeoutError" || error.name === "AbortError") ? "timeout" : "network_or_invalid_response";
+    console.error("[contact] Resend request failed", { kind });
     return false;
   }
 }

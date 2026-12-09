@@ -506,6 +506,28 @@ html:not(.js) .line-mask > * {
 /* While the cookie notice is on screen the button *lifts* above
    it (see whatsapp-button.tsx) instead of hiding. */
 
+/* Why More Visible: a quiet brand ring around the original artwork. */
+.mv-growth-emblem {
+  box-shadow: 0 0 24px rgba(227, 38, 54, 0.14);
+  transition: box-shadow 300ms ease;
+}
+.mv-growth-emblem:hover {
+  box-shadow: 0 0 32px rgba(227, 38, 54, 0.3);
+}
+.mv-growth-ring {
+  background: conic-gradient(from 0deg, #b51224, #ff3548, #4b1018, #e32636, #b51224);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mv-growth-ring { animation: mv-growth-orbit 14s linear infinite, mv-growth-glow 4s ease-in-out infinite alternate; }
+}
+@keyframes mv-growth-orbit {
+  to { transform: rotate(360deg); }
+}
+@keyframes mv-growth-glow {
+  from { opacity: 0.75; }
+  to { opacity: 1; }
+}
+
 /* ── Custom cursor (fine pointers only) ───────────────────── */
 /* The native arrow cursor stays exactly as it is — one small red
    dot sits directly underneath its tip. The click ripple below is

@@ -8,6 +8,7 @@ import { useState } from "react";
 import { Plus } from "lucide-react";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { DemoPill } from "@/components/ui/badges";
+import { LogoMark } from "@/components/ui/logo";
 
 const reasons = [
   {
@@ -54,7 +55,14 @@ export function WhyChoose() {
             <div className="mt-8">
               <DemoPill />
             </div>
-            <div aria-hidden className="mt-10 hidden h-40 w-40 rounded-full border-[10px] border-brand-red/20 lg:block" />
+            {/* The approved monogram already contains the upward growth arrow. */}
+            <div aria-hidden="true" className="mv-growth-emblem group mt-10 relative flex h-40 w-40 items-center justify-center rounded-full">
+              <span className="mv-growth-ring absolute inset-0 rounded-full" />
+              <div className="relative m-[4px] flex h-[calc(100%-8px)] w-[calc(100%-8px)] flex-col items-center justify-center overflow-hidden rounded-full bg-brand-ink">
+                <LogoMark className="h-28 w-28 shrink-0 transition-transform duration-300 ease-out group-hover:scale-105 motion-reduce:transform-none" />
+                <span className="relative -mt-6 font-display text-[9px] font-bold uppercase tracking-[0.16em] text-white">More Visible</span>
+              </div>
+            </div>
           </div>
 
           {/* right — rows */}

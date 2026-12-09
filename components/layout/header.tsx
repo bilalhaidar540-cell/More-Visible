@@ -55,6 +55,8 @@ export function Header() {
     };
   }, [mobileOpen]);
 
+  useEffect(() => () => window.clearTimeout(closeTimer.current), []);
+
   const openWithDelay = (label: string) => {
     window.clearTimeout(closeTimer.current);
     setOpenMenu(label);
@@ -92,13 +94,28 @@ export function Header() {
               const hasChildren = Boolean(item.children?.length);
               const active =
                 pathname === item.href ||
-                (item.href !== "/" && pathname.startsWith(item.href));
+                (item.href !== "/" && pathname.startsWith(`${item.href}/`));
               return (
                 <div
                   key={item.label}
                   className="relative"
                   onMouseEnter={() => hasChildren && openWithDelay(item.label)}
-                  onMouseLeave={() => hasChildren && closeWithDelay()}
+                  onMouseLeave={(event) => {
+                    const focused = document.activeElement;
+                    const keyboardFocusInside = focused instanceof HTMLElement && event.currentTarget.contains(focused) && focused.matches(":focus-visible");
+                    if (hasChildren && !keyboardFocusInside) closeWithDelay();
+                  }}
+                  onFocusCapture={() => window.clearTimeout(closeTimer.current)}
+                  onBlur={(event) => {
+                    if (hasChildren && !event.currentTarget.contains(event.relatedTarget as Node | null) && !event.currentTarget.matches(":hover")) closeWithDelay();
+                  }}
+                  onKeyDown={(event) => {
+                    if (event.key === "Escape" && openMenu === item.label) {
+                      window.clearTimeout(closeTimer.current);
+                      event.currentTarget.querySelector<HTMLAnchorElement>("a")?.focus();
+                      setOpenMenu(null);
+                    }
+                  }}
                 >
                   <motion.div
                     initial={reduced || !isHome ? false : { opacity: 0, y: -12 }}
@@ -108,9 +125,10 @@ export function Header() {
                     <Link
                       href={item.href}
                       className={cn(
-                        "relative flex items-center gap-1 whitespace-nowrap rounded-[6px] px-3 py-2 text-[13px] font-semibold tracking-tight transition-colors duration-300",
-                        active ? "text-white" : "text-white/85 hover:text-white",
+                        "relative flex items-center gap-1 whitespace-nowrap rounded-[6px] px-3 py-2 text-[13px] font-semibold tracking-tight transition-[background-color,color,box-shadow] duration-300 ease-out hover:bg-white/10 hover:text-white focus-visible:bg-white/10",
+                        active || openMenu === item.label ? "bg-white/[0.08] text-white" : "text-white/85",
                       )}
+                      aria-current={pathname === item.href ? "page" : undefined}
                       aria-expanded={hasChildren ? openMenu === item.label : undefined}
                       onFocus={() => hasChildren && openWithDelay(item.label)}
                     >
@@ -134,49 +152,55 @@ export function Header() {
                     </Link>
                   </motion.div>
 
-                  {/* Dropdown */}
-                  <AnimatePresence>
+                  {/* The stationary wrapper bridges the gap and keeps alignment independent of animation transforms. */}
+                  <AnimatePresence initial={false}>
                     {hasChildren && openMenu === item.label && (
-                      <motion.div
-                        initial={{ opacity: 0, y: 14, scale: 0.985 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={reduced ? undefined : { opacity: 0, y: 10, scale: 0.985 }}
-                        transition={{ duration: 0.35, ease: EASE }}
-                        className="absolute left-1/2 top-full w-[min(46rem,84vw)] -translate-x-1/2 pt-3"
+                      <div
+                        className={cn(
+                          "absolute top-full w-[min(46rem,84vw)] pt-3",
+                          item.href === "/services" ? "left-0" : item.href === "/blog" ? "right-0" : "left-1/2 -translate-x-1/2",
+                        )}
                       >
-                        <div className="overflow-hidden rounded-[6px] border border-line bg-card p-2 shadow-[0_30px_80px_rgba(23,23,23,0.14)]">
+                        <motion.div
+                          initial={reduced ? false : { opacity: 0, y: -8 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={reduced ? { opacity: 0 } : { opacity: 0, y: -8 }}
+                          transition={{ duration: reduced ? 0 : 0.3, ease: EASE }}
+                          className="overflow-hidden rounded-[6px] border border-line bg-card p-2 shadow-[0_30px_80px_rgba(23,23,23,0.14)]"
+                        >
                           <div className={cn("grid gap-1", item.children!.length > 4 ? "grid-cols-2" : "grid-cols-1")}>
                             {item.children!.map((child, ci) => (
-                              <Link
+                              <motion.div
                                 key={child.href}
-                                href={child.href}
-                                className="group/child relative flex items-start gap-3 rounded-[6px] p-3.5 transition-colors duration-300 hover:bg-surface"
+                                initial={reduced ? false : { opacity: 0, y: -4 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ duration: reduced ? 0 : 0.24, delay: reduced ? 0 : Math.min(ci * 0.025, 0.1), ease: EASE }}
                               >
-                                {pathname === child.href && (
-                                  <span
-                                    aria-hidden
-                                    className="absolute right-3 top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-brand-red"
-                                  />
-                                )}
-                                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-red/15 font-display text-[11px] font-bold text-brand-red-dark transition-colors duration-300 group-hover/child:bg-brand-red group-hover/child:text-white">
-                                  {String(ci + 1).padStart(2, "0")}
-                                </span>
-                                <span className="flex-1">
-                                  <span className="flex items-center gap-1.5 text-sm font-semibold text-fg">
-                                    {child.label}
-                                    <ArrowUpRight className="h-3.5 w-3.5 -translate-x-1 opacity-0 transition-all duration-300 group-hover/child:translate-x-0 group-hover/child:opacity-100" />
-                                  </span>
-                                  {child.description && (
-                                    <span className="mt-0.5 block text-xs leading-relaxed text-fg/55">
-                                      {child.description}
-                                    </span>
+                                <Link
+                                  href={child.href}
+                                  className="group/child relative flex items-start gap-3 rounded-[6px] p-3.5 transition-colors duration-300 hover:bg-surface focus-visible:bg-surface"
+                                >
+                                  {pathname === child.href && (
+                                    <span aria-hidden className="absolute right-3 top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-brand-red" />
                                   )}
-                                </span>
-                              </Link>
+                                  <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-red/15 font-display text-[11px] font-bold text-brand-red-dark transition-colors duration-300 group-hover/child:bg-brand-red group-hover/child:text-white">
+                                    {String(ci + 1).padStart(2, "0")}
+                                  </span>
+                                  <span className="flex-1">
+                                    <span className="flex items-center gap-1.5 text-sm font-semibold text-fg">
+                                      {child.label}
+                                      <ArrowUpRight className="h-3.5 w-3.5 -translate-x-1 opacity-0 transition-all duration-300 group-hover/child:translate-x-0 group-hover/child:opacity-100" />
+                                    </span>
+                                    {child.description && (
+                                      <span className="mt-0.5 block text-xs leading-relaxed text-fg/55">{child.description}</span>
+                                    )}
+                                  </span>
+                                </Link>
+                              </motion.div>
                             ))}
                           </div>
-                        </div>
-                      </motion.div>
+                        </motion.div>
+                      </div>
                     )}
                   </AnimatePresence>
                 </div>

@@ -190,6 +190,9 @@ export function Footer() {
             <Link href="/careers" className="link-underline transition-colors hover:text-fg">
               Careers
             </Link>
+            <Link href="/sitemap" className="link-underline transition-colors hover:text-fg">
+              Sitemap
+            </Link>
             <span>
               © {year} {siteConfig.name}. All rights reserved.
             </span>

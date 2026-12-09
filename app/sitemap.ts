@@ -4,6 +4,7 @@ import { serviceCategories, allServicePageParams } from "@/data/services";
 import { industries } from "@/data/industries";
 import { blogPosts } from "@/data/blog";
 import { caseStudies } from "@/data/projects";
+import { discoverStaticRoutes } from "@/lib/site-tree";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteConfig.url;
@@ -53,12 +54,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [
+  // auto-include any new static page discovered in app/ (e.g. new routes
+  // added later) that the tuned list above does not already cover
+  const tuned = new Set(staticPages.map((x) => x.url));
+  const discovered: MetadataRoute.Sitemap = discoverStaticRoutes()
+    .map((r) => `${base}${r === "/" ? "/" : r}`)
+    .filter((u) => !tuned.has(u))
+    .map((url) => ({ url, changeFrequency: "monthly" as const, priority: 0.6 }));
+
+  const all = [
     ...staticPages,
+    ...discovered,
     ...serviceCategoryPages,
     ...servicePages,
     ...industryPages,
     ...blogPages,
     ...casePages,
   ];
+  const seen = new Set<string>();
+  return all.filter((e) => (seen.has(e.url) ? false : (seen.add(e.url), true)));
 }

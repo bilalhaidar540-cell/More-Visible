@@ -72,7 +72,11 @@ export async function POST(request: Request) {
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.CONTACT_FROM_EMAIL;
   const unavailable = `We couldn't send your enquiry. Please email us directly at ${siteConfig.email}.`;
-  if (!apiKey || !from) {
+  if (!apiKey?.trim() || !from?.trim()) {
+    console.error("[contact] Email delivery is not configured", {
+      resendKeyConfigured: Boolean(apiKey?.trim()),
+      senderConfigured: Boolean(from?.trim()),
+    });
     return NextResponse.json({ ok: false, message: unavailable }, { status: 503 });
   }
 
@@ -87,7 +91,7 @@ export async function POST(request: Request) {
     message: (payload.message as string).trim(),
     submittedAt: new Date().toISOString(),
   });
-  const sent = await sendContactEmail({ apiKey, from, to: siteConfig.email, replyTo: (payload.email as string).trim(), text, html });
+  const sent = await sendContactEmail({ apiKey: apiKey.trim(), from: from.trim(), to: siteConfig.email, replyTo: (payload.email as string).trim(), text, html });
   if (!sent) return NextResponse.json({ ok: false, message: unavailable }, { status: 502 });
 
   return NextResponse.json({ ok: true, message: "Your enquiry has been accepted for delivery. Thank you for contacting us." });

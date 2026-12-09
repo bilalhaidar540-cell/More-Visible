@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/space-grotesk";
+@import "@fontsource-variable/sora";
 
 /* Dark-mode variant driven by the `dark` class on <html> */
 @custom-variant dark (&:where(.dark, .dark *));
@@ -223,6 +224,22 @@ html.theming *::after {
   border-radius: 2px;
 }
 
+/* Text-entry fields use one soft focus glow instead of a double outline. */
+:is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]):not([type="submit"]):not([type="file"]), textarea, select):focus {
+  outline: none;
+  border-radius: 6px;
+  border-color: var(--color-brand-red);
+  box-shadow: 0 0 18px rgba(227, 38, 54, 0.25);
+}
+
+/* Shadows can disappear in high-contrast mode, so retain a focus indicator. */
+@media (forced-colors: active) {
+  :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]):not([type="submit"]):not([type="file"]), textarea, select):focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
 /* ── Homepage scroll-driven intro ─────────────────────────── */
 /* The dark cinematic overlay + logo reveal is an enhancement:
    without JS it is hidden and the track collapses to the hero. */
@@ -231,6 +248,13 @@ html:not(.js) [data-intro-overlay] {
 }
 html:not(.js) [data-intro-track] {
   height: auto !important;
+}
+/* The static intro has no scroll-driven sequence to explain. */
+html:not(.js) [data-scroll-hint] {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-scroll-hint] { display: none; }
 }
 
 /* ── Cinematic intro (homepage) ─────────────────────────── */
@@ -242,6 +266,25 @@ html.js [data-intro-track]:not([data-cinematic-ready]) .tl-letter {
   opacity: 0;
 }
 
+/* The cue mirrors the swipe gesture on touch and scroll direction on desktop. */
+.scroll-hint-touch { display: none; }
+@media (pointer: coarse) {
+  .scroll-hint-touch { display: block; }
+  .scroll-hint-desktop { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-hint-touch { animation: scroll-hint-up 1.2s ease-in-out infinite; }
+  .scroll-hint-desktop { animation: scroll-hint-down 1.2s ease-in-out infinite; }
+}
+@keyframes scroll-hint-up {
+  0%, 100% { transform: translateY(2px); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes scroll-hint-down {
+  0%, 100% { transform: translateY(-2px); }
+  50% { transform: translateY(4px); }
+}
+
 /* The approved artwork's dark square melts into the black stage */
 .cl-piece-a,
 .cl-piece-b {
@@ -251,6 +294,21 @@ html.js [data-intro-track]:not([data-cinematic-ready]) .tl-letter {
    itself so the artwork's dark square melts into the smoke backdrop (screen). */
 .cl-wrap {
   mix-blend-mode: screen;
+}
+
+/* A distinctive geometric typeface for the intro wordmark only. */
+.intro-brand-letter {
+  font-family: "Sora Variable", sans-serif;
+}
+
+/* Clear lettering with restrained depth against the dark intro. */
+.intro-brand-more {
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85), 0 0 12px rgba(255, 255, 255, 0.4);
+}
+.intro-brand-visible {
+  color: #ef0015;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85), 0 0 14px rgba(239, 0, 21, 0.55);
 }
 
 /* ── Preloader — minimal looping MV logo ─────────────────── */
@@ -487,14 +545,28 @@ html:not(.js) .line-mask > * {
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  background: #e32636;
+  background: linear-gradient(110deg, #b51224 0%, #e32636 42%, #ff3548 68%, #b51224 100%);
+  background-size: 220% 100%;
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .mv-fill-deep::before {
-  background: #b51224;
+  background: linear-gradient(110deg, #87101e 0%, #b51224 40%, #e32636 68%, #87101e 100%);
+  background-size: 220% 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mv-fill:hover::before,
+  .mv-fill:focus-visible::before {
+    animation: mv-fill-gradient 2.8s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes mv-fill-gradient {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
 }
 
 .mv-fill:hover::before,

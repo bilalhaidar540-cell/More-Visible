@@ -14,7 +14,7 @@
  *              artwork fly in, rotate and align, a red light
  *              burst fires, and the logo settles with a slight
  *              scale-up. (Artwork used unchanged.)
- *  Stage 5   · "BOOST YOUR ONLINE PRESENCE" (existing tagline)
+ *  Stage 5   · "More Visible" (brand name)
  *              reveals letter by letter, key words in brand red.
  *  Stage 6+  · Existing homepage content follows naturally —
  *              free scrolling only, the sequence is scroll-scrubbed
@@ -24,19 +24,28 @@
  *  logo + tagline render statically on the starfield.
  * ─────────────────────────────────────────────────────────────
  */
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowDown, ArrowUp } from "lucide-react";
 import { HeroCanvas } from "@/components/effects/hero-canvas";
 
-const TAGLINE: { word: string; accent?: boolean }[] = [
-  { word: "Boost" },
-  { word: "Your" },
-  { word: "Online", accent: true },
-  { word: "Presence", accent: true },
+const BRAND_WORDS: { word: string; accent?: boolean }[] = [
+  { word: "More" },
+  { word: "Visible", accent: true },
 ];
 
 export function CinematicIntro() {
   const trackRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef(0);
+  const [showScrollHint, setShowScrollHint] = useState(true);
+
+  useEffect(() => {
+    const dismiss = () => {
+      if (window.scrollY > 16) setShowScrollHint(false);
+    };
+    dismiss();
+    window.addEventListener("scroll", dismiss, { passive: true });
+    return () => window.removeEventListener("scroll", dismiss);
+  }, []);
 
   useEffect(() => {
     const track = trackRef.current;
@@ -119,8 +128,22 @@ export function CinematicIntro() {
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_70%_at_50%_46%,transparent_40%,rgba(0,0,0,0.55)_100%)]"
         />
 
+        {/* Touch devices show the swipe direction; desktop shows scroll direction. */}
+        <button
+          type="button"
+          data-scroll-hint
+          aria-label="Scroll down to explore"
+          aria-hidden={!showScrollHint}
+          tabIndex={showScrollHint ? 0 : -1}
+          onClick={() => window.scrollBy({ top: window.innerHeight * 0.8, behavior: "smooth" })}
+          className={`absolute bottom-[max(1.5rem,env(safe-area-inset-bottom))] left-1/2 z-20 flex h-11 w-11 -translate-x-1/2 items-center justify-center rounded-[6px] border border-white/25 bg-black/70 text-brand-red-accent shadow-[0_0_20px_rgba(227,38,54,0.2)] backdrop-blur-md transition-opacity duration-500 hover:border-brand-red focus-visible:outline-white ${showScrollHint ? "opacity-100" : "pointer-events-none opacity-0"}`}
+        >
+          <ArrowUp aria-hidden="true" className="scroll-hint-touch h-5 w-5" />
+          <ArrowDown aria-hidden="true" className="scroll-hint-desktop h-5 w-5" />
+        </button>
+
         {/* Stage 4 — the actual MV logo assembles from two geometric halves */}
-        <div className="cl-wrap relative z-10 flex flex-col items-center gap-8 px-6">
+        <div className="cl-wrap relative z-10 flex flex-col items-center px-6">
           <div className="relative h-[clamp(88px,13vw,150px)] w-[clamp(88px,13vw,150px)]">
             {/* red light burst */}
             <div
@@ -155,15 +178,15 @@ export function CinematicIntro() {
           </div>
 
           {/* Stage 5 — tagline, letter-by-letter */}
-          <p aria-label="Boost Your Online Presence" className="tl-line flex flex-wrap items-center justify-center gap-x-[0.42em] gap-y-1">
-            {TAGLINE.map((seg) => (
-              <span key={seg.word} className="flex overflow-hidden">
+          <p aria-label="More Visible" className="tl-line -mt-[clamp(19px,3vw,37px)] flex flex-wrap items-center justify-center gap-x-[0.3em] gap-y-1">
+            {BRAND_WORDS.map((seg) => (
+              <span key={seg.word} className="flex overflow-hidden px-1 pb-3 pt-1">
                 {seg.word.split("").map((ch, i) => (
                   <span
                     key={i}
                     aria-hidden
-                    className={`tl-letter inline-block font-display text-[clamp(1.05rem,2.6vw,1.9rem)] font-semibold uppercase tracking-[0.34em] ${
-                      seg.accent ? "text-brand-red-accent" : "text-white/85"
+                    className={`tl-letter intro-brand-letter inline-block text-[clamp(1.65rem,4vw,2.8rem)] font-bold tracking-[-0.02em] ${
+                      seg.accent ? "intro-brand-visible" : "intro-brand-more"
                     }`}
                   >
                     {ch}

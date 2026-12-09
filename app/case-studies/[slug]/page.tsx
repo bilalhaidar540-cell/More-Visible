@@ -6,7 +6,6 @@ import { ArrowUpRight, ArrowLeft, CheckCircle2, ExternalLink, Lightbulb } from "
 import { PageHeader } from "@/components/ui/page-header";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal, StaggerGroup, StaggerItem } from "@/components/animations/reveal";
-import { DemoPill } from "@/components/ui/badges";
 import { CtaBand } from "@/components/layout/cta-band";
 import { caseStudies } from "@/data/projects";
 import { siteConfig } from "@/data/site-config";

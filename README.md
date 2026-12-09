@@ -13,7 +13,7 @@ A complete, premium digital marketing agency website for **More Visible** — bu
 - **Professional motion design** — scroll-triggered reveals, staggered entrances, animated counters, draggable auto-advancing case-study slider, hover transitions, interactive FAQ accordion, animated buttons and nav dropdowns. All motion respects `prefers-reduced-motion`.
 - **Smooth scrolling** — Lenis, bridged into GSAP ScrollTrigger.
 - **Technical SEO** — unique metadata per page, canonical URLs, Open Graph + Twitter cards, `sitemap.xml`, `robots.txt`, Organization / Article / Breadcrumb / ContactPage JSON-LD, semantic HTML.
-- **Lead capture** — validated contact form with an API-ready `/api/contact` endpoint (honest "demo mode" until a real email/CRM integration is configured).
+- **Lead capture** — validated contact form with email delivery through Resend when configured.
 - **Centralized configuration** — every business detail, service, testimonial, project, article and menu lives in `/data` so nothing needs to be hunted through components.
 
 ## 🚀 Getting Started
@@ -55,7 +55,7 @@ app/                        # Next.js App Router — one folder per page
   privacy-policy/
   terms-and-conditions/
   not-found.tsx             # Custom 404
-  api/contact/              # Form endpoint (demo mode — wire up email/CRM here)
+  api/contact/              # Form endpoint (Resend email delivery)
   sitemap.ts  robots.ts  icon.ico / icon.png / apple-icon.png
 
 components/
@@ -105,7 +105,7 @@ the system preference on first visit with no flash of the wrong theme.
 
 1. **Business info** — edit `data/site-config.ts` (email, phone, address, socials, URL).
 2. **Case studies / testimonials / team** — replace the demonstration entries in `data/projects.ts`, `data/testimonials.ts`, `data/team.ts`. Everything shown is clearly labelled as demonstration content.
-3. **Contact form delivery** — connect an email/CRM provider in `app/api/contact/route.ts` (integration point marked), then set `formDemoMode: false` in `data/site-config.ts`.
+3. **Contact form delivery** — set `RESEND_API_KEY` and `CONTACT_FROM_EMAIL` as server-side environment variables in your hosting provider. Verify the sender domain in Resend, and use a sender on that domain (for example, `More Visible <enquiries@your-verified-domain.com>`). Enquiries go to the email in `data/site-config.ts`; replies go to the visitor. Restart/redeploy after setting the variables. Without them, the form reports an error and offers the direct email address. Add spam/rate protection before public launch.
 4. **Production domain** — set `siteConfig.url` for correct canonical/sitemap URLs.
 
 ## ⚠️ Demonstration Content Notice
@@ -115,3 +115,14 @@ Client names, case studies, testimonials, team profiles and results are **demons
 ## 📄 License
 
 Private project — all rights reserved.
+
+### Sitemap maintenance
+
+The visible `/sitemap` and `/sitemap.xml` use the same page tree, generated at
+build time. Static `page.tsx`, `page.ts`, `page.jsx` and `page.js` routes,
+including routes inside route groups, are discovered automatically on the next
+build and deployment. Existing service, industry, case-study and blog detail
+pages are generated from their content data. When adding a **new dynamic route
+family**, register its concrete URLs in `lib/site-tree.ts` (and provide its
+Next.js route/parameters); arbitrary dynamic parameters cannot be inferred from
+folder names. Rebuild and deploy after adding pages or changing content.

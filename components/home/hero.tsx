@@ -17,7 +17,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, MousePointerClick, Sparkles, TrendingUp, Users } from "lucide-react";
+import { ArrowRight, ArrowUpRight, MousePointerClick, Globe2, TrendingUp, Users } from "lucide-react";
 import { HeroCanvas } from "@/components/effects/hero-canvas";
 import { Marquee } from "@/components/ui/marquee";
 
@@ -95,14 +95,23 @@ export function Hero() {
         <div className="grid w-full items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
           {/* Left column — copy */}
           <div>
-            {/* eyebrow */}
+            {/* Agency signature */}
             <div
-              className="ha-anim ha-rise mb-7 inline-flex items-center gap-2.5 rounded-full border border-white/12 bg-white/6 px-4 py-2"
+              className="ha-anim ha-rise mb-8 inline-flex max-w-full items-center gap-4 sm:gap-5"
               style={{ "--d": "0.1s" } as React.CSSProperties}
             >
-              <Sparkles className="h-3.5 w-3.5 text-brand-red-accent" />
-              <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/75">
-                Digital Marketing Agency · Pakistan → Worldwide
+              <span aria-hidden="true" className="relative flex h-12 w-12 shrink-0 items-center justify-center sm:h-14 sm:w-14">
+                <span className="absolute inset-0 rounded-full border border-brand-red/35 bg-brand-red/10 shadow-[0_0_26px_rgba(227,38,54,0.22)]" />
+                <span className="absolute inset-1 rounded-full border border-dashed border-brand-red/45 motion-safe:animate-[spin_18s_linear_infinite]" />
+                <Globe2 className="relative h-5 w-5 text-brand-red-accent sm:h-6 sm:w-6" strokeWidth={1.5} />
+              </span>
+              <span className="min-w-0">
+                <span className="block font-display text-[11px] font-bold uppercase tracking-[0.12em] text-white sm:text-xs sm:tracking-[0.16em]">Digital Solutions Agency</span>
+                <span className="mt-2 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-white/65 sm:gap-3 sm:tracking-[0.17em]">
+                  <span>Pakistan</span>
+                  <span aria-hidden="true" className="h-px w-6 bg-gradient-to-r from-brand-red-dark to-brand-red-accent sm:w-10" />
+                  <span className="text-brand-red-accent">Worldwide</span>
+                </span>
               </span>
             </div>
 

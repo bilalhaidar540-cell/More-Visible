@@ -7,7 +7,7 @@
  *  The normal, simple arrow cursor stays exactly as it is. One
  *  small, elegant circular dot sits directly underneath the
  *  arrow's tip (head point) and follows it precisely and
- *  smoothly at all times (rAF-coalesced, no delay). The dot uses
+ *  directly at the pointer hotspot. The dot uses
  *  the site's red accent colour and stays minimal and professional.
  *
  *  Preserved exactly from the previous cursor system:
@@ -17,7 +17,7 @@
  *    :active tap feedback + tap ripple instead.
  *  · Disabled entirely for prefers-reduced-motion.
  *
- *  Pure transforms + one rAF loop; listeners are delegated and
+ *  Pure transforms; listeners are delegated and
  *  removed on unmount. pointer-events: none — clicks, selection,
  *  forms and navigation are never blocked.
  * ─────────────────────────────────────────────────────────────
@@ -66,23 +66,8 @@ export function CustomCursor() {
     }
 
     // ── fine pointer: native arrow + one dot beneath it ──
-    let mx = window.innerWidth / 2;
-    let my = window.innerHeight / 2;
-    let raf = 0;
     let visible = false;
     let magnetEl: HTMLElement | null = null;
-
-    // The dot sits directly underneath the arrow's tip (the pointer
-    // hotspot) — not under the glyph centre — and tracks the pointer
-    // 1:1: smooth via rAF, precisely, without any noticeable delay.
-    const DOT_DX = 0;
-    const DOT_DY = 22;
-
-    const loop = () => {
-      dot.style.transform = `translate3d(${mx + DOT_DX}px, ${my + DOT_DY}px, 0) translate(-50%, -50%)`;
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
 
     const resetMagnet = () => {
       if (magnetEl) {
@@ -92,8 +77,8 @@ export function CustomCursor() {
     };
 
     const onMove = (e: PointerEvent) => {
-      mx = e.clientX;
-      my = e.clientY;
+      // clientX/Y are the native cursor's hotspot; center the dot there.
+      dot.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -50%)`;
       if (!visible) {
         visible = true;
         dot.style.opacity = "1";
@@ -135,7 +120,6 @@ export function CustomCursor() {
     document.documentElement.addEventListener("pointerleave", onLeaveWindow);
 
     return () => {
-      cancelAnimationFrame(raf);
       document.removeEventListener("pointermove", onMove);
       document.removeEventListener("pointerdown", onDown);
       document.documentElement.removeEventListener("pointerleave", onLeaveWindow);

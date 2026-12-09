@@ -61,15 +61,17 @@ function walk(dir: string, segments: string[], out: string[]): void {
   } catch {
     return;
   }
-  if (entries.some((e) => e.isFile() && e.name === "page.tsx")) {
+  if (entries.some((e) => e.isFile() && /^page\.(tsx|ts|jsx|js)$/.test(e.name))) {
     out.push("/" + segments.join("/"));
   }
   for (const entry of entries) {
     if (!entry.isDirectory()) continue;
     if (SKIP_DIRS.has(entry.name)) continue;
-    // dynamic segments ([slug], [category] …) expand from data modules
-    if (entry.name.startsWith("[") || entry.name.startsWith("(")) continue;
-    walk(path.join(dir, entry.name), [...segments, entry.name], out);
+    // Dynamic routes require explicit data expansion; private and parallel routes
+    // are not independent public pages. Route groups do not appear in URLs.
+    if (entry.name.startsWith("[") || entry.name.startsWith("_") || entry.name.startsWith("@") || entry.name.startsWith(".")) continue;
+    const isGroup = entry.name.startsWith("(") && entry.name.endsWith(")");
+    walk(path.join(dir, entry.name), isGroup ? segments : [...segments, entry.name], out);
   }
 }
 
@@ -171,36 +173,53 @@ function topNote(href: string): string | undefined {
   }
 }
 
-/** The complete site tree — rebuilds automatically when pages or data change. */
+/** The complete site tree, with static pages nested under their nearest real parent. */
 export function buildSiteTree(): SiteNode[] {
   const routes = discoverStaticRoutes();
-  const known = new Set(routes);
-  const ordered = [
-    ...TOP_ORDER.filter((r) => known.has(r)),
-    ...routes.filter((r) => !TOP_ORDER.includes(r)),
-  ];
-  return ordered.map((href) => {
+  const nodes = new Map<string, SiteNode>();
+  for (const href of routes) {
     const segment = href.split("/").filter(Boolean).pop() ?? "";
-    const label = LABELS[href] ?? humanize(segment);
-    const expand = EXPANSIONS[href];
-    return {
-      label,
+    nodes.set(href, {
+      label: LABELS[segment] ?? humanize(segment),
       href,
       note: topNote(href),
-      children: expand ? expand() : undefined,
-    };
+      children: EXPANSIONS[href]?.() ?? [],
+    });
+  }
+
+  const roots: SiteNode[] = [];
+  for (const href of routes) {
+    const node = nodes.get(href)!;
+    const parts = href.split("/").filter(Boolean);
+    let parent: SiteNode | undefined;
+    while (parts.length > 1 && !parent) {
+      parts.pop();
+      parent = nodes.get(`/${parts.join("/")}`);
+    }
+    if (parent) parent.children!.push(node);
+    else roots.push(node);
+  }
+  roots.sort((a, b) => {
+    const ai = TOP_ORDER.indexOf(a.href);
+    const bi = TOP_ORDER.indexOf(b.href);
+    return (ai < 0 ? TOP_ORDER.length : ai) - (bi < 0 ? TOP_ORDER.length : bi) || a.href.localeCompare(b.href);
   });
+  return roots;
 }
 
-/** Total number of real pages in the tree (unique hrefs — group rows share their category page). */
-export function countTreePages(nodes: SiteNode[] = buildSiteTree()): number {
+/** Unique public URLs represented by the tree, shared by both sitemaps. */
+export function treePagePaths(nodes: SiteNode[] = buildSiteTree()): string[] {
   const hrefs = new Set<string>();
-  const walkCount = (list: SiteNode[]) => {
+  const visit = (list: SiteNode[]) => {
     for (const node of list) {
       hrefs.add(node.href);
-      if (node.children) walkCount(node.children);
+      if (node.children) visit(node.children);
     }
   };
-  walkCount(nodes);
-  return hrefs.size;
+  visit(nodes);
+  return [...hrefs];
+}
+
+export function countTreePages(nodes: SiteNode[] = buildSiteTree()): number {
+  return treePagePaths(nodes).length;
 }

@@ -87,7 +87,7 @@ export function Header() {
           </motion.div>
 
           {/* Desktop nav */}
-          <nav className="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
+          <nav className="hidden items-center gap-1 xl:flex" aria-label="Main navigation">
             {mainNav.map((item, idx) => {
               const hasChildren = Boolean(item.children?.length);
               const active =
@@ -190,7 +190,7 @@ export function Header() {
               initial={reduced || !isHome ? false : { opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5, delay: reduced ? 0 : 0.5, ease: EASE }}
-              className="hidden lg:block"
+              className="hidden xl:block"
             >
               <Link
                 href={ctaNav.href}
@@ -210,7 +210,7 @@ export function Header() {
             <button
               type="button"
               className={cn(
-                "flex h-11 w-11 items-center justify-center rounded-full border transition-all duration-300 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-brand-red lg:hidden",
+                "flex h-11 w-11 items-center justify-center rounded-full border transition-all duration-300 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-brand-red xl:hidden",
                 "border-brand-red bg-brand-red text-white hover:bg-brand-dark hover:shadow-[0_8px_20px_rgba(227,38,54,0.35)]",
               )}
               onClick={() => setMobileOpen((v) => !v)}
@@ -250,7 +250,7 @@ export function Header() {
             animate={{ opacity: 1 }}
             exit={reduced ? undefined : { opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-[60] overflow-y-auto bg-brand-ink lg:hidden"
+            className="fixed inset-0 z-[60] overflow-y-auto bg-brand-ink xl:hidden"
           >
             <div className="flex min-h-full flex-col">
               <div className="flex items-center justify-between px-5 py-5">

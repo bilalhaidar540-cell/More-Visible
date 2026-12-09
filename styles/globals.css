@@ -1,0 +1,697 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/space-grotesk";
+@import "@fontsource-variable/sora";
+
+/* Dark-mode variant driven by the `dark` class on <html> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ── Theme variables (light = default, dark overrides) ─────── */
+:root {
+  --bg: #ffffff;
+  --surface: #f7f7f7;
+  --card: #ffffff;
+  --fg: #111111;
+  --muted: #777777;
+  --line: #e8e8e8;
+  --line-strong: rgba(17, 17, 17, 0.14);
+  --shadow-soft: 0 8px 30px rgba(17, 17, 17, 0.06);
+  --shadow-lift: 0 26px 60px rgba(17, 17, 17, 0.1);
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #111111;
+  --surface: #171717;
+  --card: #1c1c1c;
+  --fg: #ffffff;
+  --muted: #a6a6a6;
+  --line: #2b2b2b;
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --shadow-soft: 0 8px 30px rgba(0, 0, 0, 0.35);
+  --shadow-lift: 0 26px 60px rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+}
+
+@theme {
+  /* ── More Visible brand palette — red / black / white ────── */
+  --color-brand-red: #e32636;
+  --color-brand-red-dark: #b51224;
+  --color-brand-red-accent: #ff3548;
+  --color-brand-ink: #171717;
+  --color-brand-charcoal: #212121;
+
+  --font-display: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-marquee: marquee 28s linear infinite;
+  --animate-marquee-reverse: marquee-reverse 32s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-spin-slow: spin 14s linear infinite;
+  --animate-pulse-soft: pulse-soft 3.2s ease-in-out infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes marquee-reverse {
+    from {
+      transform: translateX(-50%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-14px);
+    }
+  }
+  @keyframes pulse-soft {
+    0%,
+    100% {
+      opacity: 0.35;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.7;
+      transform: scale(1.06);
+    }
+  }
+}
+
+/* Semantic (theme-flipping) tokens mapped to utilities */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+}
+
+/* ── Base ─────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-brand-red);
+  color: #ffffff;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+}
+
+/* ── Smooth theme switching ───────────────────────────────── */
+html.theming *,
+html.theming *::before,
+html.theming *::after {
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    color 0.35s ease,
+    fill 0.35s ease,
+    stroke 0.35s ease,
+    box-shadow 0.35s ease !important;
+}
+
+/* ── Custom scrollbar ─────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--surface);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-brand-red);
+  border: 2px solid var(--surface);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brand-red-dark);
+}
+
+/* ── Utilities ────────────────────────────────────────────── */
+@utility container-x {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 82rem;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+@utility text-outline {
+  -webkit-text-stroke: 1.5px currentColor;
+  color: transparent;
+}
+
+@utility noise {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+  }
+}
+
+@utility link-underline {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    height: 2px;
+    width: 100%;
+    background: var(--color-brand-red);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.35s var(--ease-out-expo);
+  }
+  &:hover::after,
+  &:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+/* Masked line reveal helpers (used by hero + headings) */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+/* Focus visibility for keyboard users */
+:focus-visible {
+  outline: 2px solid var(--color-brand-red);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Text-entry fields use one soft focus glow instead of a double outline. */
+:is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]):not([type="submit"]):not([type="file"]), textarea, select):focus {
+  outline: none;
+  border-radius: 6px;
+  border-color: var(--color-brand-red);
+  box-shadow: 0 0 18px rgba(227, 38, 54, 0.25);
+}
+
+/* Shadows can disappear in high-contrast mode, so retain a focus indicator. */
+@media (forced-colors: active) {
+  :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]):not([type="submit"]):not([type="file"]), textarea, select):focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
+/* ── Homepage scroll-driven intro ─────────────────────────── */
+/* The dark cinematic overlay + logo reveal is an enhancement:
+   without JS it is hidden and the track collapses to the hero. */
+html:not(.js) [data-intro-overlay] {
+  display: none;
+}
+html:not(.js) [data-intro-track] {
+  height: auto !important;
+}
+/* The static intro has no scroll-driven sequence to explain. */
+html:not(.js) [data-scroll-hint] {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-scroll-hint] { display: none; }
+}
+
+/* ── Cinematic intro (homepage) ─────────────────────────── */
+/* Pre-effect hidden states (JS only) — GSAP takes over on ready */
+html.js [data-intro-track]:not([data-cinematic-ready]) .cl-piece-a,
+html.js [data-intro-track]:not([data-cinematic-ready]) .cl-piece-b,
+html.js [data-intro-track]:not([data-cinematic-ready]) .cl-glow,
+html.js [data-intro-track]:not([data-cinematic-ready]) .tl-letter {
+  opacity: 0;
+}
+
+/* The cue mirrors the swipe gesture on touch and scroll direction on desktop. */
+.scroll-hint-touch { display: none; }
+@media (pointer: coarse) {
+  .scroll-hint-touch { display: block; }
+  .scroll-hint-desktop { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-hint-touch { animation: scroll-hint-up 1.2s ease-in-out infinite; }
+  .scroll-hint-desktop { animation: scroll-hint-down 1.2s ease-in-out infinite; }
+}
+@keyframes scroll-hint-up {
+  0%, 100% { transform: translateY(2px); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes scroll-hint-down {
+  0%, 100% { transform: translateY(-2px); }
+  50% { transform: translateY(4px); }
+}
+
+/* The approved artwork's dark square melts into the black stage */
+.cl-piece-a,
+.cl-piece-b {
+  mix-blend-mode: screen;
+}
+/* GSAP transforms on .cl-wrap isolate the pieces' own blending; blend the group
+   itself so the artwork's dark square melts into the smoke backdrop (screen). */
+.cl-wrap {
+  mix-blend-mode: screen;
+}
+
+/* A distinctive geometric typeface for the intro wordmark only. */
+.intro-brand-letter {
+  font-family: "Sora Variable", sans-serif;
+}
+
+/* Clear lettering with restrained depth against the dark intro. */
+.intro-brand-more {
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85), 0 0 12px rgba(255, 255, 255, 0.4);
+}
+.intro-brand-visible {
+  color: #ef0015;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85), 0 0 14px rgba(239, 0, 21, 0.55);
+}
+
+/* ── Preloader — minimal looping MV logo ─────────────────── */
+/* Only the exact logo animates: a smooth reveal, then a gentle
+   breathing loop that repeats until the page is ready. */
+.mv-pre-logo {
+  animation:
+    mv-pre-in 0.55s ease-out both,
+    mv-pre-breathe 2.2s ease-in-out 0.55s infinite alternate;
+}
+
+@keyframes mv-pre-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes mv-pre-breathe {
+  from {
+    transform: scale(0.975);
+  }
+  to {
+    transform: scale(1.025);
+  }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  [data-preloader] {
+    display: none !important;
+  }
+}
+
+/* ── Hero opening reveal (CSS-class driven, JS enhancement) ─ */
+@keyframes ha-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ha-line-rise {
+  from {
+    transform: translateY(112%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes ha-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes ha-pop {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ha-clip {
+  from {
+    opacity: 0;
+    transform: scale(1.16);
+    clip-path: inset(12% 12% 12% 12% round 28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0% 0% 0% 0% round 28px);
+  }
+}
+@keyframes ha-bar {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--h);
+  }
+}
+@keyframes ha-grow {
+  from {
+    width: 0;
+  }
+  to {
+    width: var(--w);
+  }
+}
+
+/* waiting state (JS on, reveal not started yet) */
+html.js [data-hero-state="wait"] .ha-anim {
+  opacity: 0;
+}
+html.js [data-hero-state="wait"] .ha-rise {
+  transform: translateY(28px);
+}
+html.js [data-hero-state="wait"] .ha-line {
+  transform: translateY(112%);
+}
+html.js [data-hero-state="wait"] .ha-pop {
+  transform: translateY(22px) scale(0.86);
+}
+html.js [data-hero-state="wait"] .ha-clip {
+  transform: scale(1.16);
+  clip-path: inset(12% 12% 12% 12% round 28px);
+}
+/* Stat bar fills resolve their size from CSS vars so state rules can
+   override them (inline values would win over the wait-state reset). */
+.ha-bar {
+  height: var(--h, 0%);
+}
+
+.ha-grow {
+  width: var(--w, 0%);
+}
+
+html.js [data-hero-state="wait"] .ha-bar {
+  height: 0;
+}
+html.js [data-hero-state="wait"] .ha-grow {
+  width: 0;
+}
+
+/* playing state — run the entrance animations once */
+html.js [data-hero-state="play"] .ha-rise {
+  animation: ha-rise 0.85s var(--ease-out-expo) both;
+  animation-delay: var(--d, 0s);
+}
+html.js [data-hero-state="play"] .ha-line {
+  animation: ha-line-rise 1.05s var(--ease-out-expo) both;
+  animation-delay: var(--d, 0s);
+}
+html.js [data-hero-state="play"] .ha-fade {
+  animation: ha-fade 1s ease both;
+  animation-delay: var(--d, 0s);
+}
+html.js [data-hero-state="play"] .ha-pop {
+  animation: ha-pop 0.9s var(--ease-out-expo) both;
+  animation-delay: var(--d, 0s);
+}
+html.js [data-hero-state="play"] .ha-clip {
+  animation: ha-clip 1.3s var(--ease-out-expo) both;
+  animation-delay: var(--d, 0s);
+}
+html.js [data-hero-state="play"] .ha-bar {
+  animation: ha-bar 0.7s var(--ease-out-expo) both;
+  animation-delay: var(--d, 0s);
+}
+html.js [data-hero-state="play"] .ha-grow {
+  animation: ha-grow 1.2s var(--ease-out-expo) both;
+  animation-delay: var(--d, 0s);
+}
+
+/* No-JS safety: never leave content hidden without JavaScript */
+html:not(.js) [style*="opacity:0.001"] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+html:not(.js) .line-mask > * {
+  transform: none !important;
+}
+
+/* ── Floating WhatsApp button ─────────────────────────────── */
+.mv-wa-pulse {
+  animation: mv-wa-pulse 2.6s ease-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes mv-wa-pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  to {
+    transform: scale(1.95);
+    opacity: 0;
+  }
+}
+
+/* While the cookie notice is on screen the button *lifts* above
+   it (see whatsapp-button.tsx) instead of hiding. */
+
+/* Why More Visible: a quiet brand ring around the original artwork. */
+.mv-growth-emblem {
+  box-shadow: 0 0 24px rgba(227, 38, 54, 0.14);
+  transition: box-shadow 300ms ease;
+}
+.mv-growth-emblem:hover {
+  box-shadow: 0 0 32px rgba(227, 38, 54, 0.3);
+}
+.mv-growth-ring {
+  background: conic-gradient(from 0deg, #b51224, #ff3548, #4b1018, #e32636, #b51224);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mv-growth-ring { animation: mv-growth-orbit 14s linear infinite, mv-growth-glow 4s ease-in-out infinite alternate; }
+}
+@keyframes mv-growth-orbit {
+  to { transform: rotate(360deg); }
+}
+@keyframes mv-growth-glow {
+  from { opacity: 0.75; }
+  to { opacity: 1; }
+}
+
+/* ── Custom cursor (fine pointers only) ───────────────────── */
+/* The native arrow cursor stays exactly as it is — one small red
+   dot sits directly underneath its tip. The click ripple below is
+   unchanged. */
+.mv-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 211;
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid rgba(17, 17, 17, 0.32);
+  border-radius: 9999px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  will-change: transform;
+  background: #e32636;
+  box-shadow: 0 0 10px rgba(227, 38, 54, 0.5);
+}
+
+/* ── Premium left-to-right red fill on interactive buttons ──── */
+.mv-fill {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.4s ease,
+    transform 0.3s ease;
+}
+
+.mv-fill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(110deg, #b51224 0%, #e32636 42%, #ff3548 68%, #b51224 100%);
+  background-size: 220% 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mv-fill-deep::before {
+  background: linear-gradient(110deg, #87101e 0%, #b51224 40%, #e32636 68%, #87101e 100%);
+  background-size: 220% 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mv-fill:hover::before,
+  .mv-fill:focus-visible::before {
+    animation: mv-fill-gradient 2.8s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes mv-fill-gradient {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+
+.mv-fill:hover::before,
+.mv-fill:focus-visible::before {
+  transform: scaleX(1);
+}
+
+.mv-fill:hover,
+.mv-fill:focus-visible {
+  color: #fff;
+  border-color: #e32636;
+  box-shadow: 0 16px 40px -12px rgba(227, 38, 54, 0.45);
+}
+
+.mv-cursor-dot.mv-punch {
+  animation: mv-punch 0.45s ease-out;
+}
+
+@keyframes mv-punch {
+  0% {
+    border-color: rgba(17, 17, 17, 0.85);
+  }
+  100% {
+    border-color: rgba(17, 17, 17, 0.35);
+  }
+}
+
+.mv-ripple {
+  position: fixed;
+  z-index: 209;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  background: rgba(227, 38, 54, 0.3);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  animation: mv-ripple 0.55s ease-out forwards;
+}
+
+@keyframes mv-ripple {
+  from {
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 0.65;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(3.8);
+    opacity: 0;
+  }
+}
+
+/* Magnetic lean */
+[data-magnetic] {
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+/* Image hover: subtle scale on card-link images only (no layout shift) */
+@media (hover: hover) and (pointer: fine) {
+  a.group img {
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  a.group:hover img {
+    transform: scale(1.045);
+  }
+}
+
+/* Touch devices: subtle tap feedback instead of the custom cursor */
+@media (hover: none), (pointer: coarse) {
+  button:active,
+  a:active {
+    transform: scale(0.975);
+    transition: transform 0.12s ease;
+  }
+}
+
+/* ── Reduced motion: kill decorative animations ───────────── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001s !important;
+    scroll-behavior: auto !important;
+  }
+  /* Skip the cinematic intro entirely */
+  [data-intro-track] {
+    height: auto !important;
+  }
+  [data-intro-overlay] {
+    display: none !important;
+  }
+  /* Cinematic logo + tagline render statically */
+  [data-intro-track] .cl-piece-a,
+  [data-intro-track] .cl-piece-b,
+  [data-intro-track] .tl-letter {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  [data-intro-track] .cl-glow {
+    opacity: 0.45 !important;
+  }
+}

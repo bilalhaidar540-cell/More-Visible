@@ -6,11 +6,7 @@
  */
 import Link from "next/link";
 import Image from "next/image";
-import {
-  motion,
-  useMotionValue,
-  useReducedMotion,
-} from "framer-motion";
+import { useReducedMotion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, GripHorizontal, Play, Pause } from "lucide-react";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -25,52 +21,109 @@ export function CaseStudiesSlider() {
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [dragging, setDragging] = useState(false);
-  const x = useMotionValue(0);
+  const [interaction, setInteraction] = useState(0);
+  const [ready, setReady] = useState(false);
   const featured = caseStudies;
+  const count = featured.length;
+  // Three copies permit a smooth transition across either end. The viewport is
+  // silently returned to the identical middle copy after scrolling settles.
+  const cards = [...featured, ...featured, ...featured];
+  const slotRef = useRef(count);
+  const settleTimer = useRef(0);
+  const draggingRef = useRef(false);
+  const pointerRef = useRef<{ x: number; scroll: number; moved: boolean } | null>(null);
+  const suppressClick = useRef(false);
 
-  const go = useCallback(
-    (dir: 1 | -1) => {
-      setIndex((i) => (i + dir + featured.length) % featured.length);
-    },
-    [featured.length],
-  );
+  const positionFor = useCallback((slot: number) => {
+    const track = trackRef.current;
+    const card = track?.children[slot] as HTMLElement | undefined;
+    if (!track || !card) return 0;
+    const padding = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+    return track.scrollLeft + card.getBoundingClientRect().left - track.getBoundingClientRect().left - padding;
+  }, []);
 
-  // Auto-advance
-  useEffect(() => {
-    if (!playing || dragging || reduced) return;
-    const t = window.setInterval(() => go(1), AUTO_MS);
-    return () => window.clearInterval(t);
-  }, [playing, dragging, reduced, go]);
-
-  // Sync scroll position to index
-  useEffect(() => {
+  const scrollToSlot = useCallback((slot: number, smooth = true) => {
     const track = trackRef.current;
     if (!track) return;
-    const child = track.children[index] as HTMLElement | undefined;
-    if (child) {
-      track.scrollTo({ left: child.offsetLeft - 24, behavior: reduced ? "auto" : "smooth" });
-    }
-  }, [index, reduced]);
+    slotRef.current = slot;
+    setIndex(((slot % count) + count) % count);
+    track.scrollTo({ left: positionFor(slot), behavior: smooth && !reduced ? "smooth" : "instant" });
+  }, [count, positionFor, reduced]);
 
-  // Drag to scroll
-  const onDragStart = () => setDragging(true);
-  const onDragEnd = () => {
-    setDragging(false);
+  const settle = useCallback(() => {
     const track = trackRef.current;
-    if (!track) return;
-    // snap to nearest card
-    const children = Array.from(track.children) as HTMLElement[];
-    const center = track.scrollLeft + track.clientWidth / 3;
+    if (!track || draggingRef.current) return;
+    const padding = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+    const left = track.getBoundingClientRect().left + padding;
     let nearest = 0;
-    let min = Infinity;
-    children.forEach((c, i) => {
-      const d = Math.abs(c.offsetLeft + c.clientWidth / 2 - center);
-      if (d < min) {
-        min = d;
-        nearest = i;
-      }
+    let distance = Infinity;
+    Array.from(track.children).forEach((child, i) => {
+      const next = Math.abs(child.getBoundingClientRect().left - left);
+      if (next < distance) { nearest = i; distance = next; }
     });
-    setIndex(nearest);
+    const normalized = count + (nearest % count);
+    slotRef.current = normalized;
+    setIndex(nearest % count);
+    if (nearest !== normalized) track.scrollTo({ left: positionFor(normalized), behavior: "instant" });
+  }, [count, positionFor]);
+
+  const scheduleSettle = useCallback(() => {
+    window.clearTimeout(settleTimer.current);
+    settleTimer.current = window.setTimeout(settle, 180);
+  }, [settle]);
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      scrollToSlot(count, false);
+      setReady(true);
+    });
+    return () => { cancelAnimationFrame(frame); window.clearTimeout(settleTimer.current); };
+  }, [count, scrollToSlot]);
+
+  useEffect(() => {
+    const onResize = () => {
+      if (!draggingRef.current) scrollToSlot(slotRef.current, false);
+    };
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, [scrollToSlot]);
+
+  const go = useCallback((dir: 1 | -1) => {
+    window.clearTimeout(settleTimer.current);
+    // Normalize before a second quick click can run beyond the cloned track.
+    let current = slotRef.current;
+    if (current + dir < 0 || current + dir >= count * 3) {
+      current = count + ((current % count) + count) % count;
+      scrollToSlot(current, false);
+    }
+    scrollToSlot(current + dir);
+    setInteraction((value) => value + 1);
+    scheduleSettle();
+  }, [count, scheduleSettle, scrollToSlot]);
+
+  useEffect(() => {
+    if (!playing || dragging || reduced || !ready || count < 2) return;
+    const timer = window.setTimeout(() => go(1), AUTO_MS);
+    return () => window.clearTimeout(timer);
+  }, [playing, dragging, reduced, ready, count, go, interaction]);
+
+  const pauseOrPlay = () => {
+    if (playing) {
+      const track = trackRef.current;
+      if (track) track.scrollTo({ left: track.scrollLeft, behavior: "instant" });
+      scheduleSettle();
+    }
+    setPlaying((value) => !value);
+    setInteraction((value) => value + 1);
+  };
+
+  const finishDrag = () => {
+    if (!draggingRef.current) return;
+    draggingRef.current = false;
+    pointerRef.current = null;
+    setDragging(false);
+    setInteraction((value) => value + 1);
+    scheduleSettle();
   };
 
   return (
@@ -86,55 +139,58 @@ export function CaseStudiesSlider() {
           />
           <div className="flex items-center gap-3">
             <DemoPill />
-            <button
-              type="button"
-              onClick={() => setPlaying((p) => !p)}
-              aria-label={playing ? "Pause auto-advance" : "Play auto-advance"}
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-muted transition-colors hover:border-brand-red hover:text-brand-red"
-            >
-              {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-            </button>
-            <button
-              type="button"
-              onClick={() => go(-1)}
-              aria-label="Previous case study"
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-muted transition-colors hover:border-brand-red hover:text-brand-red"
-            >
-              <ArrowLeft className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => go(1)}
-              aria-label="Next case study"
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-muted transition-colors hover:border-brand-red hover:text-brand-red"
-            >
-              <ArrowRight className="h-4 w-4" />
-            </button>
+
           </div>
         </div>
       </div>
 
       {/* slider track */}
-      <motion.div
+      <div
         ref={trackRef}
-        className="mt-12 flex snap-x snap-mandatory gap-6 overflow-x-auto px-6 pb-6 pt-2 [scrollbar-width:none] lg:px-[max(2.5rem,calc((100vw-82rem)/2+2.5rem))] [&::-webkit-scrollbar]:hidden"
-        style={{ x }}
-        drag={reduced ? false : "x"}
-        dragConstraints={{ left: 0, right: 0 }}
-        dragElastic={0.08}
-        onDragStart={onDragStart}
-        onDragEnd={onDragEnd}
+        aria-label="Case studies carousel"
+        className={`mt-12 flex gap-6 overflow-x-auto px-6 pb-6 pt-2 [scrollbar-width:none] scroll-pl-6 lg:px-[max(2.5rem,calc((100vw-82rem)/2+2.5rem))] lg:scroll-pl-[max(2.5rem,calc((100vw-82rem)/2+2.5rem))] [&::-webkit-scrollbar]:hidden ${dragging ? "cursor-grabbing select-none" : "snap-x snap-mandatory"}`}
+        onScroll={scheduleSettle}
+        onTouchStart={() => { draggingRef.current = true; setDragging(true); }}
+        onTouchEnd={finishDrag}
+        onTouchCancel={finishDrag}
+        onPointerDown={(event) => {
+          if (event.pointerType !== "mouse" || event.button !== 0) return;
+          suppressClick.current = false;
+          pointerRef.current = { x: event.clientX, scroll: event.currentTarget.scrollLeft, moved: false };
+          draggingRef.current = true;
+          setDragging(true);
+        }}
+        onPointerMove={(event) => {
+          const pointer = pointerRef.current;
+          if (!pointer || event.pointerType !== "mouse") return;
+          const delta = event.clientX - pointer.x;
+          if (Math.abs(delta) > 6 && !pointer.moved) {
+            pointer.moved = true;
+            event.currentTarget.setPointerCapture(event.pointerId);
+          }
+          if (pointer.moved) {
+            event.preventDefault();
+            event.currentTarget.scrollLeft = pointer.scroll - delta;
+          }
+        }}
+        onPointerUp={(event) => {
+          if (event.pointerType !== "mouse") return;
+          suppressClick.current = !!pointerRef.current?.moved;
+          finishDrag();
+        }}
+        onPointerLeave={(event) => { if (event.pointerType === "mouse" && !pointerRef.current?.moved) finishDrag(); }}
+        onPointerCancel={finishDrag}
+        onClickCapture={(event) => {
+          if (suppressClick.current) { event.preventDefault(); event.stopPropagation(); suppressClick.current = false; }
+        }}
       >
-        {featured.map((cs, i) => (
-          <motion.article
-            key={cs.slug}
-            initial={{ opacity: 0, y: 34 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.7, delay: (i % 3) * 0.1, ease: [0.16, 1, 0.3, 1] }}
+        {cards.map((cs, i) => (
+          <article
+            key={`${cs.slug}-${Math.floor(i / count)}`}
+            aria-hidden={i < count || i >= count * 2 ? true : undefined}
             className="group relative w-[82vw] max-w-[26rem] shrink-0 snap-start overflow-hidden rounded-[6px] border border-line bg-fg/[0.045] transition-all duration-500 hover:-translate-y-2 hover:border-brand-red/40 sm:w-[24rem]"
           >
-            <Link href={`/case-studies/${cs.slug}`} className="flex h-full flex-col">
+            <Link href={`/case-studies/${cs.slug}`} tabIndex={i < count || i >= count * 2 ? -1 : undefined} className="flex h-full flex-col" draggable={false}>
               <div className="relative h-48 overflow-hidden">
                 <Image
                   src={cs.image}
@@ -173,15 +229,24 @@ export function CaseStudiesSlider() {
                 </div>
               </div>
             </Link>
-          </motion.article>
+          </article>
         ))}
-      </motion.div>
+      </div>
+
+      {/* Carousel controls */}
+      <div className="container-x mt-3 flex items-center justify-center gap-3" aria-label="Case study controls">
+        <button type="button" onClick={pauseOrPlay} disabled={!!reduced} aria-label={reduced ? "Autoplay unavailable with reduced motion" : playing ? "Pause auto-advance" : "Play auto-advance"} className="flex h-11 w-11 items-center justify-center rounded-[6px] border border-line text-fg transition-[background-color,border-color,color,transform] duration-300 hover:scale-105 hover:border-brand-red hover:bg-brand-red hover:text-white focus-visible:border-brand-red disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transform-none">
+          {playing && !reduced ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+        </button>
+        <button type="button" onClick={() => go(-1)} aria-label="Previous case study" className="flex h-11 w-11 items-center justify-center rounded-[6px] border border-line text-fg transition-[background-color,border-color,color,transform] duration-300 hover:scale-105 hover:border-brand-red hover:bg-brand-red hover:text-white focus-visible:border-brand-red motion-reduce:transform-none"><ArrowLeft className="h-4 w-4" /></button>
+        <button type="button" onClick={() => go(1)} aria-label="Next case study" className="flex h-11 w-11 items-center justify-center rounded-[6px] border border-line text-fg transition-[background-color,border-color,color,transform] duration-300 hover:scale-105 hover:border-brand-red hover:bg-brand-red hover:text-white focus-visible:border-brand-red motion-reduce:transform-none"><ArrowRight className="h-4 w-4" /></button>
+      </div>
 
       {/* drag hint + progress dots */}
       <div className="container-x mt-6 flex items-center justify-between">
         <p className="flex items-center gap-2 text-xs text-muted">
           <GripHorizontal className="h-4 w-4" />
-          Moves on its own, or drag
+          {reduced ? "Swipe or drag to explore" : playing ? "Moves on its own, or drag" : "Paused — swipe or drag to explore"}
         </p>
         <div className="flex items-center gap-2">
           {featured.map((cs, i) => (
@@ -189,7 +254,7 @@ export function CaseStudiesSlider() {
               key={cs.slug}
               type="button"
               aria-label={`Go to case study ${i + 1}`}
-              onClick={() => setIndex(i)}
+              onClick={() => { scrollToSlot(count + i); setInteraction((value) => value + 1); scheduleSettle(); }}
               className={`h-1.5 rounded-full transition-all duration-500 ${
                 i === index ? "w-8 bg-brand-red" : "w-3 bg-fg/20 hover:bg-fg/40"
               }`}

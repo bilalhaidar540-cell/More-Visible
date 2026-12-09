@@ -28,3 +28,13 @@ test('invalid field types and missing consent do not cause server errors or pass
     assert.equal((await response.json()).ok, false);
   }
 });
+
+
+test('honeypot, oversized and invalid optional fields are rejected', async () => {
+  const bot = await post(JSON.stringify({ ...valid, website: 'spam.example' }));
+  assert.equal(bot.status, 422);
+  const large = await post(JSON.stringify({ ...valid, message: 'x'.repeat(20000) }));
+  assert.equal(large.status, 413);
+  const subject = await post(JSON.stringify({ ...valid, subject: {} }));
+  assert.equal(subject.status, 422);
+});

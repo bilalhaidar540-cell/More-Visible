@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle2, Loader2, Send, ShieldCheck, AlertCircle } from "lucide-react";
 import { serviceCategories } from "@/data/services";
@@ -57,6 +57,8 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [serverMessage, setServerMessage] = useState("");
+  const [website, setWebsite] = useState("");
+  const inFlight = useRef(false);
 
   const set = <K extends keyof FormState>(key: K, value: FormState[K]) => {
     setForm((f) => ({ ...f, [key]: value }));
@@ -65,27 +67,32 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (inFlight.current) return;
     const validation = validate(form);
     if (Object.keys(validation).length > 0) {
       setErrors(validation);
       return;
     }
+    inFlight.current = true;
     setStatus("submitting");
     setServerMessage("");
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, website }),
       });
       const data = (await res.json()) as { ok: boolean; message: string };
-      if (!res.ok) throw new Error(data.message || "Something went wrong.");
+      if (!res.ok || !data.ok) throw new Error(data.message || "Something went wrong.");
       setStatus("success");
       setServerMessage(data.message);
       setForm(initialState);
+      setWebsite("");
     } catch (err) {
       setStatus("error");
       setServerMessage(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+    } finally {
+      inFlight.current = false;
     }
   };
 
@@ -96,6 +103,9 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
 
   return (
     <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
+      <div aria-hidden="true" className="absolute -left-[10000px] h-px w-px overflow-hidden">
+        <label>Leave this field empty<input name="website" type="text" tabIndex={-1} autoComplete="off" value={website} onChange={(event) => setWebsite(event.target.value)} /></label>
+      </div>
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="cf-name" className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-fg/60">

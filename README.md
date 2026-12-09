@@ -105,8 +105,15 @@ the system preference on first visit with no flash of the wrong theme.
 
 1. **Business info** — edit `data/site-config.ts` (email, phone, address, socials, URL).
 2. **Case studies / testimonials / team** — replace the demonstration entries in `data/projects.ts`, `data/testimonials.ts`, `data/team.ts`. Everything shown is clearly labelled as demonstration content.
-3. **Contact form delivery** — set `RESEND_API_KEY` and `CONTACT_FROM_EMAIL` as server-side environment variables in your hosting provider. Verify the sender domain in Resend, and use a sender on that domain (for example, `More Visible <enquiries@your-verified-domain.com>`). Enquiries go to the email in `data/site-config.ts`; replies go to the visitor. Restart/redeploy after setting the variables. Without them, the form reports an error and offers the direct email address. Add spam/rate protection before public launch.
+3. **Contact form delivery** — set `RESEND_API_KEY` and `CONTACT_FROM_EMAIL` as server-side environment variables in your hosting provider. Verify the sender domain in Resend, and use a sender on that domain (for example, `More Visible <enquiries@your-verified-domain.com>`). Enquiries go to the email in `data/site-config.ts`; replies go to the visitor. Restart/redeploy after setting the variables. Without them, the form reports an error and offers the direct email address. The form includes a honeypot, payload limits and best-effort per-instance rate limiting when the proxy supplies an IP. For production, configure a trusted proxy and shared WAF/rate limiter; in-memory limits are not shared across server instances.
 4. **Production domain** — set `siteConfig.url` for correct canonical/sitemap URLs.
+
+For local enquiry testing, copy `.env.example` to `.env.local`, configure a real
+Resend API key and a sender address on a domain verified in Resend, then restart
+the server. Configure the same server-only variables in the hosting environment
+and redeploy. Send a real test enquiry and check both the Resend delivery log and
+`morevisible1@gmail.com` (including spam). Provider acceptance is not a guarantee
+of inbox delivery. Do not commit `.env.local` or share credentials in chat.
 
 ## ⚠️ Demonstration Content Notice
 

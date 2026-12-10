@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ServiceDetail } from "@/components/services/service-detail";
-import { allServicePageParams, resolveServicePage } from "@/data/services";
+import { allServicePageParams, resolveServicePage, sectionServices } from "@/data/services";
 import { siteConfig } from "@/data/site-config";
 
 interface Params {
@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const title = page.kind === "service" ? page.service!.title : page.sub!.title;
   const description = page.kind === "service" ? page.service!.desc : page.sub!.intro;
   return {
-    title: `${title} — ${page.category.shortTitle} | More Visible`,
+    title: { absolute: `${title} — ${page.category.shortTitle} | More Visible` },
     description: `${description} Delivered by More Visible — 2 years of hands-on experience in ${page.category.shortTitle.toLowerCase()}.`,
     alternates: { canonical: page.path },
     openGraph: { title: `${title} | More Visible`, description, url: page.path },
@@ -36,7 +36,8 @@ export default async function ServiceSlugPage({ params }: { params: Promise<Para
   const title = kind === "service" ? service!.title : sub!.title;
   const description = kind === "service" ? service!.desc : sub!.intro;
 
-  const faqs = kind === "service" ? service!.faqs : sub!.services.slice(0, 3).flatMap((s) => s.faqs.slice(0, 1));
+  const sectionSlugs = new Set(kind === "sub" ? sectionServices(category, sub!.slug).map((item) => item.slug) : []);
+  const faqs = kind === "service" ? service!.faqs : sub!.services.filter((item) => !sectionSlugs.has(item.slug)).slice(0, 3).flatMap((s) => s.faqs.slice(0, 1));
 
   const jsonLd = {
     "@context": "https://schema.org",

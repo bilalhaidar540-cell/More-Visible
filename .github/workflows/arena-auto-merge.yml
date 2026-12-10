@@ -76,7 +76,10 @@ jobs:
 
       - name: Report merge success
         if: success()
-        run: echo "Successfully squash-merged PR #${{ steps.pr.outputs.number }} into main."
+        env:
+          PR_NUMBER: ${{ steps.pr.outputs.number }}
+        run: |
+          echo "Successfully squash-merged PR #$PR_NUMBER into main."
 
       - name: Report failure
         if: failure()

@@ -1,0 +1,83 @@
+name: Arena PR and squash merge
+
+on:
+  push:
+    branches:
+      - 'arena/**'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+# Serialize runs for the same branch to avoid duplicate pull requests.
+concurrency:
+  group: arena-auto-merge-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    if: github.repository == 'bilalhaidar540-cell/More-Visible' && github.event.deleted == false
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      ARENA_BRANCH: ${{ github.ref_name }}
+      PUSH_SHA: ${{ github.sha }}
+    steps:
+      - name: Find or create pull request
+        id: pr
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$ARENA_BRANCH" != arena/* ]]; then
+            echo "::error::Refusing to process a non-Arena branch."
+            exit 1
+          fi
+          echo "Looking for an open PR from $ARENA_BRANCH to main."
+          prs=$(gh pr list --state open --base main --head "$GITHUB_REPOSITORY_OWNER:$ARENA_BRANCH" --json number --jq '.[].number')
+          count=$(printf '%s\n' "$prs" | grep -c '^[0-9]' || true)
+          if (( count > 1 )); then
+            echo "::error::Multiple matching PRs found; refusing to choose one."
+            exit 1
+          elif (( count == 1 )); then
+            number="$prs"
+            echo "Reusing PR #$number."
+          else
+            echo "Creating a PR for $ARENA_BRANCH."
+            gh pr create --base main --head "$ARENA_BRANCH" \
+              --title "Arena updates: $ARENA_BRANCH" \
+              --body "Automated pull request for updates pushed to $ARENA_BRANCH."
+            number=$(gh pr list --state open --base main --head "$GITHUB_REPOSITORY_OWNER:$ARENA_BRANCH" --json number --jq '.[0].number // empty')
+            if [[ ! "$number" =~ ^[0-9]+$ ]]; then
+              echo "::error::Could not find the newly created pull request."
+              exit 1
+            fi
+          fi
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+
+      - name: Verify PR and pushed commit
+        shell: bash
+        env:
+          PR_NUMBER: ${{ steps.pr.outputs.number }}
+        run: |
+          set -euo pipefail
+          pr=$(gh pr view "$PR_NUMBER" --json state,baseRefName,headRefName,headRefOid,headRepository)
+          if ! jq -e --arg branch "$ARENA_BRANCH" --arg sha "$PUSH_SHA" --arg repo "$GH_REPO" \
+            '.state == "OPEN" and .baseRefName == "main" and .headRefName == $branch and .headRefOid == $sha and .headRepository.nameWithOwner == $repo' <<< "$pr" > /dev/null; then
+            echo "::error::PR target, source, state or commit does not match this push; refusing to merge."
+            exit 1
+          fi
+          echo "Verified PR #$PR_NUMBER from $ARENA_BRANCH at $PUSH_SHA into main."
+
+      - name: Squash merge pull request
+        env:
+          PR_NUMBER: ${{ steps.pr.outputs.number }}
+        run: gh pr merge "$PR_NUMBER" --squash --match-head-commit "$PUSH_SHA"
+
+      - name: Report merge success
+        if: success()
+        run: echo "Successfully squash-merged PR #${{ steps.pr.outputs.number }} into main."
+
+      - name: Report failure
+        if: failure()
+        run: echo "::error::Automatic PR creation or merge failed. Check the preceding logs, repository Actions permissions, required checks and merge conflicts. No force push was attempted."

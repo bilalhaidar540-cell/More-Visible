@@ -157,8 +157,8 @@ export function Header() {
                     {hasChildren && openMenu === item.label && (
                       <div
                         className={cn(
-                          "absolute top-full w-[min(46rem,84vw)] pt-3",
-                          item.href === "/services" ? "left-0" : item.href === "/blog" ? "right-0" : "left-1/2 -translate-x-1/2",
+                          "absolute left-1/2 top-full -translate-x-1/2 pt-3",
+                          item.children!.length > 4 ? "w-[min(34rem,84vw)]" : item.children!.some((child) => child.description) ? "w-[min(26rem,84vw)]" : "w-[min(19rem,84vw)]",
                         )}
                       >
                         <motion.div

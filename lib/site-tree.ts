@@ -15,6 +15,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { serviceCategories, allServices } from "@/data/services";
+import { consolidatedParent } from "@/data/services/consolidation";
 import { industries } from "@/data/industries";
 import { blogPosts } from "@/data/blog";
 import { caseStudies } from "@/data/projects";
@@ -91,7 +92,7 @@ function serviceTree(): SiteNode[] {
       // the sub-category has its own page at /services/[category]/[slug]
       href: `/services/${category.slug}/${sub.slug}`,
       note: `${sub.services.length} services`,
-      children: sub.services.map((s) => ({
+      children: sub.services.filter((s) => !consolidatedParent(category.slug, s.slug) && s.slug !== sub.slug).map((s) => ({
         label: s.title,
         href: `/services/${category.slug}/${s.slug}`,
       })),

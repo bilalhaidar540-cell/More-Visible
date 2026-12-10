@@ -9,7 +9,7 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { Accordion, type AccordionItemData } from "@/components/ui/accordion";
 import { CtaBand } from "@/components/layout/cta-band";
 import { Reveal, StaggerGroup, StaggerItem } from "@/components/animations/reveal";
-import type { ResolvedServicePage } from "@/data/services";
+import { sectionServices, serviceHref, type ResolvedServicePage } from "@/data/services";
 
 const PROCESS: Record<string, { step: string; title: string; body: string }[]> = {
   seo: [
@@ -44,9 +44,12 @@ export function ServiceDetail({ page }: { page: ResolvedServicePage }) {
   const title = isService ? service!.title : sub!.title;
   const desc = isService ? service!.desc : sub!.intro;
   const highlight = title.split(" ").slice(-1).join("");
+  const sections = isService ? [] : sectionServices(category, sub!.slug);
+  const sectionSlugs = new Set(sections.map((item) => item.slug));
   const faqs: AccordionItemData[] = isService
     ? service!.faqs.map((f) => ({ question: f.q, answer: f.a }))
     : sub!.services
+        .filter((item) => !sectionSlugs.has(item.slug))
         .slice(0, 3)
         .flatMap((s) => s.faqs.slice(0, 1))
         .map((f) => ({ question: f.q, answer: f.a }));
@@ -62,7 +65,7 @@ export function ServiceDetail({ page }: { page: ResolvedServicePage }) {
 
   const related = isService
     ? (page.siblings.filter((s) => s.slug !== service!.slug).slice(0, 4))
-    : sub!.services.slice(0, 4);
+    : sub!.services.filter((item) => !sectionSlugs.has(item.slug)).slice(0, 4);
 
   return (
     <>
@@ -126,7 +129,7 @@ export function ServiceDetail({ page }: { page: ResolvedServicePage }) {
                   {sub!.services.map((s) => (
                     <StaggerItem key={s.slug}>
                       <Link
-                        href={`/services/${category.slug}/${s.slug}`}
+                        href={serviceHref(category, s, category.subCategories?.find((group) => group.services.includes(s)))}
                         className="group flex items-start gap-3 rounded-[6px] border border-line bg-card p-4 transition-colors duration-300 hover:border-brand-red/50"
                       >
                         <Layers className="mt-0.5 h-4.5 w-4.5 shrink-0 text-brand-red" />
@@ -134,7 +137,7 @@ export function ServiceDetail({ page }: { page: ResolvedServicePage }) {
                           <span className="block text-sm font-semibold text-fg transition-colors duration-300 group-hover:text-brand-red">
                             {s.title}
                           </span>
-                          <span className="mt-1 block text-xs leading-relaxed text-muted">{s.desc}</span>
+                          {!sectionSlugs.has(s.slug) && <span className="mt-1 block text-xs leading-relaxed text-muted">{s.desc}</span>}
                         </span>
                       </Link>
                     </StaggerItem>
@@ -145,6 +148,31 @@ export function ServiceDetail({ page }: { page: ResolvedServicePage }) {
           </div>
         </div>
       </section>
+
+      {sections.length > 0 && (
+        <section className="bg-surface py-20 lg:py-24">
+          <div className="container-x">
+            <SectionHeading eyebrow="Specialist support" title={`Explore ${title} *services*`} description="Explore the scope, deliverables and answers for each service." />
+            <div className="mt-10 grid gap-6 lg:grid-cols-2">
+              {sections.map((item) => (
+                <Reveal key={item.slug}>
+                  <article id={`service-${item.slug}`} className="scroll-mt-28 h-full rounded-[6px] border border-line bg-card p-6 transition-[border-color,box-shadow] duration-300 hover:border-brand-red/45 hover:shadow-[0_20px_50px_-24px_rgba(227,38,54,0.3)] sm:p-8">
+                    <h2 className="font-display text-xl font-bold text-fg">{item.title}</h2>
+                    <p className="mt-3 text-sm leading-relaxed text-muted">{item.desc}</p>
+                    <h3 className="mt-6 text-sm font-semibold text-fg">What&apos;s included</h3>
+                    <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+                      {item.features.map((feature) => <li key={feature} className="flex items-start gap-2 text-sm text-fg/75"><CheckCircle2 aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-brand-red" />{feature}</li>)}
+                    </ul>
+                    <div className="mt-6 border-t border-line pt-4">
+                      {item.faqs.map((faq) => <details key={faq.q} className="group/faq border-b border-line py-3 last:border-0"><summary className="cursor-pointer text-sm font-semibold text-fg transition-colors hover:text-brand-red">{faq.q}</summary><p className="mt-2 text-sm leading-relaxed text-muted">{faq.a}</p></details>)}
+                    </div>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Process */}
       <section className="dark bg-[#0a0a0b] py-20 lg:py-28">
@@ -195,7 +223,7 @@ export function ServiceDetail({ page }: { page: ResolvedServicePage }) {
             {related.map((s) => (
               <StaggerItem key={s.slug}>
                 <Link
-                  href={`/services/${category.slug}/${s.slug}`}
+                  href={serviceHref(category, s, category.subCategories?.find((group) => group.services.includes(s)))}
                   className="group flex h-full flex-col rounded-[16px] border border-line bg-card p-6 transition-all duration-500 hover:-translate-y-1.5 hover:border-brand-red/45 hover:shadow-[0_28px_70px_-20px_rgba(227,38,54,0.25)]"
                 >
                   <h3 className="font-display text-base font-bold tracking-tight text-fg transition-colors duration-300 group-hover:text-brand-red">

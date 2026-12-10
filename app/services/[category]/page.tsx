@@ -6,7 +6,7 @@ import { PageHeader } from "@/components/ui/page-header";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { CtaBand } from "@/components/layout/cta-band";
 import { StaggerGroup, StaggerItem } from "@/components/animations/reveal";
-import { serviceCategories, getCategory } from "@/data/services";
+import { serviceCategories, getCategory, serviceHref } from "@/data/services";
 import { siteConfig } from "@/data/site-config";
 
 interface Params {
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const category = getCategory(slug);
   if (!category) return {};
   return {
-    title: category.metaTitle,
+    title: { absolute: category.metaTitle },
     description: category.metaDescription,
     alternates: { canonical: `/services/${category.slug}` },
     openGraph: { title: category.metaTitle, description: category.metaDescription, url: `/services/${category.slug}` },
@@ -123,7 +123,7 @@ export default async function ServiceCategoryPage({ params }: { params: Promise<
           <SectionHeading
             eyebrow="Every service"
             title={`All ${category.shortTitle.toLowerCase()} *services*`}
-            description="Each service has its own dedicated page — scope, deliverables and FAQs."
+            description="Explore our specialist services, with dedicated pages and detailed service sections."
           />
           <StaggerGroup className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {(category.subCategories
@@ -134,7 +134,7 @@ export default async function ServiceCategoryPage({ params }: { params: Promise<
             ).map(({ s, sub }) => (
               <StaggerItem key={s.slug}>
                 <Link
-                  href={`/services/${category.slug}/${s.slug}`}
+                  href={serviceHref(category, s, sub)}
                   className="group flex h-full flex-col rounded-[16px] border border-line bg-card p-6 transition-all duration-500 hover:-translate-y-1.5 hover:border-brand-red/45 hover:shadow-[0_28px_70px_-20px_rgba(227,38,54,0.25)]"
                 >
                   {sub && (

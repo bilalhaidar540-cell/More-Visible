@@ -5,10 +5,11 @@ import { PageHeader } from "@/components/ui/page-header";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { CtaBand } from "@/components/layout/cta-band";
 import { StaggerGroup, StaggerItem } from "@/components/animations/reveal";
-import { serviceCategories, allServices } from "@/data/services";
+import { serviceCategories, allServices, serviceHref } from "@/data/services";
 
 export const metadata: Metadata = {
-  title: "Services — SEO, Web Development, Graphic Design & Video Editing",
+  title: { absolute: "Services — SEO, Web Development, Graphic Design & Video Editing | More Visible" },
+  alternates: { canonical: "/services" },
   description:
     "More Visible delivers four focused service lines: SEO services, web development, graphic designing and basic video editing. Explore every service and find the right fit for your business.",
 };
@@ -87,9 +88,9 @@ export default function ServicesPage() {
           {serviceCategories.map((cat) => {
             const items = cat.subCategories
               ? cat.subCategories.flatMap((sc) =>
-                  sc.services.map((s) => ({ ...s, path: `/services/${cat.slug}/${s.slug}`, sub: sc.title })),
+                  sc.services.map((s) => ({ ...s, path: serviceHref(cat, s, sc), sub: sc.title })),
                 )
-              : (cat.services ?? []).map((s) => ({ ...s, path: `/services/${cat.slug}/${s.slug}`, sub: "" }));
+              : (cat.services ?? []).map((s) => ({ ...s, path: serviceHref(cat, s), sub: "" }));
             return (
               <div key={cat.slug} className="mb-14 last:mb-0">
                 <div className="flex flex-wrap items-baseline justify-between gap-4">

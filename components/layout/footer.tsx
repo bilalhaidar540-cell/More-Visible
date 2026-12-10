@@ -29,12 +29,12 @@ const socials = [
 
 const emptySubscribe = () => () => {};
 
-/** Current year, resolved on the client (stable across prerender) */
-function useCurrentYear(): number {
+/** Resolve the current year on the client without a stale prerendered value. */
+function useCurrentYear(): number | null {
   return useSyncExternalStore(
     emptySubscribe,
     () => new Date().getFullYear(),
-    () => 2026,
+    () => null,
   );
 }
 
